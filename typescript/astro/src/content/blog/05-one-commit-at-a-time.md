@@ -89,67 +89,42 @@ In March I also tried diving more into backend, trying to reproduce PostHog's se
 
 ## April - October (being the product owner?)
 
-easywed. started as something to just visualize how much space we'd have for the dancefloor given constraints of the wedding hall and amount of guests we'd invite to our wedding. It would then evolve to whatever was needed for our wedding - who is seated at which table, how much room we have, how many kids are there and who's vegetarian (of course we didn't mark everyone correctly).
+easywed. started on 21st of March with a PRD written by Claude and a TanStack Start init. All I wanted was to see how much room we'd have for the dancefloor, given the wedding hall and the amount of guests we'd invite.
 
-It was such a great journey, we had so much fun planning our wedding with a tool I had total control over. easywed. involved so much that I was willing to showcase it to other people - I was showing it to family, friends, and even recruiters that wanted me to work on different projects.
+Two weeks later I deleted the planner AI wrote for me and wrote it again myself. Then I added a database and invites, so we could both edit the plan. Then CSV and PDF exports, so we could share it with other people. And along the way dietary preferences, kids and age groups, because someone has to know who's vegetarian (of course we didn't mark everyone correctly).
 
-As a person that always seeks opportunity to make their own product, I thought to myself - this is it. That's finally something I was looking for ever since I started programming. Vibecoded tool, rewritten manually, back to AI development, back to refactoring, evolving into a whole startup with CRM for wedding venues and wedding planners... I was really proud of it.
+<!-- ![early planner screenshot]() -->
 
-I started to reach out to wedding planners and... nothing! no response but a few likes and a few dms exchanged. I offered this product for free to wedding planners and got no answer, even when I tailored it for the needs I saw on their Instagram stories, with no further recognition.
+Not everything survived. I spent late April and early May on an invitation designer: two sides, free hand dragging, inline edits, undo / redo. On 3rd of June I removed the whole feature. I thought it could be a seperate product that's not necessarily corresponds well with easywed., although some time in I dropped this idea, I just didn't find it interesting enough, and my taste to nice things is... not great to say the least.
 
-I think that if a person doesn't need to invest anything in your product - it has no value to them. So I changed my strategy. I started to offer it for free to couples, or to anyone on the internet, and decided I'd develop a CRM for wedding venues, since they still operate on outdated Excel sheets or pieces of paper.
+It was such a great journey. We had so much fun planning our wedding with a tool I had total control over, pushing changes when my wife was preparing tea so we could work without this thing that annoyed us. I was proud enough to show it to family, friends, and even recruiters who wanted me to work on different projects.
 
-Changes were made, easywed. was deployed and I started to make some videos with Remotion, posting on Instagram and TikTok and wedding planners signed up on their own - even ones who never replied when I reached out months earlier. Social media has a real influence, even if you don't think of it this way.
+As a person who always seeks an opportunity to make their own product, I thought to myself - this is it. That's what I was looking for ever since I started programming.
 
-easywed. gained momentum, I felt that too. I applied for startup programmes for PostHog and Web Summit. Got accepted for both. It really felt amazing.
+So I went to wedding planners, offered it for free, even tailored it to what I saw on their Instagram stories and... nothing! A few likes, a few DMs, no answer.
 
-And then life happened and unfortunately efforts on easywed. were paused, due to being low on time and resources to continue. Not everything is gone though. Idea is there, progress was made and I think it doesn't need much to be up and running again. Web Summit crew offered we could join next year so that our entry is not lost - this is class, I appreciate that very much.
+I think that if a person doesn't need to invest anything in your product - it has no value to them. So I changed my strategy. easywed. would be free for couples, or for anyone on the internet, and I'd build a CRM for wedding venues, since they still run on outdated Excel sheets and pieces of paper.
 
-From being an only dev, infra guy, marketer, sales person on this project - it really showed me how much effort can running a product be.
+On 15th of August I released v1. A day later I started the CRM: tenants, venue subdomains, a venue menu couples can pick dishes from.
+
+![easywed v1 landing page](../../assets/easywed-landing-page.png)
+
+In September I picked up [Remotion](https://www.remotion.dev) and started to make videos. Teasers, walkthroughs, a _chill wed_ series of reels, all in Polish and English, posted on Instagram and TikTok. And then wedding planners started to sign up on their own. Even the ones who never replied when I reached out months earlier. Social media has a real influence, even if you don't like it.
+
+easywed. gained momentum, and I felt it too. I applied for startup programmes at PostHog and Web Summit and got accepted to both (I wrote about [the analytics part](/02-no-analytics-easywed) and [the tech bro part](/03-living-like-a-tech-bro-easywed) already). It really felt amazing.
+
+Between August and October I shipped 11 releases, from v1 to v1.3.3. The last one went out on 16th of October.
+
+And then life happened. Efforts on easywed. were paused, because I was low on time and resources to continue. Not everything is lost though. The idea is there, progress was made, and I don't think it needs much to be up and running again. The Web Summit crew offered that we could join next year, so our entry isn't lost - that's class, and I really appreciate it.
+
+Being the only dev, infra guy, marketer and salesperson on this project showed me how much effort running a product takes:
 
 - Marketing is hard.
 - Recording videos is hard.
 - Creating content is hard.
-- Developing set of checks before a deployment.. helps. Bonus points for making that interactive so it requires your input before deploying.
-- Maintaining two versions - CRM locally on main and released as a branch/tag is hard.. I only did that because of how contributions are counted on github. I'd much rather switch it to have released version on main/dev and then new version as a different branch - probably that's why it is a common practice, to have `stable` at main, and then feature branches that you can rebase off of main.
+- A set of checks before deployment... helps. Bonus points if it's interactive, so it needs your input before anything goes out.
+- Maintaining two versions is hard. I kept the CRM on main and released from a branch / tag, only because of how GitHub counts contributions. Next time it's `stable` on main and feature branches that rebase off of it - probably why it's common practice in the first place.
 
-Some statistics gathered by claude.
-
-Main project
-
-- easywed: 680, including 71 pull request merges and reverts. Active every month. The peaks were July (133), April (126), June (119) and August (116). There was a dip in May (68), and it slowed down in September (36) and October (52).
-- easywed-video: 46. September (34) and October (12).
-
-Ongoing smaller projects
-
-- astro: 32. This is the blog. Mostly September (12) and March (9), plus a few commits in April, May, August and October.
-- 365: 11. Repo housekeeping, spread through the period.
-- utils: 4. April and June.
-
-March: exploring
-
-- java: 15.
-- vvscode: 14.
-- php: 7.
-- replays: 5. The PostHog session replay rebuild with rrweb.
-- posts: 24. 4 in March, the other 20 in May.
-- rust: 4.
-- fastify: 3.
-
-May: side projects
-
-- offboard: 12. 11 in May, 1 in June.
-- designver: 8. 7 in May, plus 1 commit labelled desginver (a typo).
-- cad: 4.
-- eddy: 2.
-- lrn-a-lng: 2.
-
-October: new project
-
-- momchat: 11. All in October.
-
-and same presented on chart
+And in numbers: 894 commits between March and October, at least one every single day. 726 of them, so about 81%, went to easywed. and its videos. The rest was the March exploring (Java, PHP, vvscode (Rust code editor mentioned before), the session replay rebuild), this blog, a few side projects in May and MomChat (on device AI model for mothers to not share their kids info with AI companies) in October.
 
 ![commits to projects between March and October](../../assets/commits-easywed-march-oct.png)
-
-<!-- refine april to october section, give it more structure  -->
