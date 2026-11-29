@@ -117,33 +117,36 @@ Some statistics gathered by claude.
 
 Main project
 
-- easywed: 609. Active every month. The peaks were July (123), April (121), June (105) and August (104). There was a dip in May (58), and it slowed down in September (30) and
-  October (38).
-- easywed-video: 46. September (34) and October (12).
+- easywed: 680, including 71 pull request merges and reverts. Active every month. The peaks were July (133), April (126), June (119) and August (116). There was a dip in May (68), and it slowed down in September (36) and October (52).
+- easywed-video: 46. September (34) and October (12).
 
 Ongoing smaller projects
 
-- astro: 32. This is the blog. Mostly September (12) and March (9), plus a few commits in April, May, August and October.
-- 365: 11. Repo housekeeping, spread through the period.
-- utils: 4. April and June.
+- astro: 32. This is the blog. Mostly September (12) and March (9), plus a few commits in April, May, August and October.
+- 365: 11. Repo housekeeping, spread through the period.
+- utils: 4. April and June.
 
 March: exploring
 
-- java: 15.
-- vvscode: 14.
-- php: 7.
-- replays: 5. The PostHog session replay rebuild with rrweb.
-- posts: 24. 4 in March, the other 20 in May.
-- rust: 4.
-- fastify: 3.
+- java: 15.
+- vvscode: 14.
+- php: 7.
+- replays: 5. The PostHog session replay rebuild with rrweb.
+- posts: 24. 4 in March, the other 20 in May.
+- rust: 4.
+- fastify: 3.
 
 May: side projects
 
-- offboard: 12. 11 in May, 1 in June.
-- designver: 8. 7 in May, plus 1 commit labelled desginver (a typo).
-- cad: 4.
-- eddy: 2.
-- lrn-a-lng: 2.
+- offboard: 12. 11 in May, 1 in June.
+- designver: 8. 7 in May, plus 1 commit labelled desginver (a typo).
+- cad: 4.
+- eddy: 2.
+- lrn-a-lng: 2.
+
+October: new project
+
+- momchat: 11. All in October.
 
 and same presented on chart
 
