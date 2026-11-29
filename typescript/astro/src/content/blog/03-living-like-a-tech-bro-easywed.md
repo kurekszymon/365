@@ -2,6 +2,7 @@
 title: "03: easywed. is a startup? living like a tech bro"
 description: "how easywed. got to Web Summit in Lisbon"
 pubDate: "Oct 17, 2026"
+tags: ["2026", "easywed"]
 ---
 
 Web Summit Lisbon is a thing - a pretty big one. Since I changed projects and started working with Portuguese people I wanted to go to Portugal to meet them. My company wouldn't pay, and paying just to go to the office in a foreign country seemed to be a little too.. weird.

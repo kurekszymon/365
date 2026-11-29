@@ -2,6 +2,7 @@
 title: "01: git got good"
 description: "Overview on the git workflow from reversibility perspective"
 pubDate: "Feb 01, 2026"
+tags: ["2026", git]
 ---
 
 _you need to be familiar with git_ - that's just the requirement nowadays - whether you are an experienced engineer or just getting started.

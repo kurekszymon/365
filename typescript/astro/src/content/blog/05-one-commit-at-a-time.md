@@ -2,6 +2,7 @@
 title: "05: one commit at a time 🚧 -- WIP"
 description: "what I learned through forcing myself to think of programming every day"
 pubDate: "Dec 31, 2026"
+tags: ["2026", "365"]
 ---
 
 Last year I was playing one of my favorite games a little bit too much.
@@ -147,3 +148,5 @@ May: side projects
 and same presented on chart
 
 ![commits to projects between March and October](../../assets/commits-easywed-march-oct.png)
+
+<!-- refine april to october section, give it more structure  -->

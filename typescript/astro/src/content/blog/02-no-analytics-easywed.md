@@ -1,7 +1,8 @@
 ---
-title: "02: no analytics is the worst analytics - easywed."
+title: "02: no analytics is the worst analytics"
 description: "Note to myself to do one last check before"
 pubDate: "Sep 25, 2026"
+tags: ["2026", "easywed"]
 ---
 
 Know that feeling when you were preparing for something, stressed about it for days and when you did it you realized you forgot to check one last thing? Well, I do.

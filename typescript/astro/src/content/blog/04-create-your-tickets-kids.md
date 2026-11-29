@@ -2,6 +2,7 @@
 title: "04: create your tickets kids"
 description: "impact is measured in tickets, not fixes"
 pubDate: "Nov 24, 2026"
+tags: ["2026", "rant"]
 ---
 
 I don't like doing things around the stuff I need to do. I don't like ironing my shirts, I don't like to peel mushrooms and I don't like Jira. I get _why_ you should do all that, but I just think of these as a waste of time.
