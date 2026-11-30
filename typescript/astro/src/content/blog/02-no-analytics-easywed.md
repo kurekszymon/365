@@ -22,7 +22,7 @@ Why didn't I find it sooner? I was focused on developing application further to 
 
 ![cookieless tracking toggle from settings](../../assets/02-no-analytics-easywed/cookieless_tracking.png)
 
-Does it matter? Not much - I don't get money from this and I _will_ post more reels/tiktos/videos about `easywed.` going forward, so insights will appear with time. I just have no idea how many people actually tried the app.
+Does it matter? I don't think it does - I don't get money from this and I _will_ post more reels/tiktos/videos about `easywed.` going forward, so insights will appear with time. I just have no idea how many people actually tried the app.
 
 Lesson learned - check your analytics before releases, because afterwards you may not know anything about how it went.
 

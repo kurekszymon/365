@@ -111,7 +111,7 @@ On 15th of August I released v1. A day later I started the CRM: tenants, venue s
 
 In September I picked up [Remotion](https://www.remotion.dev) and started to make videos. Teasers, walkthroughs, a _chill wed_ series of reels, all in Polish and English, posted on Instagram and TikTok. And then wedding planners started to sign up on their own. Even the ones who never replied when I reached out months earlier. Social media has a real influence, even if you don't like it.
 
-easywed. gained momentum, and I felt it too. I applied for startup programmes at PostHog and Web Summit and got accepted to both (I wrote about [the analytics part](/02-no-analytics-easywed) and [the tech bro part](/03-living-like-a-tech-bro-easywed) already). It really felt amazing.
+I felt like easywed. was gaining momentum. I applied for startup programmes at PostHog and Web Summit and got accepted to both (I wrote about [the analytics part](/02-no-analytics-easywed) and [the tech bro part](/03-living-like-a-tech-bro-easywed) already). It really felt amazing.
 
 Between August and October I shipped 11 releases, from v1 to v1.3.3. The last one went out on 16th of October.
 
@@ -128,3 +128,15 @@ Being the only dev, infra guy, marketer and salesperson on this project showed m
 And in numbers: 894 commits between March and October, at least one every single day. 726 of them, so about 81%, went to easywed. and its videos. The rest was the March exploring (Java, PHP, vvscode (Rust code editor mentioned before), the session replay rebuild), this blog, a few side projects in May and MomChat (on device AI model for mothers to not share their kids info with AI companies) in October.
 
 ![commits to projects between March and October](../../assets/05-one-commit-at-a-time/commits-easywed-march-oct.png)
+
+<!-- ## October - December -->
+
+<!-- Started university, trying out on ai chat mom, esp32, all the personal stuff etc etc. -->
+
+## Going forward
+
+2026 was done in `365` which was both great and exhausting. To give myself more room and learning space I'll aim for `52w`, and do 1 post/write-up/article a week.
+
+Having a week to prepare that I think it _will be_ challenging, but at least I could do more one day and nothing the other? We'll see how it goes.
+
+I plan for everything to be available here on this page.
