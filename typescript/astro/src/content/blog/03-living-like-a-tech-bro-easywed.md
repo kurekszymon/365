@@ -11,7 +11,7 @@ When I found out about Web Summit in Lisbon, it felt like I'd hit a bullseye - g
 
 It was not so great when I visited _Book tickets_ page - 900€ (1295€ as of writing this post)?!
 
-![Web Summit ticket prices](../../assets/websummit-tickets.png)
+![Web Summit ticket prices](../../assets/03-living-like-a-tech-bro-easywed/websummit-tickets.png)
 
 I was talking about it with my team lead, and he told me about [the developer program](https://websummit.com/developers) where you can join the conference for free if you have some open-source contributions, or based on the info from the website:
 
@@ -19,13 +19,13 @@ I was talking about it with my team lead, and he told me about [the developer pr
 
 At the time I was able to merge my changes to `electron/packager`, smaller PRs in `cypress` and even some docs in `TanStack`, `PostHog`, `electron` or `OCaml.org` - seems like an easy way to get in, huh.
 
-![github.com/kurekszymon contribution chart](../../assets/github-contribution.png)
+![github.com/kurekszymon contribution chart](../../assets/shared/github-contribution.png)
 
 Except, you need to actually remember to apply when the time window opens, which is hard when you don't use calendars, so I missed the deadline. Bummer, I know.
 
 Next thing I know is I'm browsing instagram stories and seeing an ad to apply for a startup program. So I did. Filled in the details, got a call on Monday, and.. `easywed.` will have a booth at Web Summit Lisbon, where my wife and I will be talking about it with anyone interested (or not, I am hyped enough to nag people anyway).
 
-![easywed featured on web summit page](../../assets/easywed-featured.png)
+![easywed featured on web summit page](../../assets/03-living-like-a-tech-bro-easywed/easywed-featured.png)
 
 **_here's my tech bro starter pack (as an unexpected startup owner):_**
 
