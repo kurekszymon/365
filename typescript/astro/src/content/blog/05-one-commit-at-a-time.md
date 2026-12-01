@@ -2,7 +2,7 @@
 title: "05: one commit at a time 🚧 -- WIP"
 description: "what I learned through forcing myself to think of programming every day"
 pubDate: "Dec 31, 2026"
-tags: ["2026", "365"]
+tags: ["365"]
 ---
 
 Last year I was playing one of my favorite games a little bit too much.
