@@ -1,6 +1,6 @@
 ---
 title: "02: no analytics is the worst analytics"
-description: "Note to myself to do one last check before"
+description: "Note to myself to do one last check before deploying"
 pubDate: "Sep 25, 2026"
 tags: ["2026", "easywed"]
 ---

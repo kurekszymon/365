@@ -109,7 +109,7 @@ On 15th of August I released v1. A day later I started the CRM: tenants, venue s
 
 ![easywed v1 landing page](../../assets/05-one-commit-at-a-time/easywed-landing-page.png)
 
-In September I picked up [Remotion](https://www.remotion.dev) and started to make videos. Teasers, walkthroughs, a _chill wed_ series of reels, all in Polish and English, posted on Instagram and TikTok. And then wedding planners started to sign up on their own. Even the ones who never replied when I reached out months earlier. Social media has a real influence, even if you don't like it.
+In September I picked up [Remotion](https://www.remotion.dev) and started to make videos. Teasers, walkthroughs, a _chill wed_ series of reels, all in Polish, since I wanted to first target polish wedding market, posted on Instagram and TikTok. And then wedding planners started to sign up on their own. Even the ones who never replied when I reached out months earlier. Social media has a real influence, even if you don't like it.
 
 I felt like easywed. was gaining momentum. I applied for startup programmes at PostHog and Web Summit and got accepted to both (I wrote about [the analytics part](/02-no-analytics-easywed) and [the tech bro part](/03-living-like-a-tech-bro-easywed) already). It really felt amazing.
 
