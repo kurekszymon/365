@@ -2,19 +2,39 @@
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../layouts/BlogPost.astro';
 
+const WORDS_PER_MINUTE = 220;
+
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
-	return posts.map((post) => ({
+	const posts = (await getCollection('blog')).sort(
+		(a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf(),
+	);
+	return posts.map((post, i) => ({
 		params: { slug: post.id },
-		props: post,
+		props: { post, prev: posts[i - 1], next: posts[i + 1] },
 	}));
 }
-type Props = CollectionEntry<'blog'>;
 
-const post = Astro.props;
+interface Props {
+	post: CollectionEntry<'blog'>;
+	prev?: CollectionEntry<'blog'>;
+	next?: CollectionEntry<'blog'>;
+}
+
+const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
+
+// Rough word count: drop images, HTML comments and link targets, keep the text.
+const text = (post.body ?? '')
+	.replace(/<!--[\s\S]*?-->/g, '')
+	.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+	.replace(/\]\([^)]*\)/g, ']');
+const words = text.split(/\s+/).filter(Boolean).length;
+const readingTime = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+
+const link = (entry?: CollectionEntry<'blog'>) =>
+	entry && { href: `/${entry.id}`, title: entry.data.title };
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} readingTime={readingTime} prev={link(prev)} next={link(next)}>
 	<Content />
 </BlogPost>

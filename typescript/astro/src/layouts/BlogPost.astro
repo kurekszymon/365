@@ -4,7 +4,15 @@ import type { CollectionEntry } from "astro:content";
 import FormattedDate from "../components/FormattedDate.astro";
 import Base from "./Base.astro";
 
-type Props = CollectionEntry<"blog">["data"];
+type PostLink = { href: string; title: string };
+
+type Props = CollectionEntry<"blog">["data"] & {
+	readingTime: number;
+	/** Older post. */
+	prev?: PostLink;
+	/** Newer post. */
+	next?: PostLink;
+};
 
 const {
 	title,
@@ -12,7 +20,9 @@ const {
 	pubDate,
 	updatedDate,
 	heroImage,
-	tags = [],
+	readingTime,
+	prev,
+	next,
 } = Astro.props;
 ---
 
@@ -20,13 +30,13 @@ const {
 	<article>
 		<h1>{title}</h1>
 		<p class="meta">
-			<FormattedDate date={pubDate} />
-			{tags.length > 0 && <span>· {tags.join(", ")}</span>}
+			<FormattedDate date={pubDate} />{" · "}{readingTime} min read
 			{
 				updatedDate && (
-					<span>
-						· updated <FormattedDate date={updatedDate} />
-					</span>
+					<>
+						{" · updated "}
+						<FormattedDate date={updatedDate} />
+					</>
 				)
 			}
 		</p>
@@ -44,6 +54,24 @@ const {
 		}
 		<slot />
 	</article>
+	{
+		(prev || next) && (
+			<nav class="post-nav" aria-label="More posts">
+				{prev && (
+					<a class="prev" href={prev.href} rel="prev">
+						<span class="label">← older</span>
+						<span>{prev.title}</span>
+					</a>
+				)}
+				{next && (
+					<a class="next" href={next.href} rel="next">
+						<span class="label">newer →</span>
+						<span>{next.title}</span>
+					</a>
+				)}
+			</nav>
+		)
+	}
 </Base>
 
 <style>
@@ -59,6 +87,39 @@ const {
 	article :global(li) {
 		text-align: justify;
 		hyphens: auto;
+	}
+	.post-nav {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--border);
+	}
+	.post-nav a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		text-decoration: none;
+	}
+	.post-nav a:hover span:last-child {
+		text-decoration: underline;
+	}
+	.post-nav .next {
+		grid-column: 2;
+		text-align: right;
+	}
+	.post-nav .label {
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+	@media (max-width: 30rem) {
+		.post-nav {
+			grid-template-columns: 1fr;
+		}
+		.post-nav .next {
+			grid-column: 1;
+		}
 	}
 	.hero {
 		display: block;
