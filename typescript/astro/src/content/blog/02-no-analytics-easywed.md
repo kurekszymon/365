@@ -1,7 +1,8 @@
 ---
-title: "02: no analytics is the worst analytics"
+title: "02: no analytics is... the worst analytics"
 description: "Note to myself to do one last check before deploying"
 pubDate: "Sep 25, 2026"
+cardTitle: "no analytics is... \nthe worst analytics"
 tags: ["easywed"]
 ---
 

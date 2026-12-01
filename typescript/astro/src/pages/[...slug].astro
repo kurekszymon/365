@@ -35,6 +35,6 @@ const link = (entry?: CollectionEntry<'blog'>) =>
 	entry && { href: `/${entry.id}`, title: entry.data.title };
 ---
 
-<BlogPost {...post.data} readingTime={readingTime} prev={link(prev)} next={link(next)}>
+<BlogPost {...post.data} id={post.id} readingTime={readingTime} prev={link(prev)} next={link(next)}>
 	<Content />
 </BlogPost>

@@ -12,6 +12,8 @@ type Props = CollectionEntry<"blog">["data"] & {
 	prev?: PostLink;
 	/** Newer post. */
 	next?: PostLink;
+	/** Post id, used for the generated share card at /og/<id>.png. */
+	id: string;
 };
 
 const {
@@ -23,10 +25,14 @@ const {
 	readingTime,
 	prev,
 	next,
+	id,
 } = Astro.props;
+
+// A hero image doubles as the share image; otherwise use the generated card.
+const shareImage = heroImage ?? { src: `/og/${id}.png`, width: 1200, height: 630 };
 ---
 
-<Base title={title} description={description} image={heroImage}>
+<Base title={title} description={description} image={shareImage}>
 	<article>
 		<h1>{title}</h1>
 		<p class="meta">
