@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+	<!-- Redrawn from src/assets/shared/github.png on a 16-unit grid so it stays sharp at 16/32/48 px. -->
+	<rect width="16" height="16" rx="3" fill="#f0f0f0" shape-rendering="geometricPrecision" />
+	<path fill="#8f5dcf" d="M3 3h4v2H3zM9 3h4v2H9zM5 5h2v2H5zM9 5h2v2H9zM7 7h2v2H7zM5 9h6v2H5zM7 11h2v2H7z" />
+</svg>
