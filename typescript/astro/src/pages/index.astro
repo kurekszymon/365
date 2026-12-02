@@ -59,6 +59,7 @@ const posts = (await getCollection("blog")).sort(
 		margin-left: 0.5rem;
 		color: var(--muted);
 		font-size: 0.85rem;
+		white-space: nowrap;
 	}
 
 	@media (max-width: 30rem) {
@@ -68,9 +69,6 @@ const posts = (await getCollection("blog")).sort(
 		}
 		.date {
 			order: 2;
-		}
-		.tags {
-			margin-left: 0;
 		}
 	}
 </style>

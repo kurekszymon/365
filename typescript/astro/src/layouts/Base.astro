@@ -31,10 +31,17 @@ const { title, description, image, home = false } = Astro.props;
 	body {
 		display: flex;
 		min-height: 100vh;
+		min-height: 100dvh;
 		flex-direction: column;
 	}
 	main {
 		flex: 1;
 		padding-bottom: 3rem;
+	}
+	/* Small phones (iPhone SE: 375×667): tighter spacing so the home page fits. */
+	@media (max-width: 30rem) {
+		main {
+			padding-bottom: 1.5rem;
+		}
 	}
 </style>
