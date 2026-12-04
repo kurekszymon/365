@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import FormattedDate from "../components/FormattedDate.astro";
+import PostList from "../components/PostList.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import Base from "../layouts/Base.astro";
 
@@ -10,65 +10,5 @@ const posts = (await getCollection("blog")).sort(
 ---
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION} home>
-	<ul class="posts">
-		{
-			posts.map((post) => (
-				<li>
-					<span class="date">
-						<FormattedDate date={post.data.pubDate} />
-					</span>
-					<span class="entry">
-						<a href={`/${post.id}`}>{post.data.title}</a>
-						{post.data.tags && post.data.tags.length > 0 && (
-							<span class="tags">{post.data.tags.join(", ")}</span>
-						)}
-					</span>
-				</li>
-			))
-		}
-	</ul>
-	{posts.length === 0 && <p class="date">Nothing published yet.</p>}
+	<PostList posts={posts} />
 </Base>
-
-<style>
-	.posts {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	.posts li {
-		display: grid;
-		grid-template-columns: 7rem 1fr;
-		gap: 0 1rem;
-		align-items: baseline;
-		padding: 0.6rem 0;
-		border-bottom: 1px solid var(--border);
-	}
-	.date {
-		color: var(--muted);
-		font-size: 0.9rem;
-		font-variant-numeric: tabular-nums;
-	}
-	.entry a {
-		text-decoration: none;
-	}
-	.entry a:hover {
-		text-decoration: underline;
-	}
-	.tags {
-		margin-left: 0.5rem;
-		color: var(--muted);
-		font-size: 0.85rem;
-		white-space: nowrap;
-	}
-
-	@media (max-width: 30rem) {
-		.posts li {
-			grid-template-columns: 1fr;
-			gap: 0.15rem;
-		}
-		.date {
-			order: 2;
-		}
-	}
-</style>
