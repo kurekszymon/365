@@ -4,9 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { type CollectionEntry, getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import satori from 'satori';
 import { SITE_TITLE } from '../../consts';
+import { getPosts } from '../../lib/posts';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -21,7 +22,7 @@ const COLORS = {
 };
 
 export const getStaticPaths = (async () => {
-	const posts = await getCollection('blog');
+	const posts = await getPosts();
 	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }) satisfies GetStaticPaths;
 

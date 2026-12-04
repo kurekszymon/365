@@ -18,6 +18,7 @@ const { posts } = Astro.props;
 				</span>
 				<span class="entry">
 					<a href={`/${post.id}`}>{post.data.title}</a>
+					{post.data.draft && <span class="draft">draft</span>}
 					{post.data.tags.length > 0 && (
 						<span class="tags">
 							{post.data.tags.map((tag) => (
@@ -61,6 +62,14 @@ const { posts } = Astro.props;
 		margin-left: 0.5rem;
 		font-size: 0.85rem;
 		white-space: nowrap;
+	}
+	.draft {
+		margin-left: 0.5rem;
+		padding: 0 0.35rem;
+		border: 1px dashed var(--muted);
+		border-radius: 4px;
+		color: var(--muted);
+		font-size: 0.75rem;
 	}
 	.tags a {
 		color: var(--muted);

@@ -17,6 +17,8 @@ const blog = defineCollection({
       // Share-card title; "\n" forces a line break. Defaults to the title.
       cardTitle: z.string().optional(),
       tags: z.array(z.string()).default([]),
+      // Drafts show up in `astro dev` only; production builds skip them.
+      draft: z.boolean().default(false),
     }),
 });
 
