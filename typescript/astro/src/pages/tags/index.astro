@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import { SITE_TITLE } from "../../consts";
+import Base from "../../layouts/Base.astro";
+
+const counts = new Map<string, number>();
+for (const post of await getCollection("blog")) {
+	for (const tag of post.data.tags) {
+		counts.set(tag, (counts.get(tag) ?? 0) + 1);
+	}
+}
+const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+
+<Base title={`${SITE_TITLE}/tags`} description="All tags used on the blog.">
+	<h1>tags</h1>
+	<ul class="tags">
+		{
+			tags.map(([tag, count]) => (
+				<li>
+					<a href={`/tags/${tag}`}>#{tag}</a>
+					<span class="count">{count}</span>
+				</li>
+			))
+		}
+	</ul>
+</Base>
+
+<style>
+	h1 {
+		margin-top: 0;
+		font-size: 1.5rem;
+	}
+	.tags {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.tags li {
+		display: flex;
+		justify-content: space-between;
+		padding: 0.6rem 0;
+		border-bottom: 1px solid var(--border);
+	}
+	.count {
+		color: var(--muted);
+		font-size: 0.9rem;
+		font-variant-numeric: tabular-nums;
+	}
+</style>

@@ -22,6 +22,7 @@ const {
 	pubDate,
 	updatedDate,
 	heroImage,
+	tags,
 	readingTime,
 	prev,
 	next,
@@ -44,6 +45,14 @@ const shareImage = heroImage ?? { src: `/og/${id}.png`, width: 1200, height: 630
 						<FormattedDate date={updatedDate} />
 					</>
 				)
+			}
+			{
+				tags.map((tag) => (
+					<>
+						{" · "}
+						<a href={`/tags/${tag}`}>#{tag}</a>
+					</>
+				))
 			}
 		</p>
 		{
@@ -88,6 +97,12 @@ const shareImage = heroImage ?? { src: `/og/${id}.png`, width: 1200, height: 630
 		margin: 0 0 2rem;
 		color: var(--muted);
 		font-size: 0.9rem;
+	}
+	.meta a {
+		color: inherit;
+	}
+	.meta a:hover {
+		color: var(--accent);
 	}
 	article :global(p),
 	article :global(li) {
