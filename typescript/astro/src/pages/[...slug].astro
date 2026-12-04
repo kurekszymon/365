@@ -1,13 +1,12 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type CollectionEntry, render } from 'astro:content';
 import BlogPost from '../layouts/BlogPost.astro';
+import { getPosts } from '../lib/posts';
 
 const WORDS_PER_MINUTE = 220;
 
 export async function getStaticPaths() {
-	const posts = (await getCollection('blog')).sort(
-		(a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf(),
-	);
+	const posts = (await getPosts()).reverse();
 	return posts.map((post, i) => ({
 		params: { slug: post.id },
 		props: { post, prev: posts[i - 1], next: posts[i + 1] },
