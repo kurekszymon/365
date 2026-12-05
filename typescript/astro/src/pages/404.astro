@@ -1,0 +1,47 @@
+---
+import PostList from "../components/PostList.astro";
+import { SITE_TITLE } from "../consts";
+import Base from "../layouts/Base.astro";
+import { getPosts } from "../lib/posts";
+
+const LATEST = 3;
+const posts = (await getPosts()).slice(0, LATEST);
+---
+
+<Base title={`${SITE_TITLE}/404`} description="Page not found.">
+	<h1>404</h1>
+	<p id="missing" hidden><code></code> does not exist.</p>
+	<script is:inline>
+		// The page is static, so the missing path is only known in the browser
+		// (Cloudflare serves 404.html at the requested URL).
+		{
+			const missing = document.getElementById("missing");
+			let path = location.pathname;
+			try {
+				path = decodeURIComponent(path);
+			} catch {}
+			missing.querySelector("code").textContent = path;
+			missing.hidden = false;
+		}
+	</script>
+	<p class="lead">
+		Nothing here - the link is broken, or the post moved. You can check one of the
+		latest:
+	</p>
+	<PostList posts={posts} />
+	<p class="all"><a href="/">all posts</a> · <a href="/tags">all tags</a></p>
+</Base>
+
+<style>
+	h1 {
+		margin-top: 0;
+		font-size: 1.5rem;
+	}
+	.lead {
+		color: var(--muted);
+	}
+	.all {
+		margin-top: 2rem;
+		font-size: 0.9rem;
+	}
+</style>
