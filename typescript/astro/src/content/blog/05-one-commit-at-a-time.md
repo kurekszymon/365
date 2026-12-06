@@ -2,7 +2,7 @@
 title: "05: one commit at a time"
 description: "what I learned through forcing myself to think of programming every day"
 pubDate: "Dec 31, 2026"
-tags: ["365"]
+tags: ["365", "easywed"]
 draft: true
 ---
 
