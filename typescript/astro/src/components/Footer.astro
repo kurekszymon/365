@@ -10,7 +10,8 @@ const lastUpdated = new Date();
 	<div class="row">
 		<span class="credit">
 			<span>Szymon Kurek</span><span class="sep" aria-hidden="true"> · </span><span
-				class="updated">updated <FormattedDate date={lastUpdated} /></span
+				class="updated">updated <FormattedDate date={lastUpdated} /><span
+					aria-hidden="true"> · </span><a href="/privacy">privacy</a></span
 			>
 		</span>
 		<div class="social-links">
@@ -73,6 +74,12 @@ const lastUpdated = new Date();
 	}
 	.updated {
 		white-space: nowrap;
+	}
+	.updated a {
+		color: var(--muted);
+	}
+	.updated a:hover {
+		color: var(--fg);
 	}
 	.row {
 		display: flex;
