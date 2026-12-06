@@ -1,11 +1,18 @@
 ---
-const today = new Date();
+import FormattedDate from "./FormattedDate.astro";
+
+// Evaluated at build time, so this is the date of the last deploy.
+const lastUpdated = new Date();
 ---
 
 <footer class="wrap">
 	<hr />
 	<div class="row">
-		<span>&copy; 2026 Szymon Kurek</span>
+		<span class="credit">
+			<span>Szymon Kurek</span><span class="sep" aria-hidden="true"> · </span><span
+				class="updated">updated <FormattedDate date={lastUpdated} /></span
+			>
+		</span>
 		<div class="social-links">
 			<a href="https://github.com/kurekszymon" target="_blank" rel="me noopener">
 				<span class="sr-only">Go to kurekszymon's Github page</span>
@@ -55,6 +62,17 @@ const today = new Date();
 		hr {
 			margin: 1.25rem 0;
 		}
+		/* Name and date on their own lines rather than an orphaned year. */
+		.credit {
+			display: flex;
+			flex-direction: column;
+		}
+		.sep {
+			display: none;
+		}
+	}
+	.updated {
+		white-space: nowrap;
 	}
 	.row {
 		display: flex;
