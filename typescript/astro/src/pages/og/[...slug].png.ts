@@ -34,7 +34,7 @@ const loadFonts = () =>
 			name: 'Atkinson',
 			weight,
 			style: 'normal' as const,
-			data: await readFile(join(process.cwd(), `public/fonts/atkinson-${file}.woff`)),
+			data: await readFile(join(process.cwd(), `src/assets/fonts/atkinson-${file}.woff`)),
 		})),
 	));
 
