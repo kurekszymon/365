@@ -39,6 +39,49 @@
 	font-display: swap;
 }
 
+/* Page transitions, natively (no JS router). Both pages must opt in, so this
+   lives in the global sheet. Browsers without support navigate as usual. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	/* Header and footer barely change between pages: swap them instantly
+	   and animate only the page content. */
+	main {
+		view-transition-name: content;
+	}
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none;
+	}
+	/* Animate each snapshot on its own rather than morphing one box into the other. */
+	::view-transition-group(content) {
+		animation: none;
+	}
+
+	/* Old content fades out, new content fades in while rising slightly. */
+	::view-transition-old(content) {
+		animation: vt-fade-out 120ms ease-in both;
+	}
+	::view-transition-new(content) {
+		animation: vt-rise-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms both;
+	}
+}
+
+@keyframes vt-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes vt-rise-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.75rem);
+	}
+}
+
 *,
 *::before,
 *::after {
