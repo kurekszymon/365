@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import FormattedDate from "../components/FormattedDate.astro";
+import ImageZoom from "../components/ImageZoom.astro";
 import Base from "./Base.astro";
 
 type PostLink = { href: string; title: string };
@@ -69,6 +70,7 @@ const shareImage = heroImage ?? { src: `/og/${id}.png`, width: 1200, height: 630
 		}
 		<slot />
 	</article>
+	<ImageZoom />
 	{
 		(prev || next) && (
 			<nav class="post-nav" aria-label="More posts">
