@@ -1,0 +1,94 @@
+---
+// "Did you like it?" footer for posts. A vote goes to /api/feedback (a D1
+// table); no counts are ever shown here. Email and LinkedIn are there for anything longer.
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../consts";
+
+interface Props {
+	/** Post id, sent with the vote. */
+	id: string;
+	title: string;
+}
+
+const { id, title } = Astro.props;
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Re: ${title}`)}`;
+---
+
+<section class="feedback" data-post={id} aria-label="Feedback">
+	<div class="ask">
+		<span>Did you like it?</span>
+		<button type="button" data-vote="up">Yes</button>
+		<button type="button" data-vote="down">No</button>
+	</div>
+	<p class="thanks" role="status" hidden>Thanks, noted.</p>
+	<p class="more">
+		Want to say more? <a href={mailto}>Email me</a> or write on{" "}
+		<a href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn</a>.
+	</p>
+</section>
+
+<script>
+	for (const box of document.querySelectorAll<HTMLElement>(".feedback[data-post]")) {
+		const ask = box.querySelector<HTMLElement>(".ask");
+		const thanks = box.querySelector<HTMLElement>(".thanks");
+		box.addEventListener("click", (event) => {
+			const button = (event.target as Element).closest<HTMLButtonElement>("button[data-vote]");
+			if (!button || !ask || !thanks) return;
+			// Fire and forget: a failed vote isn't worth bothering the reader about.
+			fetch("/api/feedback", {
+				method: "POST",
+				headers: { "content-type": "application/json" },
+				body: JSON.stringify({ post: box.dataset.post, vote: button.dataset.vote }),
+				keepalive: true,
+			}).catch(() => {});
+			ask.hidden = true;
+			thanks.hidden = false;
+		});
+	}
+</script>
+
+<style>
+	.feedback {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--border);
+	}
+	.ask {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.ask[hidden],
+	.thanks[hidden] {
+		display: none;
+	}
+	.ask span {
+		margin-right: 0.25rem;
+	}
+	button {
+		padding: 0.25rem 0.6rem;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		background: var(--surface);
+		color: inherit;
+		font: inherit;
+		font-size: 0.9rem;
+		line-height: 1.4;
+		cursor: pointer;
+	}
+	button:hover {
+		border-color: var(--accent);
+	}
+	button:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.thanks {
+		margin: 0;
+		line-height: 2.2rem;
+	}
+	.more {
+		margin: 0.75rem 0 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+</style>

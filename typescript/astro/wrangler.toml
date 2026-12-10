@@ -1,0 +1,12 @@
+# Cloudflare Pages config. With this file present it is the source of truth for
+# the project's bindings: anything set only in the dashboard is overridden on deploy.
+name = "kurek"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+# Post feedback votes (functions/api/feedback.ts). Browse them in the dashboard:
+# Storage & Databases → D1 → post_feedback.
+[[d1_databases]]
+binding = "DB"
+database_name = "post_feedback"
+database_id = "16288c8b-a92a-443e-b3dc-5641b8ab1ad9"
