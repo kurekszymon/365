@@ -6,6 +6,18 @@ tags: ["365", "easywed"]
 draft: true
 ---
 
+## tl;dr
+
+- Started 2026 with ambitions to learn C++ to be better at the WASM project I was assigned to at work
+- Learned a ton, was thinking about programming and doing something programming-related every day of 2026 alongside a full-time job and other responsibilities
+- Throughout the year I was slowly getting more curious about the whole AI/LLM hype that at first I was reluctant about
+- Got easywed. into two startup programmes, and realized how hard marketing is
+- Went from Ask mode to Agent mode to Auto mode, and got Claude Code Architect certified - bit to help my company get a Partner status, bit for myself
+- Almost all my coding is done by AI now, unless it's faster to edit the file myself. Still figuring out how to utilize agents well, how to solve the code review bottleneck, and what engineers will even do in a few years
+- Started this page and began posting, lol! Nice to have you here :)
+
+## Why
+
 Last year I was playing one of my favorite games a little bit too much.
 
 It's an MMORPG, so you can basically do whatever you want. Powerlevel, explore the lore, dig into some secrets and unsolved mysteries (highly recommend some you could find on fanpages, like [469 by Antonio Stradivarius](https://tibiasecrets.com/article160), or [Serpentine Tower by Meadek](https://tibiasecrets.com/article141)) - for me the most interesting thing was completing a bestiary.
@@ -135,10 +147,6 @@ And in numbers: 894 commits between March and October, at least one every single
 <!-- ## October - December -->
 
 <!-- Started university, trying out on ai chat mom, esp32, all the personal stuff etc etc. -->
-
-## tl;dr
-
-Started 2026 with ambitions to learn C++ to be better at the WASM project I was assigned to at work. Throughout the year I was slowly getting more curious about the whole AI/LLM hype that at first I was reluctant to. Ask mode -> Agent mode -> Auto mode, certification for Claude Code Architect - bit to help my company get a Partner status, bit for myself. I have no idea how it all will turn out in the future, but all the coding now is done by the AI. Unless it's faster for me to edit the file manually, then I won't bother writing a prompt. Still trying to figure out the best way to use AI agents, how to solve the code review bottleneck, and what engineers will even be used for in few years.
 
 ## Going forward
 
