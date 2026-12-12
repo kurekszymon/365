@@ -4,6 +4,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
+import { copyCode } from './src/lib/copy-code.mjs';
 import { headingLinks } from './src/lib/heading-links.mjs';
 
 // https://astro.build/config
@@ -12,5 +13,6 @@ export default defineConfig({
 	integrations: [mdx(), sitemap()],
 	markdown: {
 		processor: satteri({ hastPlugins: headingLinks }),
+		shikiConfig: { transformers: [copyCode] },
 	},
 });

@@ -1,0 +1,91 @@
+---
+// Adds a copy button to code blocks fenced as ```sh copy. The rest are left alone.
+// Built in the browser, so without JavaScript there's no dead button.
+---
+
+<template id="copy-button">
+  <button class="copy" type="button" aria-label="Copy code" title="Copy code">
+    <svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path class="idle" d="M6.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path>
+        <path class="done" d="m3 8.5 3.5 3.5L13 4.5"></path>
+      </g>
+    </svg>
+  </button>
+</template>
+<span id="copy-status" class="sr-only" role="status"></span>
+
+<script>
+  const template = document.querySelector<HTMLTemplateElement>("#copy-button");
+  const status = document.querySelector("#copy-status");
+
+  // The clipboard is only available over https and on localhost.
+  if (template && status && navigator.clipboard) {
+    for (const pre of document.querySelectorAll("pre[data-copy]")) {
+      const button = template.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+      // Opaque, so long lines don't show through when they scroll under it.
+      button.style.backgroundColor = getComputedStyle(pre).backgroundColor;
+
+      // The button sits outside the pre, otherwise it would scroll with the code.
+      const block = document.createElement("div");
+      block.className = "code-block";
+      pre.replaceWith(block);
+      block.append(pre, button);
+
+      let timer: ReturnType<typeof setTimeout>;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent.trimEnd());
+        } catch {
+          status.textContent = "Couldn't copy";
+          return;
+        }
+        button.classList.add("copied");
+        status.textContent = "Copied";
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          button.classList.remove("copied");
+          status.textContent = "";
+        }, 1500);
+      });
+    }
+  }
+</script>
+
+<style is:global>
+  .code-block {
+    position: relative;
+  }
+  /* Room to scroll the end of a long line out from under the button. */
+  .code-block pre {
+    padding-right: 2.75rem;
+  }
+  .copy {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    /* Covers the corner down to the end of the first line, icon level with it. */
+    padding: 1.375rem 0.875rem 0.375rem;
+    border: 0;
+    border-radius: 0 6px 0 0;
+    /* Code blocks are dark in both color schemes. */
+    color: #9a9a96;
+    cursor: pointer;
+  }
+  .copy:hover,
+  .copy.copied {
+    color: #fff;
+  }
+  .copy:focus-visible {
+    outline: 2px solid #8fabff;
+    outline-offset: -2px;
+  }
+  .copy .done,
+  .copy.copied .idle {
+    display: none;
+  }
+  .copy.copied .done {
+    display: inline;
+  }
+</style>

@@ -1,0 +1,29 @@
+import CodeCopy from "../components/CodeCopy.astro";
+import Base from "../layouts/Base.astro";
+
+<Base
+  title="kurekszymon/install"
+  description="read posts from your terminal"
+>
+
+Since this website is hosted on `.sh` domain I thought it would be nice to have a CLI to read the content.
+I only tested it on Mac, but Linux or WSL should work fine too. I don't think it will work in Powershell or CMD.
+
+```sh copy
+curl -fsSL https://kurek.sh/cli.sh -o ~/kurek.sh
+chmod +x ~/kurek.sh
+# then just run it whenever you feel like it
+~/kurek.sh
+```
+
+It tells you if there's anything new since the last time, and lets you browse all posts or pick a tag. Posts open in `less`, so `q` gets you out.
+
+It's a [short bash script](/cli.sh), have a look before you run it. The only thing it saves is `~/.kurek.sh`, with the date of your last visit and the posts that were there. To get rid of it all:
+
+```sh copy
+rm ~/kurek.sh ~/.kurek.sh
+```
+
+<CodeCopy />
+
+</Base>

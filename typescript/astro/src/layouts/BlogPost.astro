@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import CodeCopy from "../components/CodeCopy.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import ImageZoom from "../components/ImageZoom.astro";
 import PostFeedback from "../components/PostFeedback.astro";
@@ -71,6 +72,7 @@ const shareImage = heroImage ?? { src: `/og/${id}.png`, width: 1200, height: 630
 		}
 		<slot />
 	</article>
+	<CodeCopy />
 	<ImageZoom />
 	<PostFeedback id={id} title={title} />
 	{
