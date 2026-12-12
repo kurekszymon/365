@@ -1735,6 +1735,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "astro@workspace:."
   dependencies:
+    "@astrojs/markdown-satteri": "npm:^0.4.10"
     "@astrojs/mdx": "npm:8.1.6"
     "@astrojs/rss": "npm:^4.0.20"
     "@astrojs/sitemap": "npm:3.7.6"

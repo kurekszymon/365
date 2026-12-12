@@ -113,6 +113,22 @@ const shareImage = heroImage ?? { src: `/og/${id}.png`, width: 1200, height: 630
 		text-align: justify;
 		hyphens: auto;
 	}
+	/* Headings link to themselves; the # hangs in the margin on hover. */
+	article :global(.heading-link) {
+		position: relative;
+		color: inherit;
+		text-decoration: none;
+	}
+	article :global(.heading-link:hover::before),
+	article :global(.heading-link:focus-visible::before) {
+		content: "#";
+		content: "#" / "";
+		position: absolute;
+		right: 100%;
+		padding-right: 0.3rem;
+		color: var(--muted);
+		font-weight: 400;
+	}
 	.post-nav {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
