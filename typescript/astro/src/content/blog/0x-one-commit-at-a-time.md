@@ -1,5 +1,5 @@
 ---
-title: "05: one commit at a time"
+title: "0x: one commit at a time"
 description: "what I learned through forcing myself to think of programming every day"
 pubDate: "Dec 31, 2026"
 tags: ["365", "easywed"]
@@ -26,7 +26,7 @@ Bestiary is not something unique to this game, and for those who don't know it's
 
 Every day before work, I found myself playing this game just to progress with the bestiary. When I got to top 100, I had already unlocked all the harmless, trivial and easy monsters, so each entry started to be more tedious and time consuming.
 
-![top 100 bestiary on Antica](../../assets/05-one-commit-at-a-time/top100-bestiary.png)
+![top 100 bestiary on Antica](../../assets/0x-one-commit-at-a-time/top100-bestiary.png)
 
 I thought to myself that if I spent this hour focusing on programming related activities I would be even better than I was. And so I decided that before playing a game I would make at least one commit.
 
@@ -45,11 +45,11 @@ I started 9th of December 2025, and on 1st of January I created [365](https://gi
 
 At first it didn't look like much. I wanted to give Bun a try, because of their [single-file executable](https://bun.com/docs/compiler/executables). I have a weird love for the single file entry, and it felt like _57MB Hello World_ magic. Started to port my existing project I'd built in C++, then rebuilt in Go, to TypeScript.
 
-![57 MB magic](../../assets/05-one-commit-at-a-time/57MB-magic.png)
+![57 MB magic](../../assets/0x-one-commit-at-a-time/57MB-magic.png)
 
 I would drop Bun after [their agentic migration to Rust](https://bun.com/blog/bun-in-rust) later in 2026, but that's beside the point.
 
-![rewrite bun in rust PR](../../assets/05-one-commit-at-a-time/rewrite-bun-in-rust.png)
+![rewrite bun in rust PR](../../assets/0x-one-commit-at-a-time/rewrite-bun-in-rust.png)
 
 End of 2025 I realized that everything feels like magic if you don't understand it enough.
 
@@ -88,7 +88,7 @@ I spent my time checking out Rust: reading [the Rust Book](https://doc.rust-lang
 
 Not because I'm good enough to write my own editor, but because it was right around the [Opus 4.6 release](https://www.anthropic.com/news/claude-opus-4-6).
 
-![claude opus 4.6 release headline](../../assets/05-one-commit-at-a-time/claude-opus-4.6.png)
+![claude opus 4.6 release headline](../../assets/0x-one-commit-at-a-time/claude-opus-4.6.png)
 
 I remember sitting on the train to Warsaw for the WarsawJS conference, with [Zed](https://zed.dev) open and just being amazed by how good this model was. At the same time I was vibing my code editor, creating _this page_ (still manually, with Astro, since my attention span back then limited me to only one agent) and writing my first blog post [git got good](/01-git-got-good).
 
@@ -122,7 +122,7 @@ I think that if a person doesn't need to invest anything in your product - it ha
 
 On 15th of August I released v1. A day later I started the CRM: tenants, venue subdomains, a venue menu couples can pick dishes from.
 
-![easywed v1 landing page](../../assets/05-one-commit-at-a-time/easywed-landing-page.png)
+![easywed v1 landing page](../../assets/0x-one-commit-at-a-time/easywed-landing-page.png)
 
 In September I picked up [Remotion](https://www.remotion.dev) and started to make videos. Teasers, walkthroughs, a _chill wed_ series of reels, all in Polish, since I wanted to first target the Polish wedding market, posted on Instagram and TikTok. And then wedding planners started to sign up on their own. Even the ones who never replied when I reached out months earlier. Social media has a real influence, even if you don't like it.
 
@@ -142,7 +142,7 @@ Being the only dev, infra guy, marketer and salesperson on this project showed m
 
 And in numbers: 894 commits between March and October, at least one every single day. 726 of them, so about 81%, went to easywed. and its videos. The rest was the March exploring (Java, PHP, vvscode (Rust code editor mentioned before), the session replay rebuild), this blog, a few side projects in May and MomChat (on-device AI model for mothers to not share their kids info with AI companies) in October.
 
-![commits to projects between March and October](../../assets/05-one-commit-at-a-time/commits-easywed-march-oct.png)
+![commits to projects between March and October](../../assets/0x-one-commit-at-a-time/commits-easywed-march-oct.png)
 
 <!-- ## October - December -->
 
