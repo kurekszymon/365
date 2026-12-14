@@ -6,18 +6,6 @@ tags: ["365", "easywed"]
 draft: true
 ---
 
-## tl;dr
-
-- Started 2026 with ambitions to learn C++ to be better at the WASM project I was assigned to at work
-- Learned a ton, was thinking about programming and doing something programming-related every day of 2026 alongside a full-time job and other responsibilities
-- Throughout the year I was slowly getting more curious about the whole AI/LLM hype that at first I was reluctant about
-- Got easywed. into two startup programmes, and realized how hard marketing is
-- Went from Ask mode to Agent mode to Auto mode, and got Claude Code Architect certified - bit to help my company get a Partner status, bit for myself
-- Almost all my coding is done by AI now, unless it's faster to edit the file myself. Still figuring out how to utilize agents well, how to solve the code review bottleneck, and what engineers will even do in a few years
-- Started this page and began posting, lol! Nice to have you here :)
-
-## Why
-
 Last year I was playing one of my favorite games a little bit too much.
 
 It's an MMORPG, so you can basically do whatever you want. Powerlevel, explore the lore, dig into some secrets and unsolved mysteries (highly recommend some you could find on fanpages, like [469 by Antonio Stradivarius](https://tibiasecrets.com/article160), or [Serpentine Tower by Meadek](https://tibiasecrets.com/article141)) - for me the most interesting thing was completing a bestiary.
@@ -37,121 +25,86 @@ Rules are simple:
 
 It can be anything: a project change, some API / programming language I want to try, writing a blog post, or reading something interesting that I want to save somewhere I can find (because my notetaking is really shitty).
 
-## December and January
+---
 
-I started 9th of December 2025, and on 1st of January I created [365](https://github.com/kurekszymon/365). A repo I've committed to every day since. And oh boy, was it worth it.
+On December 9th 2025 I started doing just that. Every day, little change just to check out what I read about on twitter, or what caught my eye and I found interesting. Just to feed my curiosity, and get this one thing done before playing a game.
 
-![github contribution chart](../../assets/shared/github-contribution.png)
+Due to my weird love of having an executable out of a program, I wanted to give Bun a try. They have [single-file executable](https://bun.com/docs/compiler/executables) feature, that basically packs your program alongside with runtime and let's you ship JS code as a file that anyone can run, without all the hustle of having node etc.
 
-At first it didn't look like much. I wanted to give Bun a try, because of their [single-file executable](https://bun.com/docs/compiler/executables). I have a weird love for the single file entry, and it felt like _57MB Hello World_ magic. Started to port my existing project I'd built in C++, then rebuilt in Go, to TypeScript.
+It's great! Bit wasteful, since you need 57 MB disk space just to say _Hello World_, but it's way easier than doing it in other languages - `bun build [...] --outfile bin/kurek.sh`
 
 ![57 MB magic](../../assets/0x-one-commit-at-a-time/57MB-magic.png)
 
-I would drop Bun after [their agentic migration to Rust](https://bun.com/blog/bun-in-rust) later in 2026, but that's beside the point.
+First point of the list - ✅ (it's not AI checkmark, I promise I pasted it here myself). Ported my app to typescript, used TDD to form my opinion if it does make sense or not (definitely good to have describe desired output when working with AI) and checked out Bun.
+
+I would later drop Bun after [their agentic migration to Rust](https://bun.com/blog/bun-in-rust), but that's beside the point, and at the start I was really happy with it. Made many things really simple with no extra deps, like a swiss knife.
 
 ![rewrite bun in rust PR](../../assets/0x-one-commit-at-a-time/rewrite-bun-in-rust.png)
 
-End of 2025 I realized that everything feels like magic if you don't understand it enough.
+---
 
-I thought that the engineer that designed the system I worked on through 2025 was a genius, I couldn't understand how they got a C++ WASM app to communicate over something called `InterTabCommunication` between two instances of the app. I imagined some super complex, custom written C++ protocol to solve this unimaginably hard (for me) problem.
+End of 2025 was really stressful for me at work. I was a part of a WASM (C++/React) project at work and we wanted to make the January release with the in-call AI agent that would help troubleshoot issues based on the things discussed in the call and past sessions.
 
-And when you are working to make your target platform better and within deadlines, there is a tradeoff between understanding and delivery, so I didn't have the time to properly investigate it on my own.
+Due to the nature of shared codebase between platforms, some things that would be normally _easy_, like invoking `window.open` on the JS side, are not as easy since you need to go through C++ layer to pass those events, so each client can do what it needs to. I'm not a C++ dev, although after a full year of working in this project it was probably first time in my life when I felt like a real software engineer.
 
-After that I needed to make some changes to a WebRTC + Java Backend project and stumbled upon this sprinkle of magic, which is [BroadcastChannel](https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel).
+The codebase I worked on used something called `InterTabCommunication`, which felt like magic to me. At work you have deadlines, and you rarely get a chance to dig into every part of the system, so I never looked inside. To me it was a facade for some super complex C++ code that let browser tabs talk to each other. Written by a genius, I presume.
 
-The whole year I thought I was just following some genius's footsteps and then poof - it's just a builtin Web API. I felt so dumb and so empowered at the same time. You don't need a genius. You need someone who knows what to look for. _Even if it's something obscure_.
+Same time I needed to fix some things in Java/Angular WebRTC application, where `Disconnected` signal from the call participant was not received on the other end. Or so it seemed like, because the event was in fact received, but the application code didn't know what tab to close. Sounds similar right?
 
-<!-- ![some bc img]() -->
+Turns out for both cases it was just a BroadcastChannel, built-in Web API that let's tabs talk to each other, not some genius writing. I felt so dumb..
 
-And so I started to dig into Web APIs:
+..and empowered at the same time. That's when I realize you don't need to be a genius, just need to be aware of things you could use. I created [365](https://github.com/kurekszymon/365) to track my progress every day and dedicated my next month to learn and check out different Web APIs. Canvas, WebRTC, WebGPU, BroadcastChannel, iframes - you name it.
 
-- BroadcastChannel
-- WebRTC
-- WebGL
-- Canvas
-- OffscreenCanvas
-- localStorage
-- IndexedDB
-- etc.
+---
 
-...and also to better align with my work profile
+I'm a huge fan of VS Code. It was the editor in which I started to program. In November 2025 I found a bug in it, and I [raised a pr](https://github.com/microsoft/vscode/pull/278371) to fix it. It was a big thing for me! Contributing to one of the biggest TS projects _and_ my favorite editor? How cool is that?!
 
-- C++ and emscripten
+It was never merged. They [fixed it internally](https://github.com/microsoft/vscode/commit/d7c3e6f0766ad7a2b326412d056bc956b4b21294) on Jan 9. I was devastated.
 
-Work projects change, and once again I was left without a reason to study for work.
+Decided I will try some other editors, so that I can switch off of VS Code. Does that make me sore loser? Maybe.
 
-But hey, besides all that I was able to score my first OSS contributions to [electron/electron](https://github.com/electron/electron/commit/24526ccd390664a005a93dd464cc774e6a868977) and [electron/packager](https://github.com/electron/packager/commit/13d93d35415b37045121fb42cd15a75d23e60a68), giving it a go to better understand so-called InterProcessCommunication and stuff around desktop apps and webviews. I think it's cool.
+I went off to first alternative that came to my mind, which was this new, all shiny [Zed](https://zed.dev) that was gaining popularity. Problem is - I am really profficient with VS Code. I know all the shortcuts, I can find my way in documents, I don't need to touch the pad to do anything in this editor. With Zed however it was not as easy.
 
-## February - March
+The biggest issue by far for me was [lack of unified command palette](https://github.com/zed-industries/zed/issues/15896) - issue opened since Aug 7, 2024. It's really something I commonly use in VSCode - I don't know the keybind for specific palettes, I always press `cmd p` and start typing what I need like `> {command}` or `:420` to go to specific line number, or simply `fileName.ts` to just quickly jump between the files without the need to open or click on the file explorer.
 
-I spent my time checking out Rust: reading [the Rust Book](https://doc.rust-lang.org/book/), doing rustlings, trying out code editors since I was annoyed with VS Code and even trying to write my own in Rust!
+I wanted to make a switch, but my muscle memory didn't.
 
-Not because I'm good enough to write my own editor, but because it was right around the [Opus 4.6 release](https://www.anthropic.com/news/claude-opus-4-6).
+In March I went to WarsawJS conference - and decided I will try building my own code editor instead. That will be as close to what I want from VSCode, but built on top of GPUI framework powering Zed.
+
+Not because I'm good enough to write my own editor in rust (language I have no idea about), but because it was right around the [Opus 4.6 release](https://www.anthropic.com/news/claude-opus-4-6), and I wanted to check if Opus can.
 
 ![claude opus 4.6 release headline](../../assets/0x-one-commit-at-a-time/claude-opus-4.6.png)
 
-I remember sitting on the train to Warsaw for the WarsawJS conference, with [Zed](https://zed.dev) open and just being amazed by how good this model was. At the same time I was vibing my code editor, creating _this page_ (still manually, with Astro, since my attention span back then limited me to only one agent) and writing my first blog post [git got good](/01-git-got-good).
+I remember being amazed by how good this model was. It blew me away. And that's also the time when I went back to VS Code.
 
-I was comparing Rust to C++ I worked with in 2025, learned some new data structures, and even made a working ~~code~~ text editor.
+The only AI provider I had at that time was Github Copilot. I wasn't a vibe coder to own a Claude Code at that time, I was a serious dev that just wants to ask AI about problems he's facing, why would I need Claude Code? I guess people only learn from their own mistakes.
 
-That's when I decided to put real time into learning to work with agents. Until then I was either too ignorant, or the models weren't good enough, to even consider it.
+With Opus agent being busy in Zed with the code editor I was doing some other project _and_ using Opus in VS Code. Opus in Zed was so much more accurate, implemented a code that actually worked and both of them was hooked up to the same Github Copilot subscription. I needed to know why. That's how I _accidentaly_ learned about how much a system prompt can change.
 
-_Opus 4.6 changed me, for sure_.
+---
 
-As a sidenote, after trying multiple code editors, like aforementioned Zed, Neovim or Cursor, I decided to finally stick with VSCode. I'm really proficient with it, and spending time to learn different editors felt like a waste of time, especially since all of them are similar but very different. I will probably write a post about it in the future, and if I do I'll link it here.
+I think this post may be a bit chaotic, but 2026 was indeed chaotic for me. Besides work and other responsibilities I was able to commit to `365` repo every day, getting done, or checking much more things than I initially anticipated.
 
-In March I also tried diving more into backend, trying to reproduce PostHog's session replays with rrweb and Fastify. Touched some Java and PHP and since we started to plan the wedding, and my spatial imagination is worse than a 7-year-old's - I started to create easywed. and that's what taught me the most this year.
+- bun
+- web APIs
+- getting irritated with VS Code and exploring other code editors
+- trying out rust
+- becoming a small startup owner
+- sucking hard at marketing
+- pausing a startup
+- getting back to university
+- electronics, microcontrolers, soldering
+- writing blog posts and stumbling into weird post-deployment issues
+- getting more and more into AI
 
-## April - October (being the product owner?)
+every bullet is a story of its own, but the AI is the one that made me think the most throughout this year. Will it eventually replace software devs? What's the best way of working with it? Do you _actually_ need to give it context? How do I set up an agent to test it for me? How do I set up software factory, so I only control the direction of the project?
 
-easywed. started on 21st of March with a PRD written by Claude and a TanStack Start init. All I wanted was to see how much room we'd have for the dancefloor, given the wedding hall and the amount of guests we'd invite.
+Each question raises another one. Each blog post read makes me want to read more about the topic. FOMO with AI is huge, and you can't know everything, but getting a hang of it and actually making use of it comes naturally the more you do it.
 
-Two weeks later I deleted the planner AI wrote for me and wrote it again myself. Then I added a database and invites, so we could both edit the plan. Then CSV and PDF exports, so we could share it with other people. And along the way dietary preferences, kids and age groups, because someone has to know who's vegetarian (of course we didn't mark everyone correctly).
+I don't know the future. After this year I genuinely believe that even if you won't be able to write software (or control AI that writes software) professionaly for a living, you will be able to learn something if you commit to it.
 
-<!-- ![early planner screenshot]() -->
+AI adoption is getting bigger and bigger each month, probably with the same pace as AI models capabilities. With the speed of code or text generation, both of these are disposable assets - you can just ask for it to be regenerated with new capabilities without spending as much time as it was needed before to make it as you want.
 
-Not everything survived. I spent late April and early May on an invitation designer: two sides, free hand dragging, inline edits, undo / redo. On 3rd of June I removed the whole feature. I thought it could be a separate product that doesn't necessarily correspond well with easywed., but a while later I dropped the idea - I just didn't find it interesting enough, and my taste in nice things is... not great, to say the least.
+_Taste is the new moat_ people say. I don't think taste is a passive, fixed trait. I believe it can be built from accumulated inputs, shaped by exposure and pattern recognition. Like a muscle. So put yourself out there and train it.
 
-It was such a great journey. We had so much fun planning our wedding with a tool I had total control over, pushing changes when my wife was preparing tea so we could work without this thing that annoyed us. I was proud enough to show it to family, friends, and even recruiters who wanted me to work on different projects.
-
-As a person who always seeks an opportunity to make their own product, I thought to myself - this is it. That's what I was looking for ever since I started programming.
-
-So I went to wedding planners, offered it for free, even tailored it to what I saw on their Instagram stories and... nothing! A few likes, a few DMs, no answer.
-
-I think that if a person doesn't need to invest anything in your product - it has no value to them. So I changed my strategy. easywed. would be free for couples, or for anyone on the internet, and I'd build a CRM for wedding venues, since they still run on outdated Excel sheets and pieces of paper.
-
-On 15th of August I released v1. A day later I started the CRM: tenants, venue subdomains, a venue menu couples can pick dishes from.
-
-![easywed v1 landing page](../../assets/0x-one-commit-at-a-time/easywed-landing-page.png)
-
-In September I picked up [Remotion](https://www.remotion.dev) and started to make videos. Teasers, walkthroughs, a _chill wed_ series of reels, all in Polish, since I wanted to first target the Polish wedding market, posted on Instagram and TikTok. And then wedding planners started to sign up on their own. Even the ones who never replied when I reached out months earlier. Social media has a real influence, even if you don't like it.
-
-I felt like easywed. was gaining momentum. I applied for startup programmes at PostHog and Web Summit and got accepted to both (I wrote about [the analytics part](/02-no-analytics-easywed) and [the tech bro part](/03-living-like-a-tech-bro-easywed) already). It really felt amazing.
-
-Between August and October I shipped 11 releases, from v1 to v1.3.3. The last one went out on 16th of October.
-
-And then life happened. Efforts on easywed. were paused, because I was low on time and resources to continue. Not everything is lost though. The idea is there, progress was made, and I don't think it needs much to be up and running again. The Web Summit crew offered that we could join next year, so our entry isn't lost - that's class, and I really appreciate it.
-
-Being the only dev, infra guy, marketer and salesperson on this project showed me how much effort running a product takes:
-
-- Marketing is hard.
-- Recording videos is hard.
-- Creating content is hard.
-- A set of checks before deployment... helps. Bonus points if it's interactive, so it needs your input before anything goes out.
-- Maintaining two versions is hard. I kept the CRM on main and released from a branch / tag, only because of how GitHub counts contributions. Next time it's `stable` on main and feature branches that rebase off of it - probably why it's common practice in the first place.
-
-And in numbers: 894 commits between March and October, at least one every single day. 726 of them, so about 81%, went to easywed. and its videos. The rest was the March exploring (Java, PHP, vvscode (Rust code editor mentioned before), the session replay rebuild), this blog, a few side projects in May and MomChat (on-device AI model for mothers to not share their kids info with AI companies) in October.
-
-![commits to projects between March and October](../../assets/0x-one-commit-at-a-time/commits-easywed-march-oct.png)
-
-<!-- ## October - December -->
-
-<!-- Started university, trying out on ai chat mom, esp32, all the personal stuff etc etc. -->
-
-## Going forward
-
-2026 was done in `365` which was both great and exhausting. To give myself more room and learning space I'll aim for `52w`, and do 1 post/write-up/article a week.
-
-Having a week per post _will be_ challenging, but at least I can do more one day and nothing the next? We'll see how it goes.
-
-I plan for everything to be available here on this page.
+Make yourself useful.
