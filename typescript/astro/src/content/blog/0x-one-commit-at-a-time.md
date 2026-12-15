@@ -69,17 +69,23 @@ The biggest issue by far for me was [lack of unified command palette](https://gi
 
 I wanted to make a switch, but my muscle memory didn't.
 
-In March I went to WarsawJS conference - and decided I will try building my own code editor instead. That will be as close to what I want from VSCode, but built on top of GPUI framework powering Zed.
+In March, on the train to WarsawJS conference - I to build my own code editor instead. That will be as close to what I want from VSCode, but built on top of GPUI framework powering Zed.
 
-Not because I'm good enough to write my own editor in rust (language I have no idea about), but because it was right around the [Opus 4.6 release](https://www.anthropic.com/news/claude-opus-4-6), and I wanted to check if Opus can.
+Not because I'm good enough to write my own editor in rust (language I just started to read about), but because it was right around the [Opus 4.6 release](https://www.anthropic.com/news/claude-opus-4-6), and I wanted to check if Opus can.
 
 ![claude opus 4.6 release headline](../../assets/0x-one-commit-at-a-time/claude-opus-4.6.png)
 
-I remember being amazed by how good this model was. It blew me away. And that's also the time when I went back to VS Code.
+I remember being amazed by how good this model was. It blew me away.
 
-The only AI provider I had at that time was Github Copilot. I wasn't a vibe coder to own a Claude Code at that time, I was a serious dev that just wants to ask AI about problems he's facing, why would I need Claude Code? I guess people only learn from their own mistakes.
+The only AI provider I had at that time was Github Copilot. I wasn't a vibe coder to own a Claude Code at that time, I was a serious dev that just wants to ask AI about problems he's facing, why would I need Claude Code? Considering how wide spread it is now, and how much I personally use it - I guess people only learn from their own mistakes.
 
-With Opus agent being busy in Zed with the code editor I was doing some other project _and_ using Opus in VS Code. Opus in Zed was so much more accurate, implemented a code that actually worked and both of them was hooked up to the same Github Copilot subscription. I needed to know why. That's how I _accidentaly_ learned about how much a system prompt can change.
+With Opus agent being busy in Zed with the code editor I was doing some other project _and_ using Opus in VS Code. Opus in Zed was so much more accurate, implemented a code that actually worked and both of them was hooked up to the same Github Copilot subscription. I needed to know why. That's how I _accidentaly_ learned about how much a system prompt can change. Still, even with Opus doing better in Zed, I was way more effective in VS Code.
+
+Time I spent in the train with coding agents resulted in somewhat usable ~~code~~ text editor. It also made me more aware of how complex code editors really are, and how many things we take for granted while using them.
+
+Butthurt, but back to VS Code.
+
+---
 
 ---
 
