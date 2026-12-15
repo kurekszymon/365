@@ -87,6 +87,18 @@ Butthurt, but back to VS Code.
 
 ---
 
+Some things in your life come unexpectedly, resulting in other things you wouldn't try otherwise. Me and my wife started to plan a wedding early this year. As we went to see the wedding venue and saw the gigantic space, having wedding manager describing us the plan of it like
+
+Early this year my wife and I started planning our wedding. We went to see the venue, a gigantic empty hall, and the manager walked us through it:
+
+> Here we'll put the tables, there we'll drinks so guests will have this much space for dancing.
+
+Great. But my spatial imagination is worse than a 7 year old, and I don't understand things until I see them. So I wrote a simple program to put everything onto a canvas.
+
+Tables done. Now I _actually_ see how much space we'll have for dancing. But what if I add a guest list, so we can seat friends and family? What if I add dietary preferences, so we can pass them down to the kitchen?
+
+![wedding venue planned with easywed.](../../assets/0x-one-commit-at-a-time/easywed-wed.png)
+
 ---
 
 I think this post may be a bit chaotic, but 2026 was indeed chaotic for me. Besides work and other responsibilities I was able to commit to `365` repo every day, getting done, or checking much more things than I initially anticipated.
