@@ -31,15 +31,21 @@ On December 9th 2025 I started doing just that. Every day, little change just to
 
 Due to my weird love of having an executable out of a program, I wanted to give Bun a try. They have [single-file executable](https://bun.com/docs/compiler/executables) feature, that basically packs your program alongside with runtime and let's you ship JS code as a file that anyone can run, without all the hustle of having node etc.
 
-It's great! Bit wasteful, since you need 57 MB disk space just to say _Hello World_, but it's way easier than doing it in other languages - `bun build [...] --outfile bin/kurek.sh`
-
 ![57 MB magic](../../assets/0x-one-commit-at-a-time/57MB-magic.png)
 
-First point of the list - ✅ (it's not AI checkmark, I promise I pasted it here myself). Ported my app to typescript, used TDD to form my opinion if it does make sense or not (definitely good to have describe desired output when working with AI) and checked out Bun.
+It's great! Bit wasteful, since you need 57 MB disk space just to say _Hello World_, but it's way easier than doing it in other languages:
+
+```sh
+bun build [...] --outfile bin/kurek.sh
+```
+
+First point of the list - ✅[^checkmark]. Ported my app to typescript, used TDD to form my opinion if it does make sense or not (definitely good to have describe desired output when working with AI) and checked out Bun.
 
 I would later drop Bun after [their agentic migration to Rust](https://bun.com/blog/bun-in-rust), but that's beside the point, and at the start I was really happy with it. Made many things really simple with no extra deps, like a swiss knife.
 
 ![rewrite bun in rust PR](../../assets/0x-one-commit-at-a-time/rewrite-bun-in-rust.png)
+
+[^checkmark]: it's not AI checkmark, I promise I pasted it here myself
 
 ---
 
@@ -87,17 +93,36 @@ Butthurt, but back to VS Code.
 
 ---
 
-Some things in your life come unexpectedly, resulting in other things you wouldn't try otherwise. Me and my wife started to plan a wedding early this year. As we went to see the wedding venue and saw the gigantic space, having wedding manager describing us the plan of it like
-
 Early this year my wife and I started planning our wedding. We went to see the venue, a gigantic empty hall, and the manager walked us through it:
 
-> Here we'll put the tables, there we'll drinks so guests will have this much space for dancing.
+> Here we'll put the tables, there we'll put the drinks so guests will have this much space for dancing.
 
-Great. But my spatial imagination is worse than a 7 year old, and I don't understand things until I see them. So I wrote a simple program to put everything onto a canvas.
+Great. But my spatial imagination is worse than a 7-year-old's, and I don't understand things until I see them. So I wrote a simple program to put everything onto a canvas.
 
 Tables done. Now I _actually_ see how much space we'll have for dancing. But what if I add a guest list, so we can seat friends and family? What if I add dietary preferences, so we can pass them down to the kitchen?
 
 ![wedding venue planned with easywed.](../../assets/0x-one-commit-at-a-time/easywed-wed.png)
+
+That's how `easywed.` started. Between March and October I made 894 commits, out of which 680 to easywed, and 46 to easywed-video. It accounts for 81% of all my commits over that time.[^claude]
+
+I already wrote some posts about this project [here](/02-no-analytics-easywed) and [there](/03-living-like-a-tech-bro-easywed), so I won't be duplicating that. It was the first project I thought of as a product, and the first where I owned full stack.
+
+And I don't mean backend and frontend. I mean _full_ stack:
+
+- backend (started easy with supabase, free plan for auth and db)
+- frontend (to try TanStack start - thanks to that I was able to [fix a doc](https://github.com/TanStack/router/pull/7008) in it)
+- deployments / setting up domains and email (pretty easy with cloudflare)
+- marketing (creating posts, writing captions, reaching out to a car-sharing company for potential collaboration[^traficar])
+- reaching out to potential users
+- and many more less visible ones
+
+A habit built on _it doesn't have to be big_ turned into a product. That's the most beautiful thing I've ever done in my career, and seeing users organically sign up for it is really something else.
+
+Unfortunately life happened and efforts on `easywed.` had to be paused, but I hope to get back to it with new energy next year.
+
+[^claude]: according to claude, including merge commits
+
+[^traficar]: car-sharing company collaboration, because it's common in Poland to deliver your own supplies, like beverages and alcohol to a wedding venue - having more visibility could benefit both brands
 
 ---
 
