@@ -39,7 +39,7 @@ It's great! Bit wasteful, since you need 57 MB disk space just to say _Hello Wor
 bun build [...] --outfile bin/kurek.sh
 ```
 
-First point of the list - ✅[^checkmark]. Ported my app to typescript, used TDD to form my opinion if it does make sense or not (definitely good to have the desired output described when working with AI) and checked out Bun.
+First point of the list - ✅[^checkmark]. Ported my app from Go to TypeScript, used TDD to form my opinion if it does make sense or not (definitely good to have the desired output described when working with AI) and checked out Bun.
 
 I would later drop Bun after [their agentic migration to Rust](https://bun.com/blog/bun-in-rust), but that's beside the point, and at the start I was really happy with it. Made many things really simple with no extra deps, like a swiss knife.
 
@@ -59,7 +59,7 @@ At the same time, I needed to fix some things in Java/Angular WebRTC application
 
 Turns out for both cases it was just a BroadcastChannel, built-in Web API that lets tabs talk to each other, not some genius writing. I felt so dumb..
 
-..and empowered at the same time. That's when I realized you don't need to be a genius, just need to be aware of things you could use. I created [365](https://github.com/kurekszymon/365) to track my progress every day and dedicated the next month to learn and check out different Web APIs. Canvas, WebRTC, WebGPU, BroadcastChannel, iframes - you name it.
+..and empowered at the same time. That's when I realized you don't need to be a genius, just need to be aware of things you could use. On January 1st, I created [365](https://github.com/kurekszymon/365) to track my progress every day and dedicated the next month to learn and check out different Web APIs. Canvas, WebRTC, WebGPU, BroadcastChannel, iframes - you name it.
 
 ---
 
@@ -126,28 +126,24 @@ Unfortunately life happened and efforts on `easywed.` had to be paused, but I ho
 
 ---
 
-I think this post may be a bit chaotic, but 2026 was indeed chaotic for me. Besides work and other responsibilities I was able to commit to `365` repo every day, getting through far more things than I initially anticipated.
+Starting university and life events led to pausing easywed. The `365` streak needed to keep going though. On one hand I had new responsibilities and didn't have time, on the other hand I didn't want to lose the streak, so I was stuck with only minimal commits (or changes, as I used to called them) to the `365` repo.
 
-- bun
-- web APIs
-- getting irritated with VS Code and exploring other code editors
-- trying out rust
-- becoming a small startup owner
-- sucking hard at marketing
-- pausing a startup
-- getting back to university
-- electronics, microcontrollers, soldering
-- writing blog posts and stumbling into weird post-deployment issues
-- getting more and more into AI
+Some of them were related to university, some of them to smaller projects I wanted to try - like a "smart" lamp that would dim from 100% to 0% over specified amount of time, or a chat for mums that will use on-device AI models so that Sam Altman doesn't know their kids have green poop.
+
+It's also when this blog got a few improvements and features, because if you don't know what to do, it's always good to focus on your website, right? Right?!
+
+After an exhausting year it felt both good and bad to _cheat_ like that at the end of the year. It's technically not cheating, it's only the agreement I defined at the start of this article - it doesn't have to be big, just has to make me think about what I wanted to do - and yet it felt like cheating.
+
+I think it's easy to stick to your commitment when things go well (even as far as committing on your wedding day), and it's just harder when it's not going your way. If you stick to it though, you will be happy you did.
+
+---
+
+I think this post may be a bit chaotic, but 2026 was indeed chaotic for me. Besides work and other responsibilities I was able to commit to `365` repo every day, getting through far more things than I initially anticipated.
 
 Every bullet is a story of its own, but the AI is the one that made me think the most throughout this year. Will it eventually replace software devs? What's the best way of working with it? Do you _actually_ need to give it context? How do I set up an agent to test it for me? How do I set up software factory, so I only control the direction of the project?
 
 Each question raises another one. Each blog post read makes me want to read more about the topic. FOMO with AI is huge, and you can't know everything, but getting a hang of it and actually making use of it comes naturally the more you do it.
 
-I don't know the future. After this year I genuinely believe that even if you won't be able to write software (or control AI that writes software) professionally for a living, you will be able to learn something if you commit to it.
-
-AI adoption is getting bigger and bigger each month, probably with the same pace as AI model capabilities. With the speed of code or text generation, both of these are disposable assets - you can just ask for it to be regenerated with new capabilities without spending as much time as it was needed before to make it as you want.
-
-_Taste is the new moat_ people say. I don't think taste is a passive, fixed trait. I believe it can be built from accumulated inputs, shaped by exposure and pattern recognition. Like a muscle. So put yourself out there and train it.
+I don't know the future. After this year I genuinely believe that even if you won't be able to write software (or control AI that writes software) professionally for a living, you will be able to achieve whatever you put your mind to.
 
 Make yourself useful.
