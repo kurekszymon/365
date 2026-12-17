@@ -29,7 +29,7 @@ It can be anything: a project change, some API / programming language I want to 
 
 On December 9th 2025 I started doing just that. Every day, little change just to check out what I read about on twitter, or what caught my eye and I found interesting. Just to feed my curiosity, and get this one thing done before playing a game.
 
-Due to my weird love of having an executable out of a program, I wanted to give Bun a try. They have [single-file executable](https://bun.com/docs/compiler/executables) feature, that basically packs your program alongside with runtime and let's you ship JS code as a file that anyone can run, without all the hustle of having node etc.
+Due to my weird love of having an executable out of a program, I wanted to give Bun a try. They have [single-file executable](https://bun.com/docs/compiler/executables) feature, that basically packs your program alongside the runtime and lets you ship JS code as a file that anyone can run, without all the hassle of having node etc.
 
 ![57 MB magic](../../assets/0x-one-commit-at-a-time/57MB-magic.png)
 
@@ -39,7 +39,7 @@ It's great! Bit wasteful, since you need 57 MB disk space just to say _Hello Wor
 bun build [...] --outfile bin/kurek.sh
 ```
 
-First point of the list - ✅[^checkmark]. Ported my app to typescript, used TDD to form my opinion if it does make sense or not (definitely good to have describe desired output when working with AI) and checked out Bun.
+First point of the list - ✅[^checkmark]. Ported my app to typescript, used TDD to form my opinion if it does make sense or not (definitely good to have the desired output described when working with AI) and checked out Bun.
 
 I would later drop Bun after [their agentic migration to Rust](https://bun.com/blog/bun-in-rust), but that's beside the point, and at the start I was really happy with it. Made many things really simple with no extra deps, like a swiss knife.
 
@@ -55,11 +55,11 @@ Due to the nature of shared codebase between platforms, some things that would b
 
 The codebase I worked on used something called `InterTabCommunication`, which felt like magic to me. At work you have deadlines, and you rarely get a chance to dig into every part of the system, so I never looked inside. To me it was a facade for some super complex C++ code that let browser tabs talk to each other. Written by a genius, I presume.
 
-Same time I needed to fix some things in Java/Angular WebRTC application, where `Disconnected` signal from the call participant was not received on the other end. Or so it seemed like, because the event was in fact received, but the application code didn't know what tab to close. Sounds similar right?
+At the same time, I needed to fix some things in Java/Angular WebRTC application, where `Disconnected` signal from the call participant was not received on the other end. Or so it seemed like, because the event was in fact received, but the application code didn't know what tab to close. Sounds similar, right?
 
-Turns out for both cases it was just a BroadcastChannel, built-in Web API that let's tabs talk to each other, not some genius writing. I felt so dumb..
+Turns out for both cases it was just a BroadcastChannel, built-in Web API that lets tabs talk to each other, not some genius writing. I felt so dumb..
 
-..and empowered at the same time. That's when I realize you don't need to be a genius, just need to be aware of things you could use. I created [365](https://github.com/kurekszymon/365) to track my progress every day and dedicated my next month to learn and check out different Web APIs. Canvas, WebRTC, WebGPU, BroadcastChannel, iframes - you name it.
+..and empowered at the same time. That's when I realized you don't need to be a genius, just need to be aware of things you could use. I created [365](https://github.com/kurekszymon/365) to track my progress every day and dedicated the next month to learn and check out different Web APIs. Canvas, WebRTC, WebGPU, BroadcastChannel, iframes - you name it.
 
 ---
 
@@ -67,15 +67,15 @@ I'm a huge fan of VS Code. It was the editor in which I started to program. In N
 
 It was never merged. They [fixed it internally](https://github.com/microsoft/vscode/commit/d7c3e6f0766ad7a2b326412d056bc956b4b21294) on Jan 9. I was devastated.
 
-Decided I will try some other editors, so that I can switch off of VS Code. Does that make me sore loser? Maybe.
+Decided I will try some other editors, so that I can switch off of VS Code. Does that make me a sore loser? Maybe.
 
-I went off to first alternative that came to my mind, which was this new, all shiny [Zed](https://zed.dev) that was gaining popularity. Problem is - I am really profficient with VS Code. I know all the shortcuts, I can find my way in documents, I don't need to touch the pad to do anything in this editor. With Zed however it was not as easy.
+I went off to first alternative that came to my mind, which was this new, all shiny [Zed](https://zed.dev) that was gaining popularity. Problem is - I am really proficient with VS Code. I know all the shortcuts, I can find my way in documents, I don't need to touch the pad to do anything in this editor. With Zed however it was not as easy.
 
 The biggest issue by far for me was [lack of unified command palette](https://github.com/zed-industries/zed/issues/15896) - issue opened since Aug 7, 2024. It's really something I commonly use in VSCode - I don't know the keybind for specific palettes, I always press `cmd p` and start typing what I need like `> {command}` or `:420` to go to specific line number, or simply `fileName.ts` to just quickly jump between the files without the need to open or click on the file explorer.
 
 I wanted to make a switch, but my muscle memory didn't.
 
-In March, on the train to WarsawJS conference - I to build my own code editor instead. That will be as close to what I want from VSCode, but built on top of GPUI framework powering Zed.
+In March, on the train to WarsawJS conference - I decided to build my own code editor instead. That will be as close to what I want from VSCode, but built on top of GPUI framework powering Zed.
 
 Not because I'm good enough to write my own editor in rust (language I just started to read about), but because it was right around the [Opus 4.6 release](https://www.anthropic.com/news/claude-opus-4-6), and I wanted to check if Opus can.
 
@@ -83,9 +83,9 @@ Not because I'm good enough to write my own editor in rust (language I just star
 
 I remember being amazed by how good this model was. It blew me away.
 
-The only AI provider I had at that time was Github Copilot. I wasn't a vibe coder to own a Claude Code at that time, I was a serious dev that just wants to ask AI about problems he's facing, why would I need Claude Code? Considering how wide spread it is now, and how much I personally use it - I guess people only learn from their own mistakes.
+The only AI provider I had at that time was Github Copilot. I wasn't a vibe coder to pay for Claude Code at that time, I was a serious dev that just wants to ask AI about problems he's facing, why would I need Claude Code? Considering how wide spread it is now, and how much I personally use it - I guess people only learn from their own mistakes.
 
-With Opus agent being busy in Zed with the code editor I was doing some other project _and_ using Opus in VS Code. Opus in Zed was so much more accurate, implemented a code that actually worked and both of them was hooked up to the same Github Copilot subscription. I needed to know why. That's how I _accidentaly_ learned about how much a system prompt can change. Still, even with Opus doing better in Zed, I was way more effective in VS Code.
+With Opus agent being busy in Zed with the code editor I was doing some other project _and_ using Opus in VS Code. Opus in Zed was so much more accurate, implemented code that actually worked and both of them were hooked up to the same Github Copilot subscription. I needed to know why. That's how I _accidentally_ learned about how much a system prompt can change. Still, even with Opus doing better in Zed, I was way more effective in VS Code.
 
 Time I spent in the train with coding agents resulted in somewhat usable ~~code~~ text editor. It also made me more aware of how complex code editors really are, and how many things we take for granted while using them.
 
@@ -126,7 +126,7 @@ Unfortunately life happened and efforts on `easywed.` had to be paused, but I ho
 
 ---
 
-I think this post may be a bit chaotic, but 2026 was indeed chaotic for me. Besides work and other responsibilities I was able to commit to `365` repo every day, getting done, or checking much more things than I initially anticipated.
+I think this post may be a bit chaotic, but 2026 was indeed chaotic for me. Besides work and other responsibilities I was able to commit to `365` repo every day, getting through far more things than I initially anticipated.
 
 - bun
 - web APIs
@@ -136,17 +136,17 @@ I think this post may be a bit chaotic, but 2026 was indeed chaotic for me. Besi
 - sucking hard at marketing
 - pausing a startup
 - getting back to university
-- electronics, microcontrolers, soldering
+- electronics, microcontrollers, soldering
 - writing blog posts and stumbling into weird post-deployment issues
 - getting more and more into AI
 
-every bullet is a story of its own, but the AI is the one that made me think the most throughout this year. Will it eventually replace software devs? What's the best way of working with it? Do you _actually_ need to give it context? How do I set up an agent to test it for me? How do I set up software factory, so I only control the direction of the project?
+Every bullet is a story of its own, but the AI is the one that made me think the most throughout this year. Will it eventually replace software devs? What's the best way of working with it? Do you _actually_ need to give it context? How do I set up an agent to test it for me? How do I set up software factory, so I only control the direction of the project?
 
 Each question raises another one. Each blog post read makes me want to read more about the topic. FOMO with AI is huge, and you can't know everything, but getting a hang of it and actually making use of it comes naturally the more you do it.
 
-I don't know the future. After this year I genuinely believe that even if you won't be able to write software (or control AI that writes software) professionaly for a living, you will be able to learn something if you commit to it.
+I don't know the future. After this year I genuinely believe that even if you won't be able to write software (or control AI that writes software) professionally for a living, you will be able to learn something if you commit to it.
 
-AI adoption is getting bigger and bigger each month, probably with the same pace as AI models capabilities. With the speed of code or text generation, both of these are disposable assets - you can just ask for it to be regenerated with new capabilities without spending as much time as it was needed before to make it as you want.
+AI adoption is getting bigger and bigger each month, probably with the same pace as AI model capabilities. With the speed of code or text generation, both of these are disposable assets - you can just ask for it to be regenerated with new capabilities without spending as much time as it was needed before to make it as you want.
 
 _Taste is the new moat_ people say. I don't think taste is a passive, fixed trait. I believe it can be built from accumulated inputs, shaped by exposure and pattern recognition. Like a muscle. So put yourself out there and train it.
 
