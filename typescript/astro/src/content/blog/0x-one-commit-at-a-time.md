@@ -132,18 +132,20 @@ Some of them were related to university, some of them to smaller projects I want
 
 It's also when this blog got a few improvements and features, because if you don't know what to do, it's always good to focus on your website, right? Right?!
 
-After an exhausting year it felt both good and bad to _cheat_ like that at the end of the year. It's technically not cheating, it's only the agreement I defined at the start of this article - it doesn't have to be big, just has to make me think about what I wanted to do - and yet it felt like cheating.
+After an exhausting year it felt both good and bad to _cheat_ like that at the end of it. It's technically not cheating, it's only the agreement I defined at the start of this article - it doesn't have to be big, just has to make me think about what I wanted to do - and yet it felt like cheating.
 
 I think it's easy to stick to your commitment when things go well (even as far as committing on your wedding day), and it's just harder when it's not going your way. If you stick to it though, you will be happy you did.
 
+This post may be a bit chaotic, but 2026 as a whole was chaotic for me. Besides work and other responsibilities I was able to commit to `365` repo every day, getting through far more things than I initially anticipated.
+
+![github contribution chart for 2026](../../assets/shared/github-contribution.png)
+
 ---
 
-I think this post may be a bit chaotic, but 2026 was indeed chaotic for me. Besides work and other responsibilities I was able to commit to `365` repo every day, getting through far more things than I initially anticipated.
+Looking back at 365, it started as a project for me to get better at programming by doing it before playing a game. I was curious to learn more about it, read, try out new things and broaden my skillset in general. As year progressed, and AI capabilities with it, I started to use and read about it more than I initially wanted.
 
-Every bullet is a story of its own, but the AI is the one that made me think the most throughout this year. Will it eventually replace software devs? What's the best way of working with it? Do you _actually_ need to give it context? How do I set up an agent to test it for me? How do I set up software factory, so I only control the direction of the project?
+Vibe coding was something I'd despise a year ago, and now most of the code is done by AI, and responsibility on my end is to verify it. How to do that best? Read it? Test it? Use different AI to check what the first generated? All of it? Something else?
 
-Each question raises another one. Each blog post read makes me want to read more about the topic. FOMO with AI is huge, and you can't know everything, but getting a hang of it and actually making use of it comes naturally the more you do it.
+AI Engineering is still a greenfield project for me, and I can't predict what will happen with the profession I love in upcoming years. I know that learning and trying new things makes you more interesting person.
 
-I don't know the future. After this year I genuinely believe that even if you won't be able to write software (or control AI that writes software) professionally for a living, you will be able to achieve whatever you put your mind to.
-
-Make yourself useful.
+Buckle up and try to enjoy the ride.
