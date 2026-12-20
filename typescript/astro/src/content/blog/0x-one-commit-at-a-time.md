@@ -12,18 +12,18 @@ It's an MMORPG, so you can basically do whatever you want. Powerlevel, explore t
 
 Bestiary is not something unique to this game, and for those who don't know it's basically an encyclopedia in which you unlock entries by repeatedly killing a monster. Every monster has 3 stages, and depending on the difficulty, you'd need to kill between 25 and 5000 creatures of the same type. Seems boring, but I found it somewhat fascinating.
 
-Every day before work, I found myself playing this game just to progress with the bestiary. When I got to the top 100, I had already unlocked all the harmless, trivial and easy monsters, so each entry started to be more tedious and time consuming.
+Every day before work, I found myself playing this game just to progress with the bestiary. When I got to the top 100, I had already unlocked all the harmless, trivial and easy monsters, so each entry started to be more tedious and time-consuming.
 
 ![top 100 bestiary on Antica](../../assets/0x-one-commit-at-a-time/top100-bestiary.png)
 
-I thought to myself that if I spent this hour focusing on programming related activities I would be even better than I was. And so I decided that before playing a game I would make at least one commit.
+I thought to myself that if I spent this hour focusing on programming-related activities I would be even better than I was. And so I decided that before playing a game I would make at least one commit.
 
 The rules are simple:
 
 - it doesn't have to be big,
 - it just has to make me sit down and think about what I want to do
 
-It can be anything: a project change, some API / programming language I want to try, writing a blog post, or reading something interesting that I want to save somewhere I can find (because my notetaking is really shitty).
+It can be anything: a project change, some API / programming language I want to try, writing a blog post, or reading something interesting that I want to save somewhere I can find (because my note-taking is really shitty).
 
 ---
 
