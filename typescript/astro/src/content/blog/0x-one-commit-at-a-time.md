@@ -145,3 +145,5 @@ This post may be a bit chaotic, but 2026 as a whole was chaotic for me. Besides 
 Looking back at 365, it started as a project for me to get better at programming by doing it before playing a game. I was curious to learn more about it, read, try out new things and broaden my skillset in general. As the year progressed, and AI capabilities with it, I started to use and read about it more than I initially wanted.
 
 Vibe coding was something I'd despise a year ago, and now most of the code is done by AI, and the responsibility on my end is to verify it. How to do that best? Read it? Test it? Use a different AI to check what the first generated? All of it? Something else?
+
+<!-- working on better wrap up -->
