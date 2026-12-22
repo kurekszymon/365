@@ -138,6 +138,8 @@ I think it's easy to stick to your commitment when things go well (even as far a
 
 This post may be a bit chaotic, but 2026 as a whole was chaotic for me. Besides work and other responsibilities I was able to commit to the `365` repo every day, getting through far more things than I initially anticipated.
 
+<!-- update github contrib -->
+
 ![github contribution chart for 2026](../../assets/shared/github-contribution.png)
 
 ---
