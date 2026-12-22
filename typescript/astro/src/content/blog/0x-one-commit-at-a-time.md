@@ -146,13 +146,17 @@ Looking back at 365, it started as a project for me to get better at programming
 
 Vibe coding was something I'd despise a year ago, and now most of the code is done by AI, and the responsibility on my end is to verify it. How to do that best? Read it? Test it? Use a different AI to check what the first generated? All of it? Something else?
 
+One of the most important things for me is to make AI able to verify it did the right thing, and unit tests are not best fit for that, although sometimes it may be helpful. I'm talking full e2e walkthrough of what it generated. If you use something like playwright, it can give you screenshots and videos so you can check if that's what you were aiming for.
+
+Amount of skills and disposable code makes it really easy to keep iterating with the ai.
+
 I don't know - it's both exciting and scary to be a part of this.
 
 Wrapping up this year with commit every day - feels good, but exhausting for sure. Going forward I want to give me more space on improving myself. I did come back to play my game again late 2026, so it wasn't a complete tradeoff after all. My bestiary is still going forward although my ranking position fell off due to absence.
 
 I still want to lean more to the technical side for sure, but looking back at posts I wrote and how I communicate, I think I could improve in this direction on top of what I already learn both at work and side projects.
 
-In 2027 I want to go back from 365 days to 52 weeks and see what this can turn out to be.
+In 2027 I want to go back from 365 days to 52 weeks of posts (like 1 post a week) and see what this can turn out to be.
 
 If you managed to read this through then maybe it wasn't that bad! Thank you :)
 
