@@ -144,22 +144,20 @@ This post may be a bit chaotic, but 2026 as a whole was chaotic for me. Besides 
 
 ---
 
-Looking back at 365, it started as a project for me to get better at programming by doing it before playing a game. I was curious to learn more about it, read, try out new things and broaden my skillset in general. As the year progressed, and AI capabilities with it, I started to use and read about it more than I initially wanted.
+Looking back at 365, it started as a place for me to get better at programming by doing it before playing a game. I was curious to learn more about the field, read and try out new things to broaden my skillset in general. As the year progressed, and all-around AI capabilities with it, I started to use and read about it more than I initially wanted.
 
-Vibe coding was something I'd despise a year ago, and now most of the code is done by AI, and the responsibility on my end is to verify it. How to do that best? Read it? Test it? Use a different AI to check what the first generated? All of it? Something else?
+When the term vibecoding was introduced in 2025 I despised it thinking its output should never be merged without supervision. Now we have software factories all around the industry and even I've factorised a repo at work, so I can focus on more important things.
 
-One of the most important things for me is to make AI able to verify it did the right thing, and unit tests are not best fit for that, although sometimes it may be helpful. I'm talking full e2e walkthrough of what it generated. If you use something like playwright, it can give you screenshots and videos so you can check if that's what you were aiming for.
+Wrapping up this year with commit every day - feels good, but exhausting for sure. Going forward I want to give me more space on improving myself - because some days I would grind like crazy and other I'd just be fixing typos, or editing same part over and over - like this post. Forcing myself to do a change per day was good at the start, great when it was needed for easywed. and shitty when everything else goes to hell.
 
-Amount of skills and disposable code makes it really easy to keep iterating with the ai.
+Contribution graph also proves to me what I already thought is true (it's probably true for most humans) - when I'm intrested in something - work feels natural and grinding feels nice. When interest wears off people - or me - would do minimum just to get going.
 
-I don't know - it's both exciting and scary to be a part of this.
-
-Wrapping up this year with commit every day - feels good, but exhausting for sure. Going forward I want to give me more space on improving myself. I did come back to play my game again late 2026, so it wasn't a complete tradeoff after all. My bestiary is still going forward although my ranking position fell off due to absence.
-
-I still want to lean more to the technical side for sure, but looking back at posts I wrote and how I communicate, I think I could improve in this direction on top of what I already learn both at work and side projects.
+<!-- I still want to lean more to the technical side for sure, but looking back at posts I wrote and how I communicate, I think I could improve in this direction on top of what I already learn both at work and side projects.
 
 In 2027 I want to go back from 365 days to 52 weeks of posts (like 1 post a week) and see what this can turn out to be.
 
-If you managed to read this through then maybe it wasn't that bad! Thank you :)
+If you managed to read this through then maybe it wasn't that bad! Thank you :) -->
 
-<!-- improve the edning -->
+PS: I did come back to play my game again late 2026, so it wasn't a complete tradeoff after all. My bestiary is still going forward although my ranking position fell off due to absence.
+
+PS2: Edited this post so many times before publishing that I thought I will publish it today on 24th of December, however it ends up.
