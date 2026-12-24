@@ -4,10 +4,11 @@
 #
 # usage: scripts/frame-screenshot.sh [-p padding] [-r radius] in.png [out.png]
 # Overwrites in.png when out.png is omitted.
+# Radius defaults to 2.2% of the framed width, so corners look the same at any size.
 set -euo pipefail
 
 pad=48
-radius=28
+radius=
 
 while getopts "p:r:" opt; do
 	case $opt in
@@ -24,6 +25,7 @@ out=${2:-$1}
 
 bg=$(magick "$in" -format "%[pixel:p{2,2}]" info:)
 read -r w h < <(magick "$in" -format "%[fx:w+2*$pad] %[fx:h+2*$pad]\n" info:)
+radius=${radius:-$((w * 22 / 1000))}
 
 magick "$in" -bordercolor "$bg" -border "$pad" \
 	\( -size "${w}x${h}" xc:none -fill white \
@@ -33,4 +35,4 @@ magick "$in" -bordercolor "$bg" -border "$pad" \
 		-draw "roundrectangle 1,1,$((w - 2)),$((h - 2)),$radius,$radius" \) \
 	-compose Over -composite "$out"
 
-echo "$out (${w}x${h})"
+echo "$out (${w}x${h}, radius $radius)"
