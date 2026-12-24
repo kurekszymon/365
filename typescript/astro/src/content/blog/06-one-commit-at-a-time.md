@@ -14,7 +14,7 @@ Bestiary is not something unique to this game, and for those who don't know it's
 
 Every day before work, I found myself playing this game just to progress with the bestiary. When I got to the top 100, I had already unlocked all the harmless, trivial and easy monsters, so each entry started to be more tedious and time-consuming.
 
-![top 100 bestiary on Antica](../../assets/0x-one-commit-at-a-time/top100-bestiary.png)
+![top 100 bestiary on Antica](../../assets/06-one-commit-at-a-time/top100-bestiary.png)
 
 I thought to myself that if I spent this hour focusing on programming-related activities I would be even better than I was. And so I decided that before playing a game I would make at least one commit.
 
@@ -31,7 +31,7 @@ On December 9th 2025 I started doing just that. Every day, a little change just 
 
 Due to my weird love of having an executable out of a program, I wanted to give Bun a try. They have a [single-file executable](https://bun.com/docs/compiler/executables) feature, that basically packs your program alongside the runtime and lets you ship JS code as a file that anyone can run, without all the hassle of having node etc.
 
-![57 MB magic](../../assets/0x-one-commit-at-a-time/57MB-magic.png)
+![57 MB magic](../../assets/06-one-commit-at-a-time/57MB-magic.png)
 
 It's great! A bit wasteful, since you need 57 MB disk space just to say _Hello World_, but it's way easier than doing it in other languages:
 
@@ -43,7 +43,7 @@ First point of the list - ✅[^checkmark]. Ported my app from Go to TypeScript, 
 
 I would later drop Bun after [their agentic migration to Rust](https://bun.com/blog/bun-in-rust), but that's beside the point, and at the start I was really happy with it. Made many things really simple with no extra deps, like a swiss knife.
 
-![rewrite bun in rust PR](../../assets/0x-one-commit-at-a-time/rewrite-bun-in-rust.png)
+![rewrite bun in rust PR](../../assets/06-one-commit-at-a-time/rewrite-bun-in-rust.png)
 
 [^checkmark]: it's not an AI checkmark, I promise I pasted it here myself
 
@@ -79,7 +79,7 @@ In March, on the train to the WarsawJS conference - I was building my own code e
 
 Not because I'm good enough to write my own editor in rust (a language I just started to read about), but because it was right around the [Opus 4.6 release](https://www.anthropic.com/news/claude-opus-4-6), and I wanted to check if Opus can.
 
-![claude opus 4.6 release headline](../../assets/0x-one-commit-at-a-time/claude-opus-4.6.png)
+![claude opus 4.6 release headline](../../assets/06-one-commit-at-a-time/claude-opus-4.6.png)
 
 I remember being amazed by how good this model was. It blew me away.
 
@@ -105,7 +105,7 @@ Great. But my spatial imagination is worse than a 7-year-old's, and I don't unde
 
 Tables done. Now I _actually_ see how much space we'll have for dancing. But what if I add a guest list, so we can seat friends and family? What if I add dietary preferences, so we can pass them down to the kitchen?
 
-![wedding venue planned with easywed.](../../assets/0x-one-commit-at-a-time/easywed-wed.png)
+![wedding venue planned with easywed.](../../assets/06-one-commit-at-a-time/easywed-wed.png)
 
 That's how `easywed.` started. Between March and October I made 894 commits, out of which 680 to easywed, and 46 to easywed-video. It accounts for 81% of all my commits over that time.[^claude]
 
