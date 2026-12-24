@@ -75,7 +75,7 @@ The biggest issue by far for me was the [lack of a unified command palette](http
 
 I wanted to make a switch, but my muscle memory didn't.
 
-In March, on the train to the WarsawJS conference - I decided to build my own code editor instead. That will be as close to what I want from VSCode, but built on top of the GPUI framework powering Zed.
+In March, on the train to the WarsawJS conference - I was building my own code editor instead. Idea was to match what I'm used to in VSCode, but built on top of the GPUI framework powering Zed.
 
 Not because I'm good enough to write my own editor in rust (a language I just started to read about), but because it was right around the [Opus 4.6 release](https://www.anthropic.com/news/claude-opus-4-6), and I wanted to check if Opus can.
 
@@ -87,9 +87,13 @@ The only AI provider I had at that time was Github Copilot. I wasn't a vibe code
 
 With the Opus agent being busy in Zed with the code editor I was doing some other project _and_ using Opus in VS Code. Opus in Zed was so much more accurate, implemented code that actually worked and both of them were hooked up to the same Github Copilot subscription. I needed to know why. That's how I _accidentally_ learned about how much a system prompt can change. Still, even with Opus doing better in Zed, I was way more effective in VS Code.
 
+That's also the time in which I didn't understand how people can manage working with two agents in two seperate projects at the same time. So much information at once. I know how to juggle, but juggling context between agents is whole different story.
+
 The time I spent in the train with coding agents resulted in a somewhat usable ~~code~~ text editor. It also made me more aware of how complex code editors really are, and how many things we take for granted while using them.
 
-Butthurt, but back to VS Code.
+Month of commits I'd never have made if I'd only allow myself to work on things that are comfortable or sure to succeed.
+
+Back to VS Code, I guess.
 
 ---
 
@@ -118,15 +122,13 @@ And I don't mean backend and frontend. I mean _full_ stack:
 
 A habit built on _it doesn't have to be big_ turned into a product. That's the most beautiful thing I've ever done in my career, and seeing users organically sign up for it is really something else.
 
-Unfortunately life happened and efforts on `easywed.` had to be paused, but I hope to get back to it with new energy next year.
-
 [^claude]: according to claude, including merge commits
 
 [^traficar]: car-sharing company collaboration, because it's common in Poland to deliver your own supplies, like beverages and alcohol to a wedding venue - having more visibility could benefit both brands
 
 ---
 
-Starting university and life events led to pausing easywed. The `365` streak needed to keep going though. On one hand I had new responsibilities and didn't have time, on the other hand I didn't want to lose the streak, so I was stuck with only minimal commits (or changes, as I used to called them) to the `365` repo.
+Starting university and various life events led to pausing the easywed project, to which I want to go back next year. The `365` streak needed to keep going though. On one hand I had new responsibilities and didn't have time, on the other hand I didn't want to lose what I worked for up to that point, so I was stuck with only minimal commits (or changes, as I used to call them) to the `365` repo.
 
 Some of them were related to university, some of them to smaller projects I wanted to try - like a "smart" lamp that would dim from 100% to 0% over a specified amount of time, or a chat for mums that will use on-device AI models so that Sam Altman doesn't know their kids have green poop.
 
@@ -146,18 +148,14 @@ This post may be a bit chaotic, but 2026 as a whole was chaotic for me. Besides 
 
 Looking back at 365, it started as a place for me to get better at programming by doing it before playing a game. I was curious to learn more about the field, read and try out new things to broaden my skillset in general. As the year progressed, and all-around AI capabilities with it, I started to use and read about it more than I initially wanted.
 
-When the term vibecoding was introduced in 2025 I despised it thinking its output should never be merged without supervision. Now we have software factories all around the industry and even I've factorised a repo at work, so I can focus on more important things.
+When the term vibecoding was introduced in 2025 I despised it thinking its output should never be merged without supervision. Models changed, priorities changed, and my exposure to it changed too. AI was on everyone's lips this year so everything to be said about it was already said. Now we have software factories all around the industry and even I've factorised a repo at work, so I can focus on more important things. [Crazy Train by Ozzy Osbourne playing in the background]
 
-Wrapping up this year with commit every day - feels good, but exhausting for sure. Going forward I want to give me more space on improving myself - because some days I would grind like crazy and other I'd just be fixing typos, or editing same part over and over - like this post. Forcing myself to do a change per day was good at the start, great when it was needed for easywed. and shitty when everything else goes to hell.
+Forcing myself to do a change per day was good at the start, great when it was needed for easywed. and shitty when everything else goes to hell.
 
-Contribution graph also proves to me what I already thought is true (it's probably true for most humans) - when I'm intrested in something - work feels natural and grinding feels nice. When interest wears off people - or me - would do minimum just to get going.
+Contribution graph also proves to me what I already thought is true (it's probably true for most humans) - when I'm interested in something - work feels natural and grinding feels nice. When interest wears off, people - or me - would do the minimum just to get going.
 
-<!-- I still want to lean more to the technical side for sure, but looking back at posts I wrote and how I communicate, I think I could improve in this direction on top of what I already learn both at work and side projects.
+In 2027 I want to give me slightly more space, so instead of going for a commit every day, I want to do 52 posts like this one. I think in the times we live in, it's good to work on the ability to communicate or getting the idea across better, so that's my main motivation there. Also I edited this post so many times before publishing that I thought I will publish it today on 24th of December, regardless of what I think of it. I will have 52 more chances to redeem myself, amirite.
 
-In 2027 I want to go back from 365 days to 52 weeks of posts (like 1 post a week) and see what this can turn out to be.
+If you managed to read this through then maybe it wasn't that bad! Thank you :)
 
-If you managed to read this through then maybe it wasn't that bad! Thank you :) -->
-
-PS: I did come back to play my game again late 2026, so it wasn't a complete tradeoff after all. My bestiary is still going forward although my ranking position fell off due to absence.
-
-PS2: Edited this post so many times before publishing that I thought I will publish it today on 24th of December, however it ends up.
+PS: I did come back to play my game again late 2026, so it wasn't a complete trade-off after all. My bestiary is still going strong, but I'm not top 100 anymore, so need to work on that.
