@@ -1,9 +1,9 @@
 ---
-title: "0x: one commit at a time"
+title: "06: one commit at a time"
 description: "what I learned through forcing myself to think of programming every day"
-pubDate: "Dec 31, 2026"
+pubDate: "Dec 24, 2026"
 tags: ["365", "easywed"]
-draft: true
+draft: false
 ---
 
 Last year I was playing one of my favorite games a little bit too much.
@@ -87,7 +87,7 @@ The only AI provider I had at that time was Github Copilot. I wasn't a vibe code
 
 With the Opus agent being busy in Zed with the code editor I was doing some other project _and_ using Opus in VS Code. Opus in Zed was so much more accurate, implemented code that actually worked and both of them were hooked up to the same Github Copilot subscription. I needed to know why. That's how I _accidentally_ learned about how much a system prompt can change. Still, even with Opus doing better in Zed, I was way more effective in VS Code.
 
-That's also the time in which I didn't understand how people can manage working with two agents in two seperate projects at the same time. So much information at once. I know how to juggle, but juggling context between agents is whole different story.
+That's also the time in which I didn't understand how people can manage working with two agents in two seperate projects at the same time. So much information at once. I know how to juggle, but juggling context between agents is a whole different story.
 
 The time I spent in the train with coding agents resulted in a somewhat usable ~~code~~ text editor. It also made me more aware of how complex code editors really are, and how many things we take for granted while using them.
 
@@ -139,8 +139,6 @@ After an exhausting year it felt both good and bad to _cheat_ like that at the e
 I think it's easy to stick to your commitment when things go well (even as far as committing on your wedding day), and it's just harder when it's not going your way. If you stick to it though, you will be happy you did.
 
 This post may be a bit chaotic, but 2026 as a whole was chaotic for me. Besides work and other responsibilities I was able to commit to the `365` repo every day, getting through far more things than I initially anticipated.
-
-<!-- update github contrib -->
 
 ![github contribution chart for 2026](../../assets/shared/github-contribution.png)
 
