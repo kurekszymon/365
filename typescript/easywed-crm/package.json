@@ -13,7 +13,8 @@
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",
-    "deploy": "pnpm run build && wrangler deploy"
+    "deploy": "pnpm run build && wrangler deploy",
+    "test:e2e": "e2e run"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
@@ -34,6 +35,8 @@
   "devDependencies": {
     "@biomejs/biome": "2.4.5",
     "@cloudflare/vite-plugin": "^1.26.0",
+    "@e2e-dev/core": "^0.26.1",
+    "@e2e-dev/web": "^0.17.2",
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-vite": "0.8.8",
     "@tanstack/intent": "0.5.7",
@@ -41,6 +44,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "e2e": "^0.26.1",
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
     "wrangler": "^4.70.0"

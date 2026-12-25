@@ -1,7 +1,8 @@
 ## Project guidelines
 
 - before continuing with next phase - ask first, propose commit message and let me see the diff
-- every change should be tested with proof using e2e (e2e.com)
+- every change should be tested with proof. End-to-end tests use e2e; read .agents/skills/e2e/SKILL.md before writing or running one.
+- features and fixes should go via branches, if you work on something more complex - use stacked PRs
 
 <!-- intent-skills:start -->
 
