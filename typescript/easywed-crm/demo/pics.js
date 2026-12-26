@@ -1,0 +1,4 @@
+// Hall plans, and photos of the dishes that have one.
+const hallPic=h=>{const t=[];for(let i=0;i<h.seats;i++){const cols=h.seats>9?7:5,x=34+(i%cols)*(260/(cols-1)),y=i<cols?34:116;if(i>=cols*2)break;t.push(`<g transform="translate(${x} ${y})">${[0,1,2,3,4,5,6,7].map(k=>`<circle cx="${17*Math.cos(k*.785)}" cy="${17*Math.sin(k*.785)}" r="4" fill="var(--ink)" opacity=".45"/>`).join('')}<circle r="12" fill="var(--wt)"/></g>`)}
+ return`<svg viewBox="0 0 328 150" aria-hidden="true"><rect x="4" y="4" width="320" height="142" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="104" y="62" width="120" height="28" rx="3" fill="var(--blue)"/><text x="164" y="81" text-anchor="middle" font-size="13" fill="var(--ink)">parkiet</text>${t.join('')}</svg>`};
+const photo=d=>d.img?`<img src="${d.img}" alt="">`:'';

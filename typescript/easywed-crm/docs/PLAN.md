@@ -1,6 +1,6 @@
 # Venue CRM: plan
 
-Status: **proposal, nothing implemented.** Background: [easywed today](easywed/README.md), [the reference offer](offer-2026.md).
+Status: **proposal.** The app itself is not started. A clickable demo with sample data shows the intended product: [demo/README.md](../demo/README.md). Background: [easywed today](easywed/README.md), [the reference offer](offer-2026.md).
 
 ## What we are building
 
@@ -43,14 +43,23 @@ One walkthrough, built in the CRM. Couples open it on the venue's CRM page, on t
 
 | Step | The couple sets |
 |---|---|
-| 1. Date and hall | preferred date, alternatives, hall |
-| 2. Guests | number of people in each age bracket, and how many of them need which diet |
-| 3. Menu | package, then dishes ("choose 5 of 12") |
+| 1. Date and hall | type of event, hours, hall, preferred date and alternatives |
+| 2. Menu | package, then dishes ("choose 5 of 12") |
+| 3. Guests | number of people in each age bracket, and how many of them need which diet |
 | 4. Extras | corkage, tables, decorations |
 | 5. Rooms | number of rooms per type, nights |
 | 6. Summary | estimate, contact details, message, send |
 
 Halls, packages, dishes, extras and rooms can have photos. They are optional, and a step without photos must look finished, not empty.
+
+How it behaves for a couple:
+
+- **The price is always in view.** The estimate stays next to the choices and at the bottom of the screen, and per-person extras also show the total for this party. If the venue hides prices, none appear until it sends a contract.
+- **Menu comes before guests.** The package sets the price per person, so couples compare packages first. Until they enter their number, the estimate counts 100 guests and says so.
+- **The step bar doubles as a summary.** Under each step name is what was chosen there. Any step can be opened at any time.
+- **Only free dates can be picked.** The calendar marks days that cost more or less and suggests the next free Saturdays. It never says who has a taken day.
+- **Dishes can wait.** Dishes with a photo are shown as pictures, the rest as a checklist. The step says that dishes can be chosen after signing.
+- **The last step says what happens next:** the venue checks the date, sends a contract, and the date is theirs after signing and the deposit.
 
 The venue switches steps on or off, orders them, marks them optional and can add its own questions. The step types themselves are fixed: a free-form builder could not calculate a price.
 
@@ -105,6 +114,44 @@ easywed opens the CRM's walkthrough in a modal (an embedded page), instead of bu
 easywed may pass in the date and headcount to save typing. The couple sees and can correct them before sending. Guest names are never passed.
 
 Behind it are two public endpoints, "read this venue's offer" and "send a request", plus the guest numbers endpoint below. If the embedded version ever feels too foreign inside easywed, it can draw its own steps on the same endpoints.
+
+## The couple's own pages
+
+After the request the couple gets a private area on the venue's address. It answers "what do we have to do now?" first, and everything else second.
+
+| Page | What it shows |
+|---|---|
+| Start | days left, what is needed from them now (accept the contract, a payment due within 30 days, missing dishes, a surcharge to agree to), then every date in order from signing to the last payment |
+| Choices | everything agreed, dish by dish. Each part has "change" while it can still be changed, otherwise it says it is settled. Anything else goes to the venue as a written request |
+| Guests | numbers by age bracket, diets, table plan. Before saving a change, the couple sees what it does to the bill and whether the free cancellation deadline has passed |
+| Payments | the next payment with recipient, account, title and amount to copy, then all instalments and recorded transfers |
+| Contract | the document, a short summary, and acceptance |
+
+- **Closed fields are not shown greyed out.** After signing, the date and package are plain text, not a disabled form.
+- **Confirming the choices** is one action for the whole list, possible once every dish is chosen. After it, or after the deadline, changes go through the venue.
+- **On a phone, acceptance comes after the contract text.**
+- **The page carries the venue's name and phone number,** not ours.
+
+Most of this is another view of the event, its log and its schedule. Written requests from the couple need one new table, `event_requests`.
+
+## Look
+
+The product has its own look, separate from easywed; only the logo shape is shared.
+
+The colours aim for 60-30-10, by the share of the screen each one covers. Staff screens measure about 66-20-10. The couple's opening pages have more pale stone because of the banner.
+
+| Share | Colour | Used for |
+|---|---|---|
+| about 60% | Stone, `#DAD6CA` | page background |
+| about 30% | Pale stone, `#F5F3EC` | top bar, side column, occupancy, calendar, fields and buttons |
+| about 10% | Green, `#1B4D3E` | lettering, main buttons, signed events |
+| a small part of the 10% | Lemon, `#F2E783` | held dates and notices |
+
+Orange, `#9C3009`, only means overdue, missing or over the limit. Statuses keep whatever colours the venue gives them. No cards or shadows on the desktop, only thin green rules. Type is Libre Franklin, with Archivo Narrow in the calendar.
+
+There is one look and no dark version: a venue should see the same thing on every computer, whatever the system setting.
+
+A venue's own logo and colours on its pages come with branding in phase 1. Status, held and overdue colours should not change with them.
 
 ## Guests without names
 
@@ -288,20 +335,63 @@ Every table except `venues` carries `venue_id`.
 
 | Area | Tables |
 |---|---|
-| Venue | `venues`, `venue_domains`, `venue_members` (owner, staff), `statuses` |
-| Halls | `halls`, `hall_days` (one row per hall and day: held or booked) |
-| Offer | `photos`, `seasons`, `menu_packages`, `menu_courses`, `dishes`, `guest_categories`, `extras`, `extra_prices`, `room_types`, `room_blocks` |
+| Venue | `venues`, `venue_domains`, `venue_members` (owner, staff, their desktop layout), `statuses` |
+| Halls | `halls` (with events per day and break in hours), `hall_bookings` (hall and time range: held, booked or blocked), `calendar_links` |
+| Offer | `offers` (weddings, smaller events), `photos`, `seasons`, `weekday_prices`, `menu_packages`, `menu_courses`, `dishes`, `guest_categories`, `extras`, `extra_prices`, `room_types`, `room_blocks` |
 | Request | `walkthrough_steps`, `offer_versions`, `requests` (the payload exactly as received), `guest_links` |
-| Wedding | `events`, `event_people`, `event_tables`, `guest_groups`, `guest_changes`, `event_adjustments`, `event_dishes`, `event_extras`, `event_rooms` |
+| Wedding | `events` (with type and hours), `event_requests`, `event_people`, `event_tables`, `guest_groups`, `guest_changes`, `event_adjustments`, `event_dishes`, `event_extras`, `event_rooms` |
 | Contract | `contract_templates`, `contract_versions`, `acceptances` |
 | Money | `schedule_templates`, `instalments`, `payments` |
 | Trace | `activity_log`, `email_log` |
 
-`unique (hall_id, day)` on `hall_days` makes double booking impossible, even if two staff click at once. Poprawiny takes the next day as a second row.
+An exclusion constraint on `hall_bookings` (hall and time range, break included) makes double booking impossible, even if two staff click at once. The limit of events per day is checked in the same transaction. Poprawiny takes the next day as a second row.
 
 ### Reused from easywed
 
 Copied, not shared: `lib/money.ts`, the pure parts of `lib/menu.ts`, slug rules from `lib/tenant/host.ts`, and the look of `components/ui`. A one-off script imports a venue's existing menus.
+
+## Weekday prices and several events a day
+
+**Weekday prices.** The price list is the baseline. The venue can add a percentage up or down for each weekday. It applies to the menu packages only, not to extras or rooms, and shows as its own line on the bill. The contract stores the percentages, so later changes never touch a signed event. The demo uses -10% on Thursdays as an example.
+
+**Several events a day.** Each hall says how many events it takes a day and how many hours it needs between them. Every booking has a type and start and end hours. Two bookings clash when their hours, plus the break, overlap; a hall set to one event a day clashes with anything that day. A blocked day still closes the whole day.
+
+The database enforces this, not only the app, because two staff members can book the same evening at the same moment. See [Tables](#tables).
+
+## Smaller events
+
+Christenings, communions and anniversaries have their own offer: packages, instalments, default hours and the deadline for cancelling guests at no cost. The venue picks which event types use it. The demo starts with two packages, a 1,000 zł deposit, the rest after the event, and 7 days for cancelling. All of these are sample values.
+
+- Extras marked as wedding-only (second-day party, neon sign and similar) are not offered.
+- Changing the type of an unsigned booking from one offer to the other clears its package and dishes, because the other offer does not have them.
+- A signed contract keeps the terms it was signed with.
+
+Data: `offers` (`name`, `event_types`, `cancel_days`, default hours), with `menu_packages` and `schedule_templates` rows pointing to an offer. This also covers a venue that later wants a third offer, for example for companies.
+
+## The desktop
+
+The first screen is a set of widgets: to-do list, hall occupancy, contracts and payments, next events, payments due in 30 days, new enquiries, sent messages. Staff drag them by the header between a wide row and two columns, hide them and bring them back. Arrow keys on the handle do the same. The layout belongs to the staff account, not the venue, so the manager and the kitchen can each have their own; the demo has one account and keeps one layout.
+
+## Calendar and other calendars
+
+Weddings run Thursday to Sunday, so those are the days the calendar shows. The venue can change them or show the whole week. A day can also be blocked for one hall or all of them (repairs, holidays, other events).
+
+**The CRM decides whether a date is free.** Google and Outlook mirror it. A subscribed calendar can lag by a day or more, which is too slow to protect against double booking.
+
+| Step | What | Direction | Cost |
+| --- | --- | --- | --- |
+| 1 | Secret `.ics` address per hall, plus a file download | CRM to Google, Outlook, Apple | Small: one read-only route, no accounts |
+| 2 | Import an `.ics` file, with a preview that flags clashes | Any calendar to CRM, once | Small |
+| 3 | Connect a Google or Microsoft account through their APIs | Both ways, within minutes | Large: sign-in, stored tokens, renewing change notifications, Google's app review |
+
+Build 1 and 2 with the calendar itself. Build 3 only when a venue really keeps other bookings in Google or Outlook.
+
+Rules:
+- The address holds a random token that can be replaced. Names of couples can be left out. Prices, phones and e-mails never go in.
+- Imported events become blocked days, never signed weddings. Staff can turn one into a wedding.
+- Events exported by the CRM are recognised by their `UID` and skipped on import. An event already imported is skipped too.
+- Repeating events are not expanded yet; only the first date is imported, and the preview says so.
+- With step 3, a change made in Google never moves or cancels a signed wedding. It becomes a task for staff.
 
 ## Living next to easywed
 
@@ -319,13 +409,13 @@ Each phase is its own branch or stack, ends with a demo and tests, and waits for
 |---|---|---|
 | 0 | **Unknowns:** Worker next to Pages on `*.easywed.app`; one custom domain; PDF with Polish characters from a Worker. Send the contract questions to a lawyer | three throwaway demos, written result |
 | 1 | **Foundation:** database, host → venue, login, roles, branding, Polish and English | tests that venue A cannot read or write anything of venue B |
-| 2 | **Calendar:** halls, enquiries, holds, custom statuses | e2e: hold a date, second hold refused, hold expires |
-| 3 | **Offer:** seasons, menus, extras, rooms, categories, photos, estimate | Bagatelka's offer entered in full; example above matches to the grosz |
+| 2 | **Calendar and desktop:** halls, several events a day, enquiries, holds, custom statuses, movable widgets, .ics in and out | e2e: hold a date, second hold refused, a lunch and an evening fit in one hall, hold expires |
+| 3 | **Offer:** weddings and smaller events, weekday prices, seasons, menus, extras, rooms, categories, photos, estimate | Bagatelka's offer entered in full; example above matches to the grosz |
 | 4a | **Walkthrough with staff:** steps, live estimate, discounts, link for the couple | e2e on a tablet: visit from empty wedding to ready to sign; couple continues at home |
 | 4b | **Walkthrough by the couple:** public page, sending, staff review | e2e on desktop and phone; same walkthrough embedded in a blank test page |
-| 5 | **Contract:** template, PDF, acceptance, confirmation, appendix versions | e2e from sending to signed; stored fingerprint matches the file |
-| 6 | **Payments:** schedule, transfers, reminders | tests for partial, late, refunded and short-notice cases |
-| 7 | **Before the wedding:** deadlines, cancellation log, guests per table, guest numbers endpoint, kitchen and hotel printouts, settlement | the example ends at 22,303.13; 120 signed, 5 cancel in time and 8 too late: 107 expected, 115 billed; a payload with a name in it is refused |
+| 5 | **Contract:** template, PDF, acceptance, confirmation, appendix versions; the couple's start, choices and contract pages | e2e from sending to signed; stored fingerprint matches the file |
+| 6 | **Payments:** schedule, transfers, reminders; the couple's payments page | tests for partial, late, refunded and short-notice cases |
+| 7 | **Before the wedding:** deadlines, cancellation log, the couple's guests page, guests per table, guest numbers endpoint, kitchen and hotel printouts, settlement | the example ends at 22,303.13; 120 signed, 5 cancel in time and 8 too late: 107 expected, 115 billed; a payload with a name in it is refused |
 | 8 | **easywed:** modal and "send guest numbers" (first change to easywed) | e2e: request and guest numbers sent from easywed appear in the CRM |
 
 A pilot venue can start using it after phase 2, configure weddings with couples after phase 4a and sign real contracts after phase 6, provided the lawyer has approved the documents.
@@ -349,7 +439,7 @@ The plan uses the default until you say otherwise.
 |---|---|---|
 | 1 | Does the walkthrough show prices? | Yes; a venue can hide them until it replies |
 | 2 | Are hotel rooms paid by the couple on the same bill, or by guests? | On the couple's bill |
-| 3 | Can the same hall host two events in one day? | No |
-| 4 | Weddings only, or also communions and corporate events? | Weddings, with a neutral `events` table |
+| 3 | Can the same hall host two events in one day? | Answered: yes, set per hall |
+| 4 | Weddings only, or also communions and corporate events? | Answered: all of them; smaller events have their own offer |
 | 5 | Should some staff be blocked from seeing payments? | No, only owner and staff roles |
 | 6 | Does sending a request block the date? | No, only staff can hold a date |
