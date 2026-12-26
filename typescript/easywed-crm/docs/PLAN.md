@@ -55,9 +55,11 @@ Halls, packages, dishes, extras and rooms can have photos. They are optional, an
 How it behaves for a couple:
 
 - **The price is always in view.** The estimate stays next to the choices and at the bottom of the screen, and per-person extras also show the total for this party. If the venue hides prices, none appear until it sends a contract.
+- **It opens with free dates, not a slogan.** The headline is a count from the calendar, "W 2027 zostało 39 wolnych sobót", and under it is every Saturday of the year as a large number to click. Thursdays, Fridays, Sundays and later years are one click away, and any other day can be typed in. The date comes first, then the page shows which halls are free that day.
+- **The count must be true.** It comes from the same rule that prevents double booking and is never rounded or used to hurry anyone.
 - **Menu comes before guests.** The package sets the price per person, so couples compare packages first. Until they enter their number, the estimate counts 100 guests and says so.
-- **The step bar doubles as a summary.** Under each step name is what was chosen there. Any step can be opened at any time.
-- **Only free dates can be picked.** The calendar marks days that cost more or less and suggests the next free Saturdays. It never says who has a taken day.
+- **No step bar.** One step is on screen at a time, with "Wstecz" at the bottom left and "Dalej", naming the next step, at the bottom right. The last step lists every choice with a "Zmień" button, and "Gotowe" returns from there straight to the list.
+- **Only free dates can be picked.** Taken dates are crossed out, and dates with one hall left are underlined. It never says who has a taken day.
 - **Dishes can wait.** Dishes with a photo are shown as pictures, the rest as a checklist. The step says that dishes can be chosen after signing.
 - **The last step says what happens next:** the venue checks the date, sends a contract, and the date is theirs after signing and the deposit.
 
@@ -67,7 +69,7 @@ The venue switches steps on or off, orders them, marks them optional and can add
 
 Staff start a wedding, turn the screen towards the couple and go through the steps together. Compared with the couple's own version:
 
-- **Any order, any gaps.** Staff can jump between steps and skip what nobody knows yet. A list shows what is still needed to sign.
+- **Any order, any gaps.** Staff can skip what nobody knows yet. On a tablet or computer, "Podsumowanie" at the bottom of every step opens the list of choices, which leads to any step and shows what is still needed to sign.
 - **Real availability.** The date step shows whether the hall is free, and staff can hold it on the spot.
 - **Safe to show.** This view never displays internal notes or other couples' names. Held and booked days just say "taken".
 - **Discounts.** Staff can add a percentage or fixed discount, a free extra, or a custom item with a price. Each is a visible line in the estimate and is logged with the staff member's name.
@@ -138,7 +140,7 @@ Most of this is another view of the event, its log and its schedule. Written req
 
 The product has its own look, separate from easywed; only the logo shape is shared.
 
-The colours aim for 60-30-10, by the share of the screen each one covers. Staff screens measure about 66-20-10. The couple's opening pages have more pale stone because of the banner.
+The colours aim for 60-30-10, by the share of the screen each one covers. Staff screens measure about 66-20-10. The couple's date page is about 70-13-13, because the dates themselves are green.
 
 | Share | Colour | Used for |
 |---|---|---|
@@ -147,9 +149,22 @@ The colours aim for 60-30-10, by the share of the screen each one covers. Staff 
 | about 10% | Green, `#1B4D3E` | lettering, main buttons, signed events |
 | a small part of the 10% | Lemon, `#F2E783` | held dates and notices |
 
-Orange, `#9C3009`, only means overdue, missing or over the limit. Statuses keep whatever colours the venue gives them. No cards or shadows on the desktop, only thin green rules. Type is Libre Franklin, with Archivo Narrow in the calendar.
+Orange, `#9C3009`, only means overdue, missing or over the limit. Statuses keep whatever colours the venue gives them. No cards or shadows on the desktop, only thin green rules. Type is Libre Franklin, with Archivo Narrow in the calendar. The couple's headlines and the date wall use Sofia Sans Extra Condensed; staff screens do not.
 
 There is one look and no dark version: a venue should see the same thing on every computer, whatever the system setting.
+
+On the couple's pages, and in a meeting with them, every step uses the same few controls:
+
+| Control | Looks like | Used for |
+| --- | --- | --- |
+| Something to choose | green text, lemon under the pointer | dates, days, years, type of event, halls, menus, dishes, extras |
+| Something chosen | solid green with lemon text | the same |
+| Not available | crossed out and faded | taken dates and halls |
+| Main action | green button with white text | one per step, bottom right |
+| Other actions | pale button with a border | "Wstecz", "Zmień", "Kopiuj" |
+| A number | minus, field, plus | guests, diets, rooms, portions |
+
+Halls and menus share one block: a name, one large number (how many people fit, or the price per person) and a note. Halls have no drawn floor plan here, because a made-up plan says less than the number. New steps must use these controls and not add their own.
 
 A venue's own logo and colours on its pages come with branding in phase 1. Status, held and overdue colours should not change with them.
 
