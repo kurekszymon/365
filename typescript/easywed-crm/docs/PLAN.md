@@ -140,16 +140,28 @@ Most of this is another view of the event, its log and its schedule. Written req
 
 The product has its own look, separate from easywed; only the logo shape is shared.
 
-The colours aim for 60-30-10, by the share of the screen each one covers. Staff screens measure about 66-20-10. The couple's date page is about 70-13-13, because the dates themselves are green.
+The page is white and mostly neutral, so the few colours carry meaning.
 
-| Share | Colour | Used for |
+| Colour | Used for |
+|---|---|
+| White, `#FDFEFD` | page, fields, text on green |
+| Grey-green, `#F1F4F1` | side column, notices, table heads |
+| Dark, `#1C221F` | all text, headings included |
+| Green, `#0B6B4B` | main action, whatever has been chosen, signed contracts |
+| Red, `#B3261E` | only overdue, missing or over the limit |
+
+Green comes from the embroidery on a cap. It is not used for headings, lines or bars: when everything is green, nothing stands out.
+
+**The surer the booking, the more ink**, like pencil and then pen in a venue's paper diary. The stages differ in pattern as well as colour, and these colours are used for nothing else:
+
+| Booking | Drawn as | Colour |
 |---|---|---|
-| about 60% | Stone, `#DAD6CA` | page background |
-| about 30% | Pale stone, `#F5F3EC` | top bar, side column, occupancy, calendar, fields and buttons |
-| about 10% | Green, `#1B4D3E` | lettering, main buttons, signed events |
-| a small part of the 10% | Lemon, `#F2E783` | held dates and notices |
+| Enquiry | dashed outline, empty | blue, `#3A7FB5` |
+| Date held | diagonal hatch | apricot, `#F7CFA3` and `#EDA35C` |
+| Contract sent | solid | pink, `#F0A6B1` |
+| Signed | solid, white text | green, `#0B6B4B` |
 
-Orange, `#9C3009`, only means overdue, missing or over the limit. Statuses keep whatever colours the venue gives them. No cards or shadows on the desktop, only thin green rules. Type is Libre Franklin, with Archivo Narrow in the calendar. The couple's headlines and the date wall use Sofia Sans Extra Condensed; staff screens do not.
+Statuses keep whatever colours the venue gives them. The occupancy chart is what this tool is known by, so it takes the full width of the staff desktop. Order on a page comes from size and space first, thin grey lines second; no shadows on the desktop. Corners are rounded in three sizes: 4 px for calendar entries and small squares, 8 px for buttons and fields, 12 px for panels. Type is Libre Franklin, with Archivo Narrow in the calendar. The couple's headlines and the date wall use Sofia Sans Extra Condensed; staff screens do not.
 
 There is one look and no dark version: a venue should see the same thing on every computer, whatever the system setting.
 
@@ -157,8 +169,8 @@ On the couple's pages, and in a meeting with them, every step uses the same few 
 
 | Control | Looks like | Used for |
 | --- | --- | --- |
-| Something to choose | green text, lemon under the pointer | dates, days, years, type of event, halls, menus, dishes, extras |
-| Something chosen | solid green with lemon text | the same |
+| Something to choose | green text, pale green under the pointer | dates, days, years, type of event, halls, menus, dishes, extras |
+| Something chosen | solid green with white text | the same |
 | Not available | crossed out and faded | taken dates and halls |
 | Main action | green button with white text | one per step, bottom right |
 | Other actions | pale button with a border | "Wstecz", "Zmień", "Kopiuj" |

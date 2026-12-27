@@ -40,7 +40,8 @@ The first end-to-end run needs a browser: `pnpm exec e2e-web install chromium`. 
 |---|---|
 | `src/routes/` | pages; the file name is the address |
 | `src/routeTree.gen.ts` | generated from the pages, do not edit |
-| `src/styles.css` | Tailwind |
+| `src/styles.css` | the colours and typefaces, each named by its use; Tailwind's own are switched off |
+| `src/routes/dev/look.tsx` | all of them on one page, <http://localhost:3100/dev/look>, in development only |
 | `src/**/*.test.ts` | unit tests, next to the code they test |
 | `tests/` | end-to-end tests |
 | `wrangler.jsonc` | the Cloudflare Worker, called `easywed-crm` |

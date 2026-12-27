@@ -1,1 +1,101 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/libre-franklin';
+@import '@fontsource-variable/archivo-narrow';
+@import '@fontsource-variable/sofia-sans-extra-condensed';
+
+/*
+ * The look, from "Look" in docs/PLAN.md. Tailwind's own colours and fonts are
+ * switched off, so bg-red-500 does nothing: every colour has a job.
+ * "on-x" is the text colour for background x. styles.test.ts checks contrast.
+ */
+@theme {
+  --color-*: initial;
+
+  /* White page. Panels, lines and borders are grey with a little green in it. */
+  --color-page: #fdfefd;
+  --color-surface: #f1f4f1;
+  --color-hover: #e6ebe6;
+  --color-line: #dfe4df;
+  --color-button-edge: #c5cdc7;
+  --color-edge: #8b948e;
+
+  /* Text, headings included */
+  --color-ink: #1c221f;
+  --color-muted: #59625d;
+
+  /* Green only marks what can be done and what has been chosen */
+  --color-action: #0b6b4b;
+  --color-on-action: #fdfefd;
+  --color-chosen: #0b6b4b;
+  --color-on-chosen: #fdfefd;
+
+  /* How far a booking has got. Used for nothing else, and drawn by the stage-* classes below. */
+  --color-enquiry: #fdfefd;
+  --color-on-enquiry: #1c221f;
+  --color-enquiry-line: #3a7fb5;
+  --color-held: #f7cfa3;
+  --color-on-held: #1c221f;
+  --color-held-stripe: #f5c08a;
+  --color-on-held-stripe: #1c221f;
+  --color-held-mark: #eda35c;
+  --color-sent: #f0a6b1;
+  --color-on-sent: #1c221f;
+  --color-signed: #0b6b4b;
+  --color-on-signed: #fdfefd;
+
+  /* Red: only overdue, missing or over the limit */
+  --color-overdue: #b3261e;
+
+  /* Corners: small squares and calendar entries, controls, panels */
+  --radius-*: initial;
+  --radius-mark: 0.25rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+
+  --font-*: initial;
+  --font-sans: 'Libre Franklin Variable', 'Franklin Gothic Medium', 'Segoe UI', sans-serif;
+  --font-calendar: 'Archivo Narrow Variable', 'Arial Narrow', sans-serif;
+  /* Couple's headlines and the date wall. Not for staff screens. */
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5;
+}
+
+@layer base {
+  html {
+    /* One look, whatever the system setting */
+    color-scheme: only light;
+  }
+
+  body {
+    @apply bg-page font-sans text-base text-ink;
+  }
+}
+
+/*
+ * The surer the booking, the more ink, like pencil and then pen in a paper diary.
+ * It also reads without colour. "stage-held-mark" is for squares with no text.
+ */
+@utility stage-enquiry {
+  @apply bg-enquiry text-on-enquiry;
+  outline: 1.5px dashed var(--color-enquiry-line);
+  outline-offset: -1.5px;
+}
+
+@utility stage-held {
+  @apply text-on-held;
+  background: repeating-linear-gradient(-45deg, var(--color-held-stripe) 0 4px, var(--color-held) 4px 8px);
+}
+
+@utility stage-held-mark {
+  background: repeating-linear-gradient(-45deg, var(--color-held-mark) 0 3px, var(--color-held) 3px 6px);
+}
+
+@utility stage-sent {
+  @apply bg-sent text-on-sent;
+}
+
+@utility stage-signed {
+  @apply bg-signed text-on-signed;
+}

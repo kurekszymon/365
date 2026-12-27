@@ -8,6 +8,15 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/archivo-narrow':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/libre-franklin':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/sofia-sans-extra-condensed':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@tailwindcss/vite':
         specifier: ^4.1.18
         version: 4.3.5(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -485,6 +494,15 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/archivo-narrow@6.0.0':
+    resolution: {integrity: sha512-aXnbXQLbFYKA0hWM8Ex1Zx8Xfwn6v481eftwwiAnytk3vpmziXsDW+XOupEy8OVKvmxrZqIYpP0ys4LHVrlM1A==}
+
+  '@fontsource-variable/libre-franklin@6.0.0':
+    resolution: {integrity: sha512-Zc7iHk6hqwrbB2f2Bz1brcBVKMuM6JY4CdM22/PEWGpWKCNwwxyx3hYjPbCHvWjt+KhcZd0Ek8lrEEtsp9Q3BA==}
+
+  '@fontsource-variable/sofia-sans-extra-condensed@6.0.0':
+    resolution: {integrity: sha512-y7pVt2T6WY1rlInl36y84j6AJqLE3q5SBMgb4PfnHIqnYDcvt7HNd7Z0qTFOV9CZSkIbejv10cBqhgcZC0B+DQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2736,6 +2754,12 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource-variable/archivo-narrow@6.0.0': {}
+
+  '@fontsource-variable/libre-franklin@6.0.0': {}
+
+  '@fontsource-variable/sofia-sans-extra-condensed@6.0.0': {}
 
   '@img/colour@1.1.0': {}
 

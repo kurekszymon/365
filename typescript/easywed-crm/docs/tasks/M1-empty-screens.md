@@ -30,7 +30,7 @@ Put the palette and typefaces from the plan into Tailwind as named values. One l
 
 Done when:
 
-- [ ] Stone, pale stone, green, lemon and orange are the only colours, each named by its use
+- [ ] White, grey-green, dark, green, the three booking colours and red are the only colours, each named by its use
 - [ ] Libre Franklin, Archivo Narrow and Sofia Sans Extra Condensed are served from our own address, with Polish characters
 - [ ] The page looks the same when the computer is set to dark mode
 - [ ] All text and background pairs reach a contrast of 4.5
@@ -75,7 +75,7 @@ Plan: [Look](../PLAN.md#look)
 
 `P0` `ui` · Size M · After [M1-01](M1-empty-screens.md#m1-01-colours-and-lettering)
 
-The large block (halls, menus), the row (extras, dishes), the photo tile and the short words (days, types). All follow one rule: green text can be chosen, solid green with lemon text is chosen.
+The large block (halls, menus), the row (extras, dishes), the photo tile and the short words (days, types). All follow one rule: green text can be chosen, solid green with white text is chosen.
 
 Done when:
 
