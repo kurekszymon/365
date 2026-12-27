@@ -1,6 +1,6 @@
 # Venue CRM: plan
 
-Status: **proposal.** The app itself is not started. A clickable demo with sample data shows the intended product: [demo/README.md](../demo/README.md). The work as a list: [tasks](tasks/README.md). Background: [easywed today](easywed/README.md), [the reference offer](offer-2026.md).
+Status: **proposal.** The app has colours, typefaces and checks, but no product screens yet. A clickable demo with sample data shows the intended product: [demo/README.md](../demo/README.md). The work as a list: [tasks](tasks/README.md). Background: [easywed today](easywed/README.md), [the reference offer](offer-2026.md). What was done and why: [log](LOG.md).
 
 ## What we are building
 

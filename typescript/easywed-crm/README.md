@@ -4,9 +4,10 @@ A CRM for wedding venues. A venue keeps its calendar, offer and bookings here. A
 
 It is a separate product from [easywed](../easywed), with its own database. "Panel sali weselnej" is a working name.
 
-**Status:** an empty app. The product so far is a plan and a clickable demo.
+**Status:** an empty app with its colours, typefaces and checks. The product so far is a plan and a clickable demo.
 
 - [Plan](docs/PLAN.md)
+- [Log](docs/LOG.md): what was done, what was decided and why
 - [Tasks](docs/tasks/README.md), tracked in Linear
 - [Demo](demo/README.md)
 - [How easywed works](docs/easywed)

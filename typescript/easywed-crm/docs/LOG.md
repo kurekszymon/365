@@ -1,0 +1,128 @@
+# Project log
+
+What was done, what was decided and why, up to 27 December 2026 (`EAS-10`). [The plan](PLAN.md) says how the product should work now. This file says how it got there, including what was tried and dropped, so nobody proposes it again.
+
+Add to it when a pull request changes a decision or drops an approach. The state of each task lives in Linear, not here.
+
+## Where things stand
+
+| Part | State |
+|---|---|
+| Plan | written, changes together with the work |
+| Demo | clickable, no backend, all main flows |
+| Tasks | 142 in 12 milestones; the 40 in M0 to M2 are in Linear |
+| App | an empty home page, the colours and typefaces, and checks on every pull request. No product screens yet |
+| Live | nothing is deployed; nothing was created in Cloudflare or Supabase |
+| easywed | not changed |
+
+## What was done
+
+| When | What | Where |
+|---|---|---|
+| 25 Dec | Read easywed and mapped its files, summarised a real 47-page venue offer, wrote the plan | [easywed today](easywed/README.md), [the offer](offer-2026.md), [plan](PLAN.md) |
+| 25 Dec | First demo | [demo](../demo/README.md) |
+| 26 Dec | Demo rebuilt around the manager's day: movable widgets, Thursday to Sunday calendar, `.ics` files, weekday prices, several events a day, smaller events, the couple's own pages | [demo](../demo/README.md) |
+| 26 Dec | Couple's side opens with free dates; one set of controls on every step | [Look](PLAN.md#look) |
+| 26-27 Dec | Tasks written, M0 to M2 copied to Linear with screenshots | [tasks](tasks/README.md) |
+| 27 Dec | `EAS-2` starter project cleaned out | #107 |
+| 27 Dec | `EAS-6` unit tests with Vitest | #108 |
+| 27 Dec | `EAS-11` types, Biome, unit tests, build and e2e on every pull request | #110 |
+| 27 Dec | `EAS-10` colours and typefaces, all screenshots retaken | #111 |
+
+## Product decisions
+
+The full list is under [Decided](PLAN.md#decided). These are the ones where the reason matters.
+
+| Decision | Why |
+|---|---|
+| Separate product and database, easywed can plug in later | It can be sold to venues whose couples do not use easywed |
+| One walkthrough, used by couples at home and by staff in a meeting | Venues sit down with couples and go step by step, so both need the same thing. Building it once keeps them equal |
+| Step types are fixed; a venue can order them, hide them and add questions | A price cannot be calculated from a free-form builder |
+| A request carries choices, never prices | The CRM calculates the price, so nobody can send in a cheaper one |
+| Sending a request binds nobody and does not block the date | Only an accepted and confirmed contract binds; only staff hold a date |
+| Date, hall, package and a guest estimate are enough to sign | Couples do not know the rest a year ahead |
+| Guests are numbers, never names | The kitchen needs numbers per table, not personal data. easywed can later send its guest list reduced to numbers |
+| Two guest numbers: expected and billed | Guests who cancel too late are still paid for, but the kitchen should not cook for them |
+| Statuses are the venue's own; acceptance, signature and payments are recorded separately | Moving a status by mistake must not make an unsigned contract look signed |
+| Bank transfers only, marked by staff | No money passes through us |
+| Staff can discount without a limit in the app | The owner agrees to it in person. Every change is logged |
+| Menu comes before guests | Couples ask about the package first, and it sets the price per person |
+| Date comes before the hall | Before, couples had to pick a hall to see any dates |
+| Calendar shows Thursday to Sunday | Weddings are planned on all four days, not only Saturdays |
+| The CRM decides if a date is free; Google and Outlook only mirror it | A subscribed calendar can lag by a day. `.ics` first, a live connection only if a venue needs it |
+
+## Defaults nobody has confirmed
+
+These were proposed in the plan and not objected to. Change them freely.
+
+- A date is held for 7 days, then released.
+- Percentage instalments are fixed 14 days before they are due.
+- After signing, staff can lower the price freely, but a charge the contract does not allow waits until the couple accepts it.
+- Until guests are entered, the estimate counts 100.
+- Sample values in the demo: Thursday -10%, a 1,000 zł deposit and 7 days to cancel for smaller events, and all prices of Folwark Zawilec.
+- Unanswered questions and their defaults: [Open questions](PLAN.md#open-questions).
+
+## Design decisions
+
+The current rules are under [Look](PLAN.md#look). The look took many rounds, and most were rejected for the same reason: they looked generated.
+
+### Colours
+
+| Tried | Why it was dropped |
+|---|---|
+| Linen blue, wine red and marigold, with tear-off calendar pages | Not businesslike |
+| White and grey with IBM Plex Sans, a side menu and a row of big numbers | Looked like any other business app |
+| Tobacco brown with ice blue, picked from ten combinations | Better, but the colours still looked generated |
+| Stone, green and lemon, after a photo of a cap | Dark version looked bad; later the yellow was not liked |
+| Off-white and green with blue, apricot and pink for booking stages | Right idea, too harsh |
+| The same, softened: beige, muted green, dusty accents, rounded corners | Beige with muted green is itself a common generated palette, and green was on everything |
+| **White and neutral, green only for actions, choices and signed contracts; stages differ by pattern** | **Current. Final yes still open** |
+
+Kept from these rounds:
+
+- **One look, no dark version.** We were once judging two different designs without knowing it, because one of us saw the dark one.
+- **Accent colours are never button text.** Text on green is white.
+- **Blue, apricot and pink only mean a booking stage.** The surer the booking, the more ink: dashed, hatched, solid, green.
+- **Rounded corners in three sizes,** no heavy outlines.
+- **Big colour samples look louder than real screens.** Judge colours on the demo.
+
+### Layout
+
+| Decision | What it replaced |
+|---|---|
+| The couple's headline is a true count on one line: "W 2027 zostało 39 wolnych sobót" | A slogan, then a fill-in invitation, then ten drafts (photo, ticket, poster and others) that would have fitted any company |
+| Every Saturday of the year is a number to click | A form with a date field |
+| No step bar. "Wstecz" bottom left, "Dalej" bottom right, "Zmień" and "Gotowe" from the summary | Breadcrumbs across the top |
+| Two kinds of button and one way to show "chosen" | Seven ways to show "chosen" and three kinds of button |
+| Halls show a name, a number and a note | Made-up floor plans |
+| The staff desktop is movable widgets with a full-width occupancy chart | A row of big numbers; the chart was a small strip |
+
+**The Hallmark skill** (`Nutlope/hallmark`) was used once to review the look. Its critique led to the current version; its ready-made themes were not used, because none suited a venue's paper-diary idea. It is not kept in this repo: it adds about 20,000 lines and nothing here runs it.
+
+## Technical decisions
+
+Hosting, login and the database are in [Architecture](PLAN.md#architecture).
+
+| Decision | Why |
+|---|---|
+| The demo is thrown away, the app is written separately | The demo is plain JavaScript in memory. It is there to agree on behaviour |
+| Empty screens first, then sample data, then the database | Layout mistakes are cheapest before there is data behind them |
+| Port 3100, and the server stops if it is taken | Runs next to easywed on 3000, and tests never open the wrong app |
+| Unit tests sit next to the code and have their own config | They start in about a second, without the Cloudflare Worker |
+| Unit tests only for logic and edge cases | A test that a component renders proves little |
+| The workflow runs only for this app's files | The repo is shared; it used to run on every pull request |
+| Colours are named by use (`action`, `held`, `overdue`), and Tailwind's own are switched off | A colour outside the plan cannot slip in |
+| A test reads the colours from `styles.css` and checks contrast | Changing a colour cannot quietly make text unreadable |
+| Fonts are served from our own address | No request to another company from a couple's browser |
+
+## Not proven yet
+
+- **Addresses:** a Worker on `{venue}.easywed.app` next to easywed on Pages (`EAS-7`), and a venue's own domain (`EAS-12`).
+- **PDF:** how the contract is made, and whether the same data gives an identical file (`EAS-8`).
+- **Law:** nothing has been checked by a lawyer (`EAS-3`). The button that accepts a contract must say clearly that it means an obligation to pay.
+- **Venues:** no real venue has seen this (`EAS-4`).
+- **Failing check:** a type error was shown to fail on a computer, not in a pull request on GitHub (`EAS-11`).
+
+## Noticed in easywed, not fixed
+
+Its home page is sent in Polish and then switches to English in an English-language browser. React logs an error and draws the page again, so visitors may see a flicker.
