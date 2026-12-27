@@ -1,6 +1,6 @@
 # Venue CRM: plan
 
-Status: **proposal.** The app itself is not started. A clickable demo with sample data shows the intended product: [demo/README.md](../demo/README.md). Background: [easywed today](easywed/README.md), [the reference offer](offer-2026.md).
+Status: **proposal.** The app itself is not started. A clickable demo with sample data shows the intended product: [demo/README.md](../demo/README.md). The work as a list: [tasks](tasks/README.md). Background: [easywed today](easywed/README.md), [the reference offer](offer-2026.md).
 
 ## What we are building
 
@@ -166,7 +166,7 @@ On the couple's pages, and in a meeting with them, every step uses the same few 
 
 Halls and menus share one block: a name, one large number (how many people fit, or the price per person) and a note. Halls have no drawn floor plan here, because a made-up plan says less than the number. New steps must use these controls and not add their own.
 
-A venue's own logo and colours on its pages come with branding in phase 1. Status, held and overdue colours should not change with them.
+A venue's own logo and colours on its pages come with branding in M3. Status, held and overdue colours should not change with them.
 
 ## Guests without names
 
@@ -321,7 +321,7 @@ From the current Consumer Rights Act ([Dz.U. 2026 poz. 1244](https://eli.gov.pl/
 
 These concern contracts concluded online. One signed on paper at the venue is a different case, which the lawyer should cover too.
 
-For a lawyer before phase 5: contract template, the moment the contract is concluded (couple's click or venue's confirmation), zadatek and cancellation clauses, charging in full for guests who cancel late, and price-change clauses. Easywed also needs a data processing agreement with each venue, because here it handles couples' data on the venue's behalf.
+For a lawyer before M8: contract template, the moment the contract is concluded (couple's click or venue's confirmation), zadatek and cancellation clauses, charging in full for guests who cancel late, and price-change clauses. Easywed also needs a data processing agreement with each venue, because here it handles couples' data on the venue's behalf.
 
 Invoices stay in the venue's accounting software; we export a payment list. Invoices to consumers [are voluntary in KSeF](https://ksef.podatki.gov.pl/konsumenci-i-osoby-fizyczne), so no KSeF integration at first.
 
@@ -410,39 +410,39 @@ Rules:
 
 ## Living next to easywed
 
-The CRM does not depend on easywed, and easywed is not edited in phases 0-7.
+The CRM does not depend on easywed, and easywed is not edited before M11.
 
 - **Subdomains.** No real venue uses `{venue}.easywed.app` yet, so new venues are simply pointed at the CRM. There is nothing to migrate. Venues should not be set up on the same address in both apps.
-- **Overlap.** easywed keeps its own small `/crm` and menu editor until phase 8. Until then, CRM venues should not use them, or they will maintain two menus.
-- **Phase 8, only with your go-ahead:** add the modal, allow the CRM as an embedded page in easywed's security headers, update its privacy policy, and decide what happens to the old `/crm`.
+- **Overlap.** easywed keeps its own small `/crm` and menu editor until M11. Until then, CRM venues should not use them, or they will maintain two menus.
+- **M11, only with your go-ahead:** add the modal, allow the CRM as an embedded page in easywed's security headers, update its privacy policy, and decide what happens to the old `/crm`.
 
 ## Phases
 
-Each phase is its own branch or stack, ends with a demo and tests, and waits for your approval.
+The work is split into milestones, with every task described in [tasks/](tasks/README.md). Screens come first: empty, then with sample data, then connected to the database part by part. Each milestone ends with a demo and tests, and waits for your approval.
 
-| # | Phase | Proof it works |
+| # | Milestone | Proof it works |
 |---|---|---|
-| 0 | **Unknowns:** Worker next to Pages on `*.easywed.app`; one custom domain; PDF with Polish characters from a Worker. Send the contract questions to a lawyer | three throwaway demos, written result |
-| 1 | **Foundation:** database, host → venue, login, roles, branding, Polish and English | tests that venue A cannot read or write anything of venue B |
-| 2 | **Calendar and desktop:** halls, several events a day, enquiries, holds, custom statuses, movable widgets, .ics in and out | e2e: hold a date, second hold refused, a lunch and an evening fit in one hall, hold expires |
-| 3 | **Offer:** weddings and smaller events, weekday prices, seasons, menus, extras, rooms, categories, photos, estimate | Bagatelka's offer entered in full; example above matches to the grosz |
-| 4a | **Walkthrough with staff:** steps, live estimate, discounts, link for the couple | e2e on a tablet: visit from empty wedding to ready to sign; couple continues at home |
-| 4b | **Walkthrough by the couple:** public page, sending, staff review | e2e on desktop and phone; same walkthrough embedded in a blank test page |
-| 5 | **Contract:** template, PDF, acceptance, confirmation, appendix versions; the couple's start, choices and contract pages | e2e from sending to signed; stored fingerprint matches the file |
-| 6 | **Payments:** schedule, transfers, reminders; the couple's payments page | tests for partial, late, refunded and short-notice cases |
-| 7 | **Before the wedding:** deadlines, cancellation log, the couple's guests page, guests per table, guest numbers endpoint, kitchen and hotel printouts, settlement | the example ends at 22,303.13; 120 signed, 5 cancel in time and 8 too late: 107 expected, 115 billed; a payload with a name in it is refused |
-| 8 | **easywed:** modal and "send guest numbers" (first change to easywed) | e2e: request and guest numbers sent from easywed appear in the CRM |
+| M0 | **Ground:** clean project, checks; Worker next to Pages on `*.easywed.app`, one custom domain, PDF with Polish characters. Send the contract questions to a lawyer | written results of three experiments |
+| M1 | **Empty screens:** colours, controls and every page with lorem ipsum, on a computer and a phone | e2e: every page opens by clicking |
+| M2 | **Sample data:** price, instalment and date rules; walkthrough and staff pages on a made-up venue | the example above matches to the grosz; the pilot venue has tried it |
+| M3 | **Foundation:** database, host → venue, login, roles, branding | tests that venue A cannot read or write anything of venue B |
+| M4 | **Calendar and bookings:** halls, several events a day, enquiries, holds, custom statuses, movable widgets, .ics in and out | e2e: hold a date, second hold refused, a lunch and an evening fit in one hall, hold expires |
+| M5 | **Offer:** weddings and smaller events, weekday prices, seasons, menus, extras, rooms, categories, photos | Bagatelka's offer entered in full; example above matches to the grosz |
+| M6 | **Meeting with the couple:** walkthrough with staff, discounts, link for the couple | e2e on a tablet: visit from empty wedding to ready to sign; couple continues at home |
+| M7 | **The couple's request:** public walkthrough, sending, staff review | e2e on desktop and phone; same walkthrough embedded in a blank test page |
+| M8 | **Contract:** template, PDF, acceptance, confirmation, appendix versions; the couple's start, choices and contract pages | e2e from sending to signed; stored fingerprint matches the file |
+| M9 | **Payments:** schedule, transfers, reminders; the couple's payments page | tests for partial, late, refunded and short-notice cases |
+| M10 | **Before the wedding:** cancellation log, the couple's guests page, guests per table, guest numbers endpoint, kitchen and hotel printouts, settlement | the example ends at 22,303.13; 120 signed, 5 cancel in time and 8 too late: 107 expected, 115 billed; a payload with a name in it is refused |
+| M11 | **easywed:** modal and "send guest numbers" (first change to easywed) | e2e: request and guest numbers sent from easywed appear in the CRM |
 
-A pilot venue can start using it after phase 2, configure weddings with couples after phase 4a and sign real contracts after phase 6, provided the lawyer has approved the documents.
+A pilot venue can start using it after M4, configure weddings with couples after M6 and sign real contracts after M9, provided the lawyer has approved the documents.
 
 Left out for now: online payments, qualified e-signatures, invoices and KSeF, hotel system integration, per-guest room booking, installs in a venue's own cloud.
 
-Housekeeping for phase 1: the Worker is still named `tanstack-start-app`; the `pnpm` settings in `package.json` are no longer read by pnpm; dev port 3000 and Supabase's local ports clash with easywed.
-
 ## Risks
 
-- **Routing is unproven.** Cloudflare documents that Worker routes win over Worker custom domains; I found no official statement for Pages domains. Phase 0 tests it.
-- **The PDF method is not chosen.** Phase 0 compares browser rendering with a PDF library.
+- **Routing is unproven.** Cloudflare documents that Worker routes win over Worker custom domains; I found no official statement for Pages domains. M0 tests it.
+- **The PDF method is not chosen.** M0 compares browser rendering with a PDF library.
 - **Online acceptance identifies an email address, not a person.** A paper signature with a scan stays available for venues that want more.
 - **Signed contracts must outlive accounts.** Deleting a user must never delete a contract, unlike in easywed, where weddings go with the owner.
 
