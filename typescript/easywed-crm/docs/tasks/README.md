@@ -96,46 +96,46 @@ Left out on purpose, see [Phases](../PLAN.md#phases): online payments, qualified
 
 | Task | | Priority | Linear |
 |---|---|---|---|
-| [M0-01](M0-ground.md#m0-01-clean-out-the-starter-project) | Clean out the starter project | P0 | |
-| [M0-02](M0-ground.md#m0-02-unit-tests) | Unit tests | P0 | |
-| [M0-03](M0-ground.md#m0-03-checks-on-every-pull-request) | Checks on every pull request | P0 | |
-| [M0-04](M0-ground.md#m0-04-experiment-crm-addresses-next-to-easywed) | Experiment: CRM addresses next to easywed | P0 | |
-| [M0-05](M0-ground.md#m0-05-experiment-pdf-with-polish-characters) | Experiment: PDF with Polish characters | P0 | |
-| [M0-06](M0-ground.md#m0-06-experiment-a-venues-own-domain) | Experiment: a venue's own domain | P1 | |
-| [M0-07](M0-ground.md#m0-07-send-the-questions-to-a-lawyer) | Send the questions to a lawyer | P0 | |
-| [M0-08](M0-ground.md#m0-08-find-a-pilot-venue) | Find a pilot venue | P1 | |
-| [M0-09](M0-ground.md#m0-09-choose-the-product-name) | Choose the product name | P2 | |
-| [M1-01](M1-empty-screens.md#m1-01-colours-and-lettering) | Colours and lettering | P0 | |
-| [M1-02](M1-empty-screens.md#m1-02-all-interface-text-in-one-place) | All interface text in one place | P0 | |
-| [M1-03](M1-empty-screens.md#m1-03-buttons-fields-and-number-steppers) | Buttons, fields and number steppers | P0 | |
-| [M1-04](M1-empty-screens.md#m1-04-things-to-choose) | Things to choose | P0 | |
-| [M1-05](M1-empty-screens.md#m1-05-side-panel-dialog-and-undo-message) | Side panel, dialog and undo message | P1 | |
-| [M1-06](M1-empty-screens.md#m1-06-staff-frame) | Staff frame | P0 | |
-| [M1-07](M1-empty-screens.md#m1-07-staff-pages-with-lorem-ipsum) | Staff pages with lorem ipsum | P0 | |
-| [M1-08](M1-empty-screens.md#m1-08-couples-frame) | Couple's frame | P0 | |
-| [M1-09](M1-empty-screens.md#m1-09-walkthrough-with-lorem-ipsum) | Walkthrough with lorem ipsum | P0 | |
-| [M1-10](M1-empty-screens.md#m1-10-couples-own-pages-with-lorem-ipsum) | Couple's own pages with lorem ipsum | P0 | |
-| [M1-11](M1-empty-screens.md#m1-11-loading-empty-error-and-not-found) | Loading, empty, error and not found | P1 | |
-| [M1-12](M1-empty-screens.md#m1-12-page-with-all-controls) | Page with all controls | P1 | |
-| [M1-13](M1-empty-screens.md#m1-13-test-click-through-the-empty-product) | Test: click through the empty product | P0 | |
-| [M2-01](M2-sample-data.md#m2-01-sample-venue) | Sample venue | P0 | |
-| [M2-02](M2-sample-data.md#m2-02-one-door-to-the-data) | One door to the data | P0 | |
-| [M2-03](M2-sample-data.md#m2-03-rules-price-of-an-event) | Rules: price of an event | P0 | |
-| [M2-04](M2-sample-data.md#m2-04-rules-instalments) | Rules: instalments | P0 | |
-| [M2-05](M2-sample-data.md#m2-05-rules-free-dates) | Rules: free dates | P0 | |
-| [M2-06](M2-sample-data.md#m2-06-rules-guests-who-cancel) | Rules: guests who cancel | P0 | |
-| [M2-07](M2-sample-data.md#m2-07-step-date-and-hall) | Step: date and hall | P0 | |
-| [M2-08](M2-sample-data.md#m2-08-step-menu) | Step: menu | P0 | |
-| [M2-09](M2-sample-data.md#m2-09-step-guests-and-diets) | Step: guests and diets | P0 | |
-| [M2-10](M2-sample-data.md#m2-10-step-extras) | Step: extras | P0 | |
-| [M2-11](M2-sample-data.md#m2-11-step-rooms) | Step: rooms | P1 | |
-| [M2-12](M2-sample-data.md#m2-12-step-summary) | Step: summary | P0 | |
-| [M2-13](M2-sample-data.md#m2-13-estimate-always-in-view) | Estimate always in view | P0 | |
-| [M2-14](M2-sample-data.md#m2-14-calendar-of-the-year) | Calendar of the year | P0 | |
-| [M2-15](M2-sample-data.md#m2-15-page-of-one-wedding) | Page of one wedding | P0 | |
-| [M2-16](M2-sample-data.md#m2-16-list-and-board-of-bookings) | List and board of bookings | P1 | |
-| [M2-17](M2-sample-data.md#m2-17-desktop-with-widgets) | Desktop with widgets | P1 | |
-| [M2-18](M2-sample-data.md#m2-18-show-it-to-the-pilot-venue) | Show it to the pilot venue | P1 | |
+| [M0-01](M0-ground.md#m0-01-clean-out-the-starter-project) | Clean out the starter project | P0 | [EAS-2](https://linear.app/easywed/issue/EAS-2) |
+| [M0-02](M0-ground.md#m0-02-unit-tests) | Unit tests | P0 | [EAS-6](https://linear.app/easywed/issue/EAS-6) |
+| [M0-03](M0-ground.md#m0-03-checks-on-every-pull-request) | Checks on every pull request | P0 | [EAS-11](https://linear.app/easywed/issue/EAS-11) |
+| [M0-04](M0-ground.md#m0-04-experiment-crm-addresses-next-to-easywed) | Experiment: CRM addresses next to easywed | P0 | [EAS-7](https://linear.app/easywed/issue/EAS-7) |
+| [M0-05](M0-ground.md#m0-05-experiment-pdf-with-polish-characters) | Experiment: PDF with Polish characters | P0 | [EAS-8](https://linear.app/easywed/issue/EAS-8) |
+| [M0-06](M0-ground.md#m0-06-experiment-a-venues-own-domain) | Experiment: a venue's own domain | P1 | [EAS-12](https://linear.app/easywed/issue/EAS-12) |
+| [M0-07](M0-ground.md#m0-07-send-the-questions-to-a-lawyer) | Send the questions to a lawyer | P0 | [EAS-3](https://linear.app/easywed/issue/EAS-3) |
+| [M0-08](M0-ground.md#m0-08-find-a-pilot-venue) | Find a pilot venue | P1 | [EAS-4](https://linear.app/easywed/issue/EAS-4) |
+| [M0-09](M0-ground.md#m0-09-choose-the-product-name) | Choose the product name | P2 | [EAS-5](https://linear.app/easywed/issue/EAS-5) |
+| [M1-01](M1-empty-screens.md#m1-01-colours-and-lettering) | Colours and lettering | P0 | [EAS-10](https://linear.app/easywed/issue/EAS-10) |
+| [M1-02](M1-empty-screens.md#m1-02-all-interface-text-in-one-place) | All interface text in one place | P0 | [EAS-9](https://linear.app/easywed/issue/EAS-9) |
+| [M1-03](M1-empty-screens.md#m1-03-buttons-fields-and-number-steppers) | Buttons, fields and number steppers | P0 | [EAS-13](https://linear.app/easywed/issue/EAS-13) |
+| [M1-04](M1-empty-screens.md#m1-04-things-to-choose) | Things to choose | P0 | [EAS-14](https://linear.app/easywed/issue/EAS-14) |
+| [M1-05](M1-empty-screens.md#m1-05-side-panel-dialog-and-undo-message) | Side panel, dialog and undo message | P1 | [EAS-16](https://linear.app/easywed/issue/EAS-16) |
+| [M1-06](M1-empty-screens.md#m1-06-staff-frame) | Staff frame | P0 | [EAS-17](https://linear.app/easywed/issue/EAS-17) |
+| [M1-07](M1-empty-screens.md#m1-07-staff-pages-with-lorem-ipsum) | Staff pages with lorem ipsum | P0 | [EAS-22](https://linear.app/easywed/issue/EAS-22) |
+| [M1-08](M1-empty-screens.md#m1-08-couples-frame) | Couple's frame | P0 | [EAS-18](https://linear.app/easywed/issue/EAS-18) |
+| [M1-09](M1-empty-screens.md#m1-09-walkthrough-with-lorem-ipsum) | Walkthrough with lorem ipsum | P0 | [EAS-23](https://linear.app/easywed/issue/EAS-23) |
+| [M1-10](M1-empty-screens.md#m1-10-couples-own-pages-with-lorem-ipsum) | Couple's own pages with lorem ipsum | P0 | [EAS-24](https://linear.app/easywed/issue/EAS-24) |
+| [M1-11](M1-empty-screens.md#m1-11-loading-empty-error-and-not-found) | Loading, empty, error and not found | P1 | [EAS-29](https://linear.app/easywed/issue/EAS-29) |
+| [M1-12](M1-empty-screens.md#m1-12-page-with-all-controls) | Page with all controls | P1 | [EAS-25](https://linear.app/easywed/issue/EAS-25) |
+| [M1-13](M1-empty-screens.md#m1-13-test-click-through-the-empty-product) | Test: click through the empty product | P0 | [EAS-30](https://linear.app/easywed/issue/EAS-30) |
+| [M2-01](M2-sample-data.md#m2-01-sample-venue) | Sample venue | P0 | [EAS-15](https://linear.app/easywed/issue/EAS-15) |
+| [M2-02](M2-sample-data.md#m2-02-one-door-to-the-data) | One door to the data | P0 | [EAS-19](https://linear.app/easywed/issue/EAS-19) |
+| [M2-03](M2-sample-data.md#m2-03-rules-price-of-an-event) | Rules: price of an event | P0 | [EAS-20](https://linear.app/easywed/issue/EAS-20) |
+| [M2-04](M2-sample-data.md#m2-04-rules-instalments) | Rules: instalments | P0 | [EAS-26](https://linear.app/easywed/issue/EAS-26) |
+| [M2-05](M2-sample-data.md#m2-05-rules-free-dates) | Rules: free dates | P0 | [EAS-21](https://linear.app/easywed/issue/EAS-21) |
+| [M2-06](M2-sample-data.md#m2-06-rules-guests-who-cancel) | Rules: guests who cancel | P0 | [EAS-27](https://linear.app/easywed/issue/EAS-27) |
+| [M2-07](M2-sample-data.md#m2-07-step-date-and-hall) | Step: date and hall | P0 | [EAS-31](https://linear.app/easywed/issue/EAS-31) |
+| [M2-08](M2-sample-data.md#m2-08-step-menu) | Step: menu | P0 | [EAS-32](https://linear.app/easywed/issue/EAS-32) |
+| [M2-09](M2-sample-data.md#m2-09-step-guests-and-diets) | Step: guests and diets | P0 | [EAS-33](https://linear.app/easywed/issue/EAS-33) |
+| [M2-10](M2-sample-data.md#m2-10-step-extras) | Step: extras | P0 | [EAS-34](https://linear.app/easywed/issue/EAS-34) |
+| [M2-11](M2-sample-data.md#m2-11-step-rooms) | Step: rooms | P1 | [EAS-35](https://linear.app/easywed/issue/EAS-35) |
+| [M2-12](M2-sample-data.md#m2-12-step-summary) | Step: summary | P0 | [EAS-39](https://linear.app/easywed/issue/EAS-39) |
+| [M2-13](M2-sample-data.md#m2-13-estimate-always-in-view) | Estimate always in view | P0 | [EAS-28](https://linear.app/easywed/issue/EAS-28) |
+| [M2-14](M2-sample-data.md#m2-14-calendar-of-the-year) | Calendar of the year | P0 | [EAS-36](https://linear.app/easywed/issue/EAS-36) |
+| [M2-15](M2-sample-data.md#m2-15-page-of-one-wedding) | Page of one wedding | P0 | [EAS-37](https://linear.app/easywed/issue/EAS-37) |
+| [M2-16](M2-sample-data.md#m2-16-list-and-board-of-bookings) | List and board of bookings | P1 | [EAS-38](https://linear.app/easywed/issue/EAS-38) |
+| [M2-17](M2-sample-data.md#m2-17-desktop-with-widgets) | Desktop with widgets | P1 | [EAS-40](https://linear.app/easywed/issue/EAS-40) |
+| [M2-18](M2-sample-data.md#m2-18-show-it-to-the-pilot-venue) | Show it to the pilot venue | P1 | [EAS-41](https://linear.app/easywed/issue/EAS-41) |
 | [M3-01](M3-foundation.md#m3-01-database-project) | Database project | P0 | |
 | [M3-02](M3-foundation.md#m3-02-address-decides-the-venue) | Address decides the venue | P0 | |
 | [M3-03](M3-foundation.md#m3-03-venues-staff-and-roles) | Venues, staff and roles | P0 | |
