@@ -5,7 +5,7 @@ export default {
   targets: [{
     engine: web(),
     app: {
-      url: process.env.APP_URL ?? 'http://localhost:3000',
+      url: process.env.APP_URL ?? 'http://localhost:3100',
       command: {
         executable: 'pnpm',
         args: ['dev'],
