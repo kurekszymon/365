@@ -23,11 +23,14 @@ The app opens at <http://localhost:3100>. easywed uses port 3000, so both can ru
 ## Check it
 
 ```bash
+pnpm typecheck   # types
 pnpm check       # Biome: lint and formatting
 pnpm test        # unit tests, no browser; pnpm test:watch reruns them on save
 pnpm build       # production build
 pnpm test:e2e    # end-to-end tests, starts the app if it is not running
 ```
+
+GitHub runs all of these on every pull request that changes this app.
 
 The first end-to-end run needs a browser: `pnpm exec e2e-web install chromium`. Read `.agents/skills/e2e/SKILL.md` before writing a test.
 
