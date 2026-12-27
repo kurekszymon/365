@@ -1,11 +1,17 @@
-# Written by `e2e init --ci github-actions`: the e2e tests on every pull request
-# and every push to main, one job per platform. See https://e2e.com/docs/ci/github-actions
-name: e2e
+# Checks for typescript/easywed-crm: types, Biome, unit tests, build and
+# end-to-end tests. Runs only when a file of that app, or this file, changes.
+# The e2e job started from `e2e init --ci github-actions`, see
+# https://e2e.com/docs/ci/github-actions
+name: easywed-crm
 
 on:
   pull_request:
+    paths: &paths
+      - typescript/easywed-crm/**
+      - .github/workflows/easywed-crm.yml
   push:
     branches: [main]
+    paths: *paths
 
 permissions:
   contents: read
@@ -15,7 +21,43 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  web:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: typescript/easywed-crm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@9fd676a19091d4595eefd76e4bd31c97133911f1 # v4.2.0
+        with:
+          version: "11"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: typescript/easywed-crm/pnpm-lock.yaml
+      - name: Install dependencies
+        id: install
+        run: pnpm install --frozen-lockfile
+      # Each check runs even if an earlier one failed, so one run shows every problem.
+      - name: Types
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm typecheck
+
+      - name: Biome
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm check
+
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm test
+
+      - name: Build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm build
+
+  e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
