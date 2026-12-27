@@ -24,6 +24,7 @@ The app opens at <http://localhost:3100>. easywed uses port 3000, so both can ru
 
 ```bash
 pnpm check       # Biome: lint and formatting
+pnpm test        # unit tests, no browser; pnpm test:watch reruns them on save
 pnpm build       # production build
 pnpm test:e2e    # end-to-end tests, starts the app if it is not running
 ```
@@ -37,6 +38,7 @@ The first end-to-end run needs a browser: `pnpm exec e2e-web install chromium`. 
 | `src/routes/` | pages; the file name is the address |
 | `src/routeTree.gen.ts` | generated from the pages, do not edit |
 | `src/styles.css` | Tailwind |
+| `src/**/*.test.ts` | unit tests, next to the code they test |
 | `tests/` | end-to-end tests |
 | `wrangler.jsonc` | the Cloudflare Worker, called `easywed-crm` |
 
