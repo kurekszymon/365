@@ -148,7 +148,7 @@ function tasks(){const T=[],put=(w,d,t,why,act,label,data)=>T.push({w,n:diff(S.t
   const lim=add(w.date,-w.contract.cancel),miss=chosen(w).filter(c=>c.got<c.n);
   if(S.today<=w.date&&miss.length&&diff(S.today,lim)<=14)put(w,diff(S.today,lim)<0?w.date:lim,'nie mają całego menu','Brakuje: '+miss.map(c=>`${c.name.toLowerCase()} (${c.n-c.got})`).join(', '),'dr','Uzupełnij menu',{k:'menu'})}
  return T.sort((a,b)=>a.n-b.n)}
-const stateOf=w=>w.signed?'sig':w.hold?'hold':'ask';
+const stateOf=w=>w.signed?'sig':w.contract?'sent':w.hold?'hold':'ask';
 const wday=d=>new Date(d).getUTCDay();
 const monday=d=>add(d,-((wday(d)+6)%7));
 const monthOf=d=>+d.slice(5,7);

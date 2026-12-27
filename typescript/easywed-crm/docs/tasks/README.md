@@ -64,6 +64,7 @@ Size is **S**, **M** or **L**, compared with the other tasks. It is not a number
 These are not repeated in each task:
 
 - It has its own branch, and larger work is split into stacked pull requests.
+- The screenshots show the layout. They were taken before the colours changed; the colours are in [Look](../PLAN.md#look).
 - It is tested, and the pull request shows proof: a test, a screenshot or both.
 - Screens work at 360, 720 and 1280 px, and from the keyboard.
 - Text is written in Polish first and is not placed directly in components.

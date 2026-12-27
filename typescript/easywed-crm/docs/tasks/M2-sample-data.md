@@ -228,7 +228,7 @@ Staff see each hall for the whole year, Thursday to Sunday or the full week.
 
 Done when:
 
-- [ ] Signed, held, enquiry, blocked and free look different, and not only by colour
+- [ ] Signed, contract sent, held, enquiry, blocked and free look different, and not only by colour
 - [ ] Clicking a day shows its events in the side panel
 - [ ] It can be filtered by hall
 - [ ] It stays readable on a phone
