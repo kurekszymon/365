@@ -30,8 +30,11 @@
 			"style": { "noJsxLiterals": "error" }
 		}
 	},
-	"plugins": ["./no-text-in-components.grit"],
 	"overrides": [
+		{
+			"includes": ["**/src/**", "!**/src/routes/dev/**"],
+			"plugins": ["./no-text-in-components.grit"]
+		},
 		{
 			"includes": ["**/src/routes/dev/**"],
 			"linter": { "rules": { "style": { "noJsxLiterals": "off" } } }

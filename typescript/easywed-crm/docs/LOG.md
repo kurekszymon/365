@@ -1,6 +1,6 @@
 # Project log
 
-What was done, what was decided and why, up to 28 December 2026 (`EAS-9`). [The plan](PLAN.md) says how the product should work now. This file says how it got there, including what was tried and dropped, so nobody proposes it again.
+What was done, what was decided and why, up to 28 December 2026 (`EAS-13`). [The plan](PLAN.md) says how the product should work now. This file says how it got there, including what was tried and dropped, so nobody proposes it again.
 
 Add to it when a pull request changes a decision or drops an approach. The state of each task lives in Linear, not here.
 
@@ -11,7 +11,7 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | Plan | written, changes together with the work |
 | Demo | clickable, no backend, all main flows |
 | Tasks | 142 in 12 milestones; the 40 in M0 to M2 are in Linear |
-| App | an empty home page, the colours and typefaces, a place for all text, and checks on every pull request. No product screens yet |
+| App | an empty home page, the colours and typefaces, a place for all text, buttons and fields, and checks on every pull request. No product screens yet |
 | Live | nothing is deployed; nothing was created in Cloudflare or Supabase |
 | easywed | not changed |
 
@@ -28,7 +28,8 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | 27 Dec | `EAS-6` unit tests with Vitest | #108 |
 | 27 Dec | `EAS-11` types, Biome, unit tests, build and e2e on every pull request | #110 |
 | 27 Dec | `EAS-10` colours and typefaces, all screenshots retaken | #111 |
-| 28 Dec | `EAS-9` all interface text in one place, in Polish and English | not merged yet |
+| 28 Dec | `EAS-9` all interface text in one place, in Polish and English | #112 |
+| 28 Dec | `EAS-13` buttons, fields and number steppers | not merged yet |
 
 ## Product decisions
 
@@ -118,6 +119,11 @@ Hosting, login and the database are in [Architecture](PLAN.md#architecture).
 | Plural forms are whole phrases | In Polish the words around the number change too: "została 1 wolna sobota", "zostało 5 wolnych sobót" |
 | The page never guesses the language from the browser after loading | easywed does, and visitors may see a flicker. Who picks it is an [open question](PLAN.md#open-questions) |
 | `pnpm check` fails on text written in a component | Nobody has to look for it in review. `src/routes/dev` is exempt |
+| Controls are native `button`, `input` and `select`, without a component library | Keyboard, screen readers and phone keyboards work without extra code |
+| Controls are 38 px high with a mouse, 44 px on touch or in a narrow window | Staff screens stay dense, fingers still hit. Same as the demo |
+| A typed number counts after leaving the field or Enter, not on every key | Otherwise the price jumps to 1 guest on the way to 120. An emptied field goes back to its old number, not to 0 |
+| A typed number over or under the limit becomes the nearest allowed one, and the row says so | It used to change without a word: 50 rooms became 12, and nobody would notice before the contract |
+| Enter in a number field saves the number, a second Enter sends the form | Otherwise confirming a number could send an unfinished form |
 | Fonts are served from our own address | No request to another company from a couple's browser |
 
 ## Not proven yet

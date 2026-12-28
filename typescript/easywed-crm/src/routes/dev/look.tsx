@@ -35,6 +35,7 @@ const colours = [
 	["bg-page border border-line", "page", "tło strony"],
 	["bg-surface", "surface", "panele"],
 	["bg-hover", "hover", "pod kursorem"],
+	["bg-pressed", "pressed", "wciśnięte"],
 	["bg-action", "action, chosen", "główny przycisk, wybrane"],
 	["bg-ink", "ink", "tekst i nagłówki"],
 	["bg-muted", "muted", "dopiski"],
@@ -83,22 +84,7 @@ function Look() {
 			</section>
 
 			<section className="grid gap-4">
-				<h2 className="text-xl font-semibold">Przyciski i pola</h2>
-				<div className="flex flex-wrap items-center gap-3 font-medium">
-					<span className="rounded-control bg-action px-4 py-2 text-on-action">
-						Zapisz wpłatę
-					</span>
-					<span className="rounded-control border border-button-edge px-4 py-2">
-						Otwórz
-					</span>
-					<span className="rounded-control border border-button-edge bg-hover px-4 py-2">
-						Pod kursorem
-					</span>
-					<span className="px-1 py-2 text-action">Zmień</span>
-					<span className="w-56 rounded-control border border-edge px-3 py-2 font-normal text-muted">
-						Klient, telefon lub data
-					</span>
-				</div>
+				<h2 className="text-xl font-semibold">Panel</h2>
 				<div className="rounded-panel bg-surface p-4">
 					<p className="text-sm text-muted">Rachunek</p>
 					<p className="text-2xl font-semibold tabular-nums">58 286,25 zł</p>

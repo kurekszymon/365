@@ -148,7 +148,7 @@ The page is white and mostly neutral, so the few colours carry meaning.
 | Grey-green, `#F1F4F1` | side column, notices, table heads |
 | Dark, `#1C221F` | all text, headings included |
 | Green, `#0B6B4B` | main action, whatever has been chosen, signed contracts |
-| Red, `#B3261E` | only overdue, missing or over the limit |
+| Red, `#B3261E` | only overdue, missing, over the limit, or a field filled in wrong |
 
 Green comes from the embroidery on a cap. It is not used for headings, lines or bars: when everything is green, nothing stands out.
 

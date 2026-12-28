@@ -16,6 +16,7 @@ const pairs = [
 	...Object.keys(colours)
 		.filter((name) => name.startsWith("on-"))
 		.map((name) => [name, name.slice(3)]),
+	["ink", "pressed"],
 ];
 
 // WCAG 2 contrast ratio
@@ -36,4 +37,11 @@ test.each(pairs)("%s is readable on %s", (text, background) => {
 	expect(contrast(colours[text], colours[background])).toBeGreaterThanOrEqual(
 		4.5,
 	);
+});
+
+test.each([
+	"page",
+	"surface",
+])("the edge of a field can be seen on %s", (background) => {
+	expect(contrast(colours.edge, colours[background])).toBeGreaterThanOrEqual(3);
 });
