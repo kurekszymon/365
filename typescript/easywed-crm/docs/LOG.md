@@ -29,7 +29,7 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | 27 Dec | `EAS-11` types, Biome, unit tests, build and e2e on every pull request | #110 |
 | 27 Dec | `EAS-10` colours and typefaces, all screenshots retaken | #111 |
 | 28 Dec | `EAS-9` all interface text in one place, in Polish and English | #112 |
-| 28 Dec | `EAS-13` buttons and fields | not merged yet |
+| 28 Dec | `EAS-13` buttons, fields and number steppers | not merged yet |
 
 ## Product decisions
 
@@ -121,6 +121,7 @@ Hosting, login and the database are in [Architecture](PLAN.md#architecture).
 | `pnpm check` fails on text written in a component | Nobody has to look for it in review. `src/routes/dev` is exempt |
 | Controls are native `button`, `input` and `select`, without a component library | Keyboard, screen readers and phone keyboards work without extra code |
 | Controls are 38 px high with a mouse, 44 px on touch or in a narrow window | Staff screens stay dense, fingers still hit. Same as the demo |
+| A typed number counts after leaving the field or Enter, not on every key | Otherwise the price jumps to 1 guest on the way to 120. An emptied field goes back to its old number, not to 0 |
 | Fonts are served from our own address | No request to another company from a couple's browser |
 
 ## Not proven yet
