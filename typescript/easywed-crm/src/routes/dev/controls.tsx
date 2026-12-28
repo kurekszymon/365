@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { useState } from "react";
 import { Button } from "#/components/ui/button";
 import {
 	Checkbox,
@@ -6,6 +7,7 @@ import {
 	TextArea,
 	TextField,
 } from "#/components/ui/field";
+import { Stepper } from "#/components/ui/stepper";
 
 // Every control in every state. Development only. Add a new control here first.
 export const Route = createFileRoute("/dev/controls")({
@@ -16,6 +18,10 @@ export const Route = createFileRoute("/dev/controls")({
 });
 
 function Controls() {
+	const [adults, setAdults] = useState(90);
+	const [children, setChildren] = useState(1);
+	const [rooms, setRooms] = useState(11);
+
 	return (
 		<main className="mx-auto grid max-w-5xl gap-14 px-4 py-10">
 			<h1 className="text-3xl font-semibold">Kontrolki</h1>
@@ -77,6 +83,46 @@ function Controls() {
 						<Checkbox label="Pokoje dla gości" disabled />
 					</div>
 				</div>
+			</section>
+
+			<section className="grid gap-4">
+				<h2 className="text-xl font-semibold">Liczby</h2>
+				<div className="grid max-w-2xl divide-y divide-line border-y border-line *:py-3">
+					<Stepper
+						label="Dorośli"
+						help="pełna cena menu"
+						value={adults}
+						onChange={setAdults}
+					/>
+					<Stepper
+						label="Dzieci 3-5 lat"
+						help="50% ceny menu"
+						value={children}
+						onChange={setChildren}
+					/>
+					<Stepper
+						label="Pokoje dwuosobowe"
+						help="Mamy ich 12."
+						value={rooms}
+						onChange={setRooms}
+						max={12}
+					/>
+					<Stepper
+						label="Stoły"
+						error="Przy 4 stołach zabraknie 10 miejsc."
+						value={4}
+						onChange={() => {}}
+					/>
+					<Stepper
+						label="Usługodawcy (zespół, fotograf)"
+						value={3}
+						onChange={() => {}}
+						disabled
+					/>
+				</div>
+				<p>
+					Dorośli: <output aria-label="Zapisani dorośli">{adults}</output>
+				</p>
 			</section>
 		</main>
 	);
