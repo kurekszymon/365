@@ -35,6 +35,7 @@ const colours = [
 	["bg-page border border-line", "page", "tło strony"],
 	["bg-surface", "surface", "panele"],
 	["bg-hover", "hover", "pod kursorem"],
+	["bg-pressed", "pressed", "wciśnięte"],
 	["bg-action", "action, chosen", "główny przycisk, wybrane"],
 	["bg-ink", "ink", "tekst i nagłówki"],
 	["bg-muted", "muted", "dopiski"],

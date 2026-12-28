@@ -22,9 +22,10 @@
   --color-page: #fdfefd;
   --color-surface: #f1f4f1;
   --color-hover: #e6ebe6;
+  --color-pressed: #d8dfd9;
   --color-line: #dfe4df;
   --color-button-edge: #c5cdc7;
-  --color-edge: #8b948e;
+  --color-edge: #828b85;
 
   /* Text, headings included */
   --color-ink: #1c221f;

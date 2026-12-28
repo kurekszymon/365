@@ -122,6 +122,8 @@ Hosting, login and the database are in [Architecture](PLAN.md#architecture).
 | Controls are native `button`, `input` and `select`, without a component library | Keyboard, screen readers and phone keyboards work without extra code |
 | Controls are 38 px high with a mouse, 44 px on touch or in a narrow window | Staff screens stay dense, fingers still hit. Same as the demo |
 | A typed number counts after leaving the field or Enter, not on every key | Otherwise the price jumps to 1 guest on the way to 120. An emptied field goes back to its old number, not to 0 |
+| A typed number over or under the limit becomes the nearest allowed one, and the row says so | It used to change without a word: 50 rooms became 12, and nobody would notice before the contract |
+| Enter in a number field saves the number, a second Enter sends the form | Otherwise confirming a number could send an unfinished form |
 | Fonts are served from our own address | No request to another company from a couple's browser |
 
 ## Not proven yet

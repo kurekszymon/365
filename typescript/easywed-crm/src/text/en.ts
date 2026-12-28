@@ -6,6 +6,10 @@ export const en: Text = {
 	stepper: {
 		less: (what) => `Fewer: ${what}`,
 		more: (what) => `More: ${what}`,
+		tooMany: (typed, max) =>
+			`No more than ${max}. We changed ${typed} to ${max}.`,
+		tooFew: (typed, min) =>
+			`No fewer than ${min}. We changed ${typed} to ${min}.`,
 	},
 	count: {
 		guests: (count) =>
