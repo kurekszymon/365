@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DevControlsRouteImport } from './routes/dev/controls'
 import { Route as DevLookRouteImport } from './routes/dev/look'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevControlsRoute = DevControlsRouteImport.update({
+  id: '/dev/controls',
+  path: '/dev/controls',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevLookRoute = DevLookRouteImport.update({
@@ -25,27 +31,31 @@ const DevLookRoute = DevLookRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dev/controls': typeof DevControlsRoute
   '/dev/look': typeof DevLookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dev/controls': typeof DevControlsRoute
   '/dev/look': typeof DevLookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dev/controls': typeof DevControlsRoute
   '/dev/look': typeof DevLookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dev/look'
+  fullPaths: '/' | '/dev/controls' | '/dev/look'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dev/look'
-  id: '__root__' | '/' | '/dev/look'
+  to: '/' | '/dev/controls' | '/dev/look'
+  id: '__root__' | '/' | '/dev/controls' | '/dev/look'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DevControlsRoute: typeof DevControlsRoute
   DevLookRoute: typeof DevLookRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev/controls': {
+      id: '/dev/controls'
+      path: '/dev/controls'
+      fullPath: '/dev/controls'
+      preLoaderRoute: typeof DevControlsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dev/look': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DevControlsRoute: DevControlsRoute,
   DevLookRoute: DevLookRoute,
 }
 export const routeTree = rootRouteImport

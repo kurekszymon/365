@@ -3,6 +3,13 @@
 @import '@fontsource-variable/archivo-narrow';
 @import '@fontsource-variable/sofia-sans-extra-condensed';
 
+/* A phone or a tablet. Whatever can be pressed is at least 44 px high there (min-h-11). */
+@custom-variant touch {
+  @media (pointer: coarse), (width < 45rem) {
+    @slot;
+  }
+}
+
 /*
  * The look, from "Look" in docs/PLAN.md. Tailwind's own colours and fonts are
  * switched off, so bg-red-500 does nothing: every colour has a job.
@@ -43,7 +50,7 @@
   --color-signed: #0b6b4b;
   --color-on-signed: #fdfefd;
 
-  /* Red: only overdue, missing or over the limit */
+  /* Red: only overdue, missing, over the limit or filled in wrong */
   --color-overdue: #b3261e;
 
   /* Corners: small squares and calendar entries, controls, panels */
@@ -70,6 +77,12 @@
 
   body {
     @apply bg-page font-sans text-base text-ink;
+  }
+
+  /* Where the keyboard is. The gap keeps it visible around a green button. */
+  :focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
   }
 }
 
