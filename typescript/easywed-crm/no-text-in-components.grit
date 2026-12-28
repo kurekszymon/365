@@ -1,0 +1,13 @@
+// Biome's noJsxLiterals finds <p>Text</p>. This finds what it leaves out:
+// <p>{"Text"}</p>, <p>{x ? "Text" : "Other"}</p> and attributes that people
+// read or hear, such as placeholder="Text".
+or {
+    JsxExpressionChild() as $text where {
+        $text <: r"(?s)\{(?:[^<]*[?&|])?\s*[\"'`][^\"'`]*\p{L}.*"
+    },
+    JsxAttribute() as $text where {
+        $text <: r"(?s)(?:alt|title|placeholder|label|aria-(?:label|description|placeholder|roledescription|valuetext))=(?:\{(?:[^<]*[?&|])?\s*)?[\"'`][^\"'`]*\p{L}.*"
+    }
+} where {
+    register_diagnostic(span=$text, message="Interface text belongs in src/text, in every language.", severity="error")
+}

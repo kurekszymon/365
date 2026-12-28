@@ -4,6 +4,8 @@ import { routeTree } from "./routeTree.gen";
 export function getRouter() {
 	const router = createTanStackRouter({
 		routeTree,
+		// Always Polish until the plan says who picks the language, and where.
+		context: { language: "pl" },
 		scrollRestoration: true,
 		defaultPreload: "intent",
 		defaultPreloadStaleTime: 0,

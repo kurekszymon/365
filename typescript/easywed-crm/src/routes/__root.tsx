@@ -1,11 +1,16 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import {
+	createRootRouteWithContext,
+	HeadContent,
+	Scripts,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
+import { type Language, texts } from "#/text";
 import appCss from "../styles.css?url";
 
-export const Route = createRootRoute({
-	head: () => ({
+export const Route = createRootRouteWithContext<{ language: Language }>()({
+	head: ({ match }) => ({
 		meta: [
 			{
 				charSet: "utf-8",
@@ -15,7 +20,7 @@ export const Route = createRootRoute({
 				content: "width=device-width, initial-scale=1",
 			},
 			{
-				title: "Panel sali weselnej",
+				title: texts[match.context.language].appName,
 			},
 		],
 		links: [
@@ -33,8 +38,10 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+	const { language } = Route.useRouteContext();
+
 	return (
-		<html lang="pl">
+		<html lang={language}>
 			<head>
 				<HeadContent />
 			</head>

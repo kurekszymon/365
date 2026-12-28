@@ -26,9 +26,17 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true
+			"recommended": true,
+			"style": { "noJsxLiterals": "error" }
 		}
 	},
+	"plugins": ["./no-text-in-components.grit"],
+	"overrides": [
+		{
+			"includes": ["**/src/routes/dev/**"],
+			"linter": { "rules": { "style": { "noJsxLiterals": "off" } } }
+		}
+	],
 	"css": {
 		"parser": {
 			"tailwindDirectives": true
