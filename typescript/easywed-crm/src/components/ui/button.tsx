@@ -16,8 +16,8 @@ export function Button({
 			className={cn(
 				"min-h-9.5 cursor-pointer rounded-control border px-3.5 py-1.5 font-medium touch:min-h-11",
 				main
-					? "border-action bg-action text-on-action hover:brightness-115"
-					: "border-button-edge bg-page hover:bg-hover",
+					? "border-action bg-action text-on-action hover:brightness-115 active:brightness-90"
+					: "border-button-edge bg-page hover:bg-hover active:bg-pressed",
 				"disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-muted disabled:filter-none",
 				className,
 			)}

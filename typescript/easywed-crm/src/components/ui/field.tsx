@@ -135,13 +135,15 @@ export function Checkbox({
 			>
 				<input
 					type="checkbox"
-					className="size-4.5 flex-none cursor-[inherit] accent-action touch:size-5.5"
+					className="size-4.5 flex-none cursor-[inherit] accent-action aria-invalid:rounded-mark aria-invalid:ring-2 aria-invalid:ring-overdue touch:size-5.5"
 					{...props}
 					{...control}
 				/>
 				{label}
 			</label>
-			<div className="grid gap-1 pl-7 touch:pl-8">{notes}</div>
+			<div className="grid gap-1 pb-3 pl-7 empty:hidden touch:pl-8">
+				{notes}
+			</div>
 		</div>
 	);
 }

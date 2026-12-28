@@ -21,6 +21,8 @@ function Controls() {
 	const [adults, setAdults] = useState(90);
 	const [children, setChildren] = useState(1);
 	const [rooms, setRooms] = useState(11);
+	const [portions, setPortions] = useState(20);
+	const [sent, setSent] = useState<number>();
 
 	return (
 		<main className="mx-auto grid max-w-5xl gap-14 px-4 py-10">
@@ -123,6 +125,27 @@ function Controls() {
 				<p>
 					Dorośli: <output aria-label="Zapisani dorośli">{adults}</output>
 				</p>
+				<form
+					className="grid max-w-2xl justify-items-start gap-4"
+					onSubmit={(event) => {
+						event.preventDefault();
+						setSent(portions);
+					}}
+				>
+					<Stepper
+						className="w-full"
+						label="Porcje w formularzu"
+						help="Pierwszy Enter zapisuje liczbę, drugi wysyła."
+						value={portions}
+						onChange={setPortions}
+						min={10}
+					/>
+					<Button type="submit">Wyślij</Button>
+					<p>
+						Wysłano:{" "}
+						<output aria-label="Wysłane porcje">{sent ?? "nic"}</output>
+					</p>
+				</form>
 			</section>
 		</main>
 	);

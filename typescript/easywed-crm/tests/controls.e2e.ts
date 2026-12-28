@@ -143,4 +143,86 @@ test.describe('controls', () => {
     await expect(more).toHaveAttribute('aria-disabled', 'true');
     await expect(more).toBeFocused();
   });
+
+  test('say so when a typed number is over the limit', async ({ app, screen, browser }) => {
+    await openSteppers(app, browser);
+    const rooms = screen.getByRole('textbox', 'Pokoje dwuosobowe');
+
+    await rooms.fill('50');
+    await rooms.press('Tab');
+
+    await expect(rooms).toHaveValue('12');
+    await expect(screen.getByText('Nie więcej niż 12. Zmieniliśmy 50 na 12.')).toBeVisible();
+  });
+
+  test('say so when a typed number is under the limit', async ({ app, screen, browser }) => {
+    await openSteppers(app, browser);
+    const portions = screen.getByRole('textbox', 'Porcje w formularzu');
+
+    await portions.fill('3');
+    await portions.press('Tab');
+
+    await expect(portions).toHaveValue('10');
+    await expect(screen.getByText('Nie mniej niż 10. Zmieniliśmy 3 na 10.')).toBeVisible();
+  });
+
+  test('tell a screen reader the number after a button is pressed', async ({ app, screen, browser }) => {
+    await openSteppers(app, browser);
+
+    await screen.getByRole('button', 'Więcej: Dorośli').tap();
+
+    await expect
+      .poll(() =>
+        browser.evaluate(() =>
+          [...document.querySelectorAll('main label ~ output')].map((status) => status.textContent).filter(Boolean),
+        ),
+      )
+      .toEqual(['91']);
+  });
+
+  test('go back to the old number on Escape', async ({ app, screen, browser }) => {
+    await openSteppers(app, browser);
+    const field = screen.getByRole('textbox', 'Dorośli');
+
+    await field.fill('120');
+    await field.press('Escape');
+    await field.press('Tab');
+
+    await expect(field).toHaveValue('90');
+    await expect(screen.getByLabel('Zapisani dorośli')).toHaveText('90');
+  });
+
+  test('save a typed number on Enter without sending the form', async ({ app, screen, browser }) => {
+    await openSteppers(app, browser);
+    const portions = screen.getByRole('textbox', 'Porcje w formularzu');
+
+    await portions.fill('3');
+    await portions.press('Enter');
+
+    await expect(portions).toHaveValue('10');
+    await expect(screen.getByLabel('Wysłane porcje')).toHaveText('nic');
+  });
+
+  test('send the form on a second Enter', async ({ app, screen, browser }) => {
+    await openSteppers(app, browser);
+    const portions = screen.getByRole('textbox', 'Porcje w formularzu');
+
+    await portions.fill('45');
+    await portions.press('Enter');
+    await portions.press('Enter');
+
+    await expect(screen.getByLabel('Wysłane porcje')).toHaveText('45');
+  });
+
+  test('leave a switched off control out of the Tab order', async ({ app, browser }) => {
+    await openSteppers(app, browser);
+
+    const switchedOff = () =>
+      browser.evaluate(() =>
+        [...document.querySelectorAll<HTMLButtonElement>('main button[aria-label$="Usługodawcy (zespół, fotograf)"]')].map(
+          (button) => button.disabled,
+        ),
+      );
+    await expect.poll(switchedOff).toEqual([true, true]);
+  });
 });

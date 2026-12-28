@@ -6,6 +6,10 @@ export const pl = {
 	stepper: {
 		less: (what: string) => `Mniej: ${what}`,
 		more: (what: string) => `Więcej: ${what}`,
+		tooMany: (typed: string, max: number) =>
+			`Nie więcej niż ${max}. Zmieniliśmy ${typed} na ${max}.`,
+		tooFew: (typed: string, min: number) =>
+			`Nie mniej niż ${min}. Zmieniliśmy ${typed} na ${min}.`,
 	},
 	count: {
 		guests: (count: number) =>
