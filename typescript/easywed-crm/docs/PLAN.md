@@ -470,3 +470,4 @@ The plan uses the default until you say otherwise.
 | 4 | Weddings only, or also communions and corporate events? | Answered: all of them; smaller events have their own offer |
 | 5 | Should some staff be blocked from seeing payments? | No, only owner and staff roles |
 | 6 | Does sending a request block the date? | No, only staff can hold a date |
+| 7 | Who picks the language, and where? | Everything is in Polish. English is written alongside, but nothing switches to it yet |
