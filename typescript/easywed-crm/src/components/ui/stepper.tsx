@@ -97,7 +97,7 @@ export function Stepper({
 					type="text"
 					inputMode="numeric"
 					autoComplete="off"
-					className="z-1 -mx-px min-h-9.5 w-15 border border-edge bg-page text-center tabular-nums focus-visible:z-10 touch:min-h-11 touch:text-[1rem] disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-muted aria-invalid:z-10 aria-invalid:border-overdue"
+					className="z-1 -mx-px min-h-9.5 w-15 border border-edge bg-page text-center text-ink tabular-nums focus-visible:z-10 touch:min-h-11 touch:text-[1rem] disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-muted aria-invalid:z-10 aria-invalid:border-overdue"
 					{...control}
 					disabled={disabled}
 					value={draft ?? value}
@@ -145,7 +145,7 @@ function StepButton({ className, ...props }: ComponentProps<"button">) {
 		<button
 			type="button"
 			className={cn(
-				"grid min-h-9.5 w-9.5 cursor-pointer touch-manipulation place-items-center border border-edge bg-page hover:bg-hover active:bg-pressed focus-visible:z-10 touch:min-h-11 touch:w-11 aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-surface aria-disabled:text-muted",
+				"grid min-h-9.5 w-9.5 cursor-pointer touch-manipulation place-items-center border border-edge bg-page text-ink hover:bg-hover active:bg-pressed focus-visible:z-10 touch:min-h-11 touch:w-11 aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-surface aria-disabled:text-muted",
 				className,
 			)}
 			{...props}

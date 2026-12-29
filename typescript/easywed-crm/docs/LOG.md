@@ -1,6 +1,6 @@
 # Project log
 
-What was done, what was decided and why, up to 28 December 2026 (`EAS-13`). [The plan](PLAN.md) says how the product should work now. This file says how it got there, including what was tried and dropped, so nobody proposes it again.
+What was done, what was decided and why, up to 28 December 2026 (`EAS-14`). [The plan](PLAN.md) says how the product should work now. This file says how it got there, including what was tried and dropped, so nobody proposes it again.
 
 Add to it when a pull request changes a decision or drops an approach. The state of each task lives in Linear, not here.
 
@@ -11,7 +11,7 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | Plan | written, changes together with the work |
 | Demo | clickable, no backend, all main flows |
 | Tasks | 142 in 12 milestones; the 40 in M0 to M2 are in Linear |
-| App | an empty home page, the colours and typefaces, a place for all text, buttons and fields, and checks on every pull request. No product screens yet |
+| App | an empty home page, the colours and typefaces, a place for all text, buttons and fields, the first things to choose, and checks on every pull request. No product screens yet |
 | Live | nothing is deployed; nothing was created in Cloudflare or Supabase |
 | easywed | not changed |
 
@@ -29,7 +29,8 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | 27 Dec | `EAS-11` types, Biome, unit tests, build and e2e on every pull request | #110 |
 | 27 Dec | `EAS-10` colours and typefaces, all screenshots retaken | #111 |
 | 28 Dec | `EAS-9` all interface text in one place, in Polish and English | #112 |
-| 28 Dec | `EAS-13` buttons, fields and number steppers | not merged yet |
+| 28 Dec | `EAS-13` buttons, fields and number steppers | #113, #114, #115 |
+| 28 Dec | `EAS-14` things to choose: short words and rows. Large blocks and photos come next | not merged yet |
 
 ## Product decisions
 
@@ -124,6 +125,10 @@ Hosting, login and the database are in [Architecture](PLAN.md#architecture).
 | A typed number counts after leaving the field or Enter, not on every key | Otherwise the price jumps to 1 guest on the way to 120. An emptied field goes back to its old number, not to 0 |
 | A typed number over or under the limit becomes the nearest allowed one, and the row says so | It used to change without a word: 50 rooms became 12, and nobody would notice before the contract |
 | Enter in a number field saves the number, a second Enter sends the form | Otherwise confirming a number could send an unfinished form |
+| A choice is a native radio or checkbox, not a button with `aria-pressed` as in the demo | Screen readers say what is chosen and out of how many, and arrow keys work without extra code |
+| The input is stretched over its whole box and left transparent | The press area and the focus ring belong to the real control. A stepper can lie on top of a chosen row, which a button could not hold |
+| An unavailable choice can be reached with the keyboard and says why | The native `disabled` would skip it, and nobody would hear that 15 May is taken. The reason never says who has the date |
+| An unavailable choice that was chosen earlier can still be let go in a list of extras or dishes | Otherwise a couple would be stuck with a dish that went out of season |
 | Fonts are served from our own address | No request to another company from a couple's browser |
 
 ## Not proven yet

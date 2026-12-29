@@ -1,5 +1,6 @@
-import { type Browser, test } from '@e2e-dev/web';
+import { test } from '@e2e-dev/web';
 import { expect } from 'e2e';
+import { openControls } from './open-controls';
 
 test.describe('controls', () => {
   test('are at least 44 px high on a phone', async ({ app, browser }) => {
@@ -7,10 +8,11 @@ test.describe('controls', () => {
     await app.open('/dev/controls');
     await browser.locator('h1').waitFor();
 
-    // A checkbox is pressed through its label, so the label is what is measured
+    // A checkbox inside a label is pressed through it, so the label is what is measured
     const tooSmall = () =>
       browser.evaluate(() =>
-        [...document.querySelectorAll('main :is(button, input:not([type=checkbox]), select, textarea, label:has(input))')]
+        [...document.querySelectorAll('main :is(button, input:not(label input), select, textarea, label:has(input))')]
+          .filter((element) => element.checkVisibility())
           .map((element) => ({ name: element.textContent || element.id, box: element.getBoundingClientRect() }))
           .filter(({ box }) => box.height < 44 || box.width < 44)
           .map(({ name }) => name),
@@ -22,30 +24,39 @@ test.describe('controls', () => {
   });
 
   test('can all be reached with Tab, in order, with a visible focus', async ({ app, browser }) => {
-    await app.open('/dev/controls');
-    await browser.locator('h1').waitFor();
+    await openControls(app, browser);
 
-    const reachable = await browser.evaluate(
-      () => document.querySelectorAll('main :is(button, input, select, textarea):enabled').length,
-    );
+    // Tab stops once in a group of radios, on the chosen one or else the first.
+    // The arrow keys do the rest, see choices.e2e.ts.
+    const reachable = await browser.evaluate(() => {
+      const all = [...document.querySelectorAll<HTMLInputElement>('main :is(button, input, select, textarea):enabled')];
+      const stops = all.filter((element) => {
+        if (!element.checkVisibility()) return false;
+        if (element.type !== 'radio') return true;
+        const group = all.filter((other) => other.type === 'radio' && other.name === element.name);
+        return element === (group.find((radio) => radio.checked) ?? group[0]);
+      });
+      Object.assign(window, { stops });
+      return stops.length;
+    });
+    const position = () =>
+      browser.evaluate(() =>
+        (window as unknown as { stops: Element[] }).stops.indexOf(document.activeElement as Element),
+      );
     const problems: string[] = [];
     for (let i = 0; i < reachable; i++) {
       await browser.keyboard.press('Tab');
       // A date field takes several presses, one for each part of the date
-      while (i > 0 && (await browser.evaluate((n) => {
-        const all = [...document.querySelectorAll('main :is(button, input, select, textarea):enabled')];
-        return all.indexOf(document.activeElement as Element) === n - 1;
-      }, i))) {
-        await browser.keyboard.press('Tab');
+      while (i > 0 && (await position()) === i - 1) await browser.keyboard.press('Tab');
+      if ((await position()) !== i) {
+        problems.push(`control ${i} was skipped`);
+        continue;
       }
-      const problem = await browser.evaluate((n) => {
-        const all = [...document.querySelectorAll('main :is(button, input, select, textarea):enabled')];
-        const active = document.activeElement as HTMLElement;
-        if (all.indexOf(active) !== n) return `control ${n} was skipped`;
-        const { outlineStyle, outlineWidth } = getComputedStyle(active);
-        return outlineStyle === 'solid' && outlineWidth === '2px' ? '' : `control ${n} has no visible focus`;
-      }, i);
-      if (problem) problems.push(problem);
+      const outline = await browser.evaluate(() => {
+        const { outlineStyle, outlineWidth } = getComputedStyle(document.activeElement as Element);
+        return `${outlineStyle} ${outlineWidth}`;
+      });
+      if (outline !== 'solid 2px') problems.push(`control ${i} has no visible focus`);
     }
 
     expect(reachable).toBeGreaterThan(0);
@@ -69,20 +80,8 @@ test.describe('controls', () => {
       .toEqual(['Brakuje cyfr. Numer ma ich dziewięć.', 'Zadzwonimy tylko w sprawie tej rezerwacji.']);
   });
 
-  // Presses before React takes over the page are lost
-  const openSteppers = async (app: { open(path: string): Promise<unknown> }, browser: Browser) => {
-    await app.open('/dev/controls');
-    await expect
-      .poll(() =>
-        browser.evaluate(() =>
-          Object.keys(document.querySelector('main button') ?? {}).some((key) => key.startsWith('__reactProps')),
-        ),
-      )
-      .toBe(true);
-  };
-
   test('do not count a number that is still being typed', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
     const field = screen.getByRole('textbox', 'Dorośli');
 
     await field.fill('120');
@@ -92,7 +91,7 @@ test.describe('controls', () => {
   });
 
   test('count a typed number after leaving the field', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
     const field = screen.getByRole('textbox', 'Dorośli');
 
     await field.fill('120');
@@ -102,7 +101,7 @@ test.describe('controls', () => {
   });
 
   test('go back to the old number when the field is left empty', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
     const field = screen.getByRole('textbox', 'Dorośli');
 
     await field.fill('');
@@ -113,7 +112,7 @@ test.describe('controls', () => {
   });
 
   test('add to a number that is still being typed', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
 
     await screen.getByRole('textbox', 'Dorośli').fill('100');
     await screen.getByRole('button', 'Więcej: Dorośli').tap();
@@ -122,7 +121,7 @@ test.describe('controls', () => {
   });
 
   test('change with the arrow keys', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
     const field = screen.getByRole('textbox', 'Dorośli');
 
     await field.press('ArrowUp');
@@ -133,7 +132,7 @@ test.describe('controls', () => {
   });
 
   test('stop at the limit and keep the keyboard where it was', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
     const more = screen.getByRole('button', 'Więcej: Pokoje dwuosobowe');
 
     await more.press('Enter');
@@ -145,7 +144,7 @@ test.describe('controls', () => {
   });
 
   test('say so when a typed number is over the limit', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
     const rooms = screen.getByRole('textbox', 'Pokoje dwuosobowe');
 
     await rooms.fill('50');
@@ -156,7 +155,7 @@ test.describe('controls', () => {
   });
 
   test('say so when a typed number is under the limit', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
     const portions = screen.getByRole('textbox', 'Porcje w formularzu');
 
     await portions.fill('3');
@@ -167,7 +166,7 @@ test.describe('controls', () => {
   });
 
   test('tell a screen reader the number after a button is pressed', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
 
     await screen.getByRole('button', 'Więcej: Dorośli').tap();
 
@@ -181,7 +180,7 @@ test.describe('controls', () => {
   });
 
   test('go back to the old number on Escape', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
     const field = screen.getByRole('textbox', 'Dorośli');
 
     await field.fill('120');
@@ -193,7 +192,7 @@ test.describe('controls', () => {
   });
 
   test('save a typed number on Enter without sending the form', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
     const portions = screen.getByRole('textbox', 'Porcje w formularzu');
 
     await portions.fill('3');
@@ -204,7 +203,7 @@ test.describe('controls', () => {
   });
 
   test('send the form on a second Enter', async ({ app, screen, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
     const portions = screen.getByRole('textbox', 'Porcje w formularzu');
 
     await portions.fill('45');
@@ -215,7 +214,7 @@ test.describe('controls', () => {
   });
 
   test('leave a switched off control out of the Tab order', async ({ app, browser }) => {
-    await openSteppers(app, browser);
+    await openControls(app, browser);
 
     const switchedOff = () =>
       browser.evaluate(() =>

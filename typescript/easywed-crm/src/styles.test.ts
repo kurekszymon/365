@@ -16,7 +16,7 @@ const pairs = [
 	...Object.keys(colours)
 		.filter((name) => name.startsWith("on-"))
 		.map((name) => [name, name.slice(3)]),
-	["ink", "pressed"],
+	...["ink", "muted", "action"].map((text) => [text, "pressed"]),
 ];
 
 // WCAG 2 contrast ratio
