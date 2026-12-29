@@ -11,7 +11,7 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | Plan | written, changes together with the work |
 | Demo | clickable, no backend, all main flows |
 | Tasks | 142 in 12 milestones; the 40 in M0 to M2 are in Linear |
-| App | an empty home page, the colours and typefaces, a place for all text, buttons and fields, the first things to choose, and checks on every pull request. No product screens yet |
+| App | an empty home page, the colours and typefaces, a place for all text, buttons and fields, things to choose, and checks on every pull request. No product screens yet |
 | Live | nothing is deployed; nothing was created in Cloudflare or Supabase |
 | easywed | not changed |
 
@@ -30,7 +30,7 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | 27 Dec | `EAS-10` colours and typefaces, all screenshots retaken | #111 |
 | 28 Dec | `EAS-9` all interface text in one place, in Polish and English | #112 |
 | 28 Dec | `EAS-13` buttons, fields and number steppers | #113, #114, #115 |
-| 28 Dec | `EAS-14` things to choose: short words and rows. Large blocks and photos come next | not merged yet |
+| 28 Dec | `EAS-14` things to choose: short words, rows, large blocks and photos | not merged yet |
 
 ## Product decisions
 
@@ -129,6 +129,7 @@ Hosting, login and the database are in [Architecture](PLAN.md#architecture).
 | The input is stretched over its whole box and left transparent | The press area and the focus ring belong to the real control. A stepper can lie on top of a chosen row, which a button could not hold |
 | An unavailable choice can be reached with the keyboard and says why | The native `disabled` would skip it, and nobody would hear that 15 May is taken. The reason never says who has the date |
 | An unavailable choice that was chosen earlier can still be let go in a list of extras or dishes | Otherwise a couple would be stuck with a dish that went out of season |
+| A row keeps the place for its stepper or select before it is chosen | It used to grow and push the check aside, so the list jumped with every press. The price of this: on a phone, long names wrap earlier |
 | Fonts are served from our own address | No request to another company from a couple's browser |
 
 ## Not proven yet

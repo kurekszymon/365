@@ -12,7 +12,7 @@
 
 /*
  * The state of a thing to choose, for its box and everything inside it.
- * See components/ui/choice.tsx. "chosen" comes second, so it wins over the other.
+ * See components/ui/choice/shared.tsx. "chosen" comes second, so it wins over the other.
  */
 @custom-variant unavailable (&:is([data-choice]:has(> input[aria-disabled='true']), [data-choice]:has(> input[aria-disabled='true']) *));
 @custom-variant chosen (&:is([data-choice]:has(> input:checked), [data-choice]:has(> input:checked) *));

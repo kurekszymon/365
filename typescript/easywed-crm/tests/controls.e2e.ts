@@ -31,7 +31,7 @@ test.describe('controls', () => {
     const reachable = await browser.evaluate(() => {
       const all = [...document.querySelectorAll<HTMLInputElement>('main :is(button, input, select, textarea):enabled')];
       const stops = all.filter((element) => {
-        if (!element.checkVisibility()) return false;
+        if (!element.checkVisibility({ visibilityProperty: true })) return false;
         if (element.type !== 'radio') return true;
         const group = all.filter((other) => other.type === 'radio' && other.name === element.name);
         return element === (group.find((radio) => radio.checked) ?? group[0]);
