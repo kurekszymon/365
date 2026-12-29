@@ -1,5 +1,6 @@
+import { useHydrated } from "@tanstack/react-router";
 import { Check, Plus } from "lucide-react";
-import { type ComponentProps, type ReactNode, useId } from "react";
+import { type ComponentProps, type ReactNode, useId, useState } from "react";
 import { cn } from "#/lib/utils";
 
 /*
@@ -39,10 +40,16 @@ function ChoiceInput({
 	className,
 	...props
 }: ComponentProps<"input"> & Pick<ChoiceProps, "unavailable">) {
+	const hydrated = useHydrated();
+
 	return (
 		<input
 			{...props}
-			// Not `disabled`: the keyboard would skip it and nobody would hear why
+			// Before React takes over the page, a press would turn the box green,
+			// taken date or not, and the app would never hear about it
+			disabled={!hydrated}
+			// Unavailable is not `disabled`: the keyboard would skip it and nobody
+			// would hear why
 			aria-disabled={unavailable ? true : undefined}
 			className={cn(
 				"absolute inset-0 size-full cursor-pointer appearance-none rounded-[inherit] aria-disabled:cursor-not-allowed",
@@ -148,6 +155,9 @@ export function ChoiceRow({
 	...props
 }: ChoiceProps & { children?: ReactNode }) {
 	const id = useId();
+	// Used only when the parent does not pass `checked`
+	const [ownChecked, setOwnChecked] = useState(props.defaultChecked ?? false);
+	const chosen = props.checked ?? ownChecked;
 
 	return (
 		<div
@@ -165,6 +175,10 @@ export function ChoiceRow({
 				type="checkbox"
 				id={id}
 				unavailable={unavailable}
+				onChange={(event) => {
+					setOwnChecked(event.currentTarget.checked);
+					props.onChange?.(event);
+				}}
 				aria-describedby={note ? `${id}-note` : undefined}
 			/>
 			<div className="min-w-0 flex-1">
@@ -192,6 +206,8 @@ export function ChoiceRow({
 			{children && (
 				<fieldset
 					aria-labelledby={`${id}-label`}
+					// Hidden is not enough: a form would still send what is inside
+					disabled={!chosen}
 					className={cn(
 						"relative hidden w-full min-w-0 py-1 chosen:block @md:w-auto",
 						// On green: light notes and errors, and a ring in two colours,

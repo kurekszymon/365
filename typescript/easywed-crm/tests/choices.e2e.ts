@@ -1,6 +1,6 @@
 import { test } from '@e2e-dev/web';
 import { expect } from 'e2e';
-import { openControls } from './open-controls';
+import { openControls, waitForReact } from './open-controls';
 
 test.describe('things to choose', () => {
   test.beforeEach(async ({ app, browser }) => {
@@ -120,5 +120,51 @@ test.describe('things to choose', () => {
     await browser.keyboard.press('Space');
 
     await expect(screen.getByLabel('Porcje')).toBeHidden();
+  });
+
+  test('do not send what is inside a row that was let go', async ({ screen, browser }) => {
+    await screen.getByRole('checkbox', 'Świecący napis').focus();
+
+    await browser.keyboard.press('Space');
+
+    const sent = () =>
+      browser.evaluate(() => {
+        const select = [...document.querySelectorAll('select')].find((field) => field.value === 'love');
+        return select ? select.matches(':enabled') : 'no such field';
+      });
+    await expect.poll(sent).toBe(false);
+  });
+
+  test.each([
+    { day: 'free', index: 1 },
+    { day: 'taken', index: 2 },
+  ])('ignore a press on a $day day before the page is ready', async ({ index }, { screen, browser }) => {
+    let letScriptsIn = () => {};
+    const held = new Promise<void>((resolve) => {
+      letScriptsIn = resolve;
+    });
+    await browser.route(/client-entry/, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await browser.goto('/dev/controls', { waitUntil: 'domcontentloaded' });
+    const place = await browser.evaluate((n) => {
+      const box = document.querySelectorAll('input[name=day]')[n];
+      box.scrollIntoView({ block: 'center' });
+      const { x, y, width, height } = box.getBoundingClientRect();
+      const middle = { x: x + width / 2, y: y + height / 2 };
+      if (document.elementFromPoint(middle.x, middle.y) !== box) throw new Error('The press would miss the day');
+      return middle;
+    }, index);
+
+    await browser.mouse.move(place.x, place.y);
+    await browser.mouse.down();
+    await browser.mouse.up();
+    letScriptsIn();
+    await waitForReact(browser);
+
+    const chosen = () => browser.evaluate(() => document.querySelectorAll('input[name=day]:checked').length);
+    await expect.poll(chosen).toBe(0);
+    await expect(screen.getByLabel('Wybrany dzień')).toHaveText('');
   });
 });
