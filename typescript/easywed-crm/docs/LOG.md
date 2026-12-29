@@ -1,6 +1,6 @@
 # Project log
 
-What was done, what was decided and why, up to 28 December 2026 (`EAS-14`). [The plan](PLAN.md) says how the product should work now. This file says how it got there, including what was tried and dropped, so nobody proposes it again.
+What was done, what was decided and why, up to 29 December 2026 (`EAS-14`). [The plan](PLAN.md) says how the product should work now. This file says how it got there, including what was tried and dropped, so nobody proposes it again.
 
 Add to it when a pull request changes a decision or drops an approach. The state of each task lives in Linear, not here.
 
@@ -30,7 +30,7 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | 27 Dec | `EAS-10` colours and typefaces, all screenshots retaken | #111 |
 | 28 Dec | `EAS-9` all interface text in one place, in Polish and English | #112 |
 | 28 Dec | `EAS-13` buttons, fields and number steppers | #113, #114, #115 |
-| 28 Dec | `EAS-14` things to choose: short words, rows, large blocks and photos | not merged yet |
+| 28 Dec | `EAS-14` things to choose: short words, rows, large blocks and photos | #117, #118 |
 
 ## Product decisions
 
