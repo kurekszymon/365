@@ -11,6 +11,13 @@
 }
 
 /*
+ * The state of a thing to choose, for its box and everything inside it.
+ * See components/ui/choice.tsx. "chosen" comes second, so it wins over the other.
+ */
+@custom-variant unavailable (&:is([data-choice]:has(> input[aria-disabled='true']), [data-choice]:has(> input[aria-disabled='true']) *));
+@custom-variant chosen (&:is([data-choice]:has(> input:checked), [data-choice]:has(> input:checked) *));
+
+/*
  * The look, from "Look" in docs/PLAN.md. Tailwind's own colours and fonts are
  * switched off, so bg-red-500 does nothing: every colour has a job.
  * "on-x" is the text colour for background x. styles.test.ts checks contrast.

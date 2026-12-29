@@ -11,7 +11,7 @@ type FieldText = {
 };
 
 const box =
-	"min-h-9.5 w-full min-w-0 rounded-control border border-edge bg-page px-2.5 py-1.5 placeholder:text-muted touch:min-h-11 disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-muted aria-invalid:border-overdue " +
+	"min-h-9.5 w-full min-w-0 rounded-control border border-edge bg-page px-2.5 py-1.5 text-ink placeholder:text-muted touch:min-h-11 disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-muted aria-invalid:border-overdue " +
 	// Safari on a phone zooms the page in on any field with text under 16 px
 	"touch:text-[1rem]";
 

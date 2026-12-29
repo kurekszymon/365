@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "#/components/ui/button";
+import { ChoiceRow, Choices, ChoiceWord } from "#/components/ui/choice";
 import {
 	Checkbox,
 	SelectField,
@@ -23,6 +24,10 @@ function Controls() {
 	const [rooms, setRooms] = useState(11);
 	const [portions, setPortions] = useState(20);
 	const [sent, setSent] = useState<number>();
+	const [weekday, setWeekday] = useState("soboty");
+	const [day, setDay] = useState("");
+	const [tatar, setTatar] = useState(1);
+	const [cocktails, setCocktails] = useState(40);
 
 	return (
 		<main className="mx-auto grid max-w-5xl gap-14 px-4 py-10">
@@ -146,6 +151,123 @@ function Controls() {
 						<output aria-label="Wysłane porcje">{sent ?? "nic"}</output>
 					</p>
 				</form>
+			</section>
+
+			<section className="grid gap-6">
+				<h2 className="text-xl font-semibold">Do wyboru: krótkie słowa</h2>
+				<Choices
+					legend="Dzień tygodnia"
+					legendHidden
+					className="flex flex-wrap gap-1"
+				>
+					{["czwartki", "piątki", "soboty", "niedziele"].map((name) => (
+						<ChoiceWord
+							key={name}
+							name="weekday"
+							label={name}
+							note={name === "czwartki" && "-10%"}
+							checked={weekday === name}
+							onChange={() => setWeekday(name)}
+						/>
+					))}
+				</Choices>
+				<Choices legend="Co świętujecie?" className="flex flex-wrap gap-1">
+					<ChoiceWord name="event" label="Wesele" defaultChecked />
+					<ChoiceWord name="event" label="Chrzciny" />
+					<ChoiceWord name="event" label="Komunia" />
+					<ChoiceWord
+						name="event"
+						label="Jubileusz"
+						unavailable="tylko w tygodniu"
+					/>
+					<ChoiceWord name="event" label="Impreza firmowa" />
+				</Choices>
+				<Choices legend="Soboty w maju 2027" className="flex flex-wrap gap-1">
+					{["1", "8", "15", "22", "29"].map((number) => (
+						<ChoiceWord
+							key={number}
+							name="day"
+							className="font-display text-5xl font-extrabold"
+							label={
+								<>
+									{number}
+									<span className="sr-only"> maja</span>
+								</>
+							}
+							unavailable={
+								number === "15" || number === "22" ? "zajęte" : undefined
+							}
+							checked={day === number}
+							onChange={() => setDay(number)}
+						/>
+					))}
+				</Choices>
+				<p>
+					Wybrany dzień: <output aria-label="Wybrany dzień">{day}</output>
+				</p>
+			</section>
+
+			<section className="grid gap-6">
+				<h2 className="text-xl font-semibold">Do wyboru: wiersze</h2>
+				<Choices legend="Dodatki">
+					<ChoiceRow
+						label="Korkowe"
+						note="15 zł za osobę, własny alkohol"
+						defaultChecked
+					/>
+					<ChoiceRow
+						label="Wiejski stół"
+						note="30 zł za osobę, wędliny, smalec, ogórki"
+					/>
+					<ChoiceRow
+						label="Stół z lemoniadami"
+						note="25 zł za osobę"
+						unavailable="tylko od maja do września"
+					/>
+					<ChoiceRow
+						label="Tatar przygotowany przy gościach"
+						note="28 zł za porcję"
+						defaultChecked
+					>
+						<Stepper
+							label="Porcje"
+							value={tatar}
+							onChange={setTatar}
+							min={1}
+							max={200}
+						/>
+					</ChoiceRow>
+					<ChoiceRow label="Świecący napis" note="od 300 zł" defaultChecked>
+						<SelectField label="Napis" defaultValue="love">
+							<option value="love">LOVE, 300 zł</option>
+							<option value="initials">Inicjały, 450 zł</option>
+						</SelectField>
+					</ChoiceRow>
+					<ChoiceRow
+						label="Koktajle"
+						note="22 zł za sztukę"
+						unavailable="barman już zajęty"
+						defaultChecked
+					>
+						<Stepper
+							label="Sztuki"
+							help="Najwyżej 60."
+							error="Barman zrobi najwyżej 30."
+							value={cocktails}
+							onChange={setCocktails}
+							max={60}
+						/>
+					</ChoiceRow>
+					<ChoiceRow label="Drewniany stół pary młodej" note="500 zł" />
+				</Choices>
+				<Choices
+					legend="Zupa, dania bez zdjęć"
+					className="grid gap-x-3 sm:grid-cols-3"
+				>
+					<ChoiceRow label="Krem z pieczonej papryki" />
+					<ChoiceRow label="Żurek na zakwasie" defaultChecked />
+					<ChoiceRow label="Krem ze szparagów" unavailable="tylko w maju" />
+				</Choices>
 			</section>
 		</main>
 	);
