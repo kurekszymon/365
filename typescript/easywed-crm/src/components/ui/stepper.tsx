@@ -1,6 +1,6 @@
 import { Minus, Plus } from "lucide-react";
 import { type ComponentProps, type ReactNode, useState } from "react";
-import { useFieldText } from "#/components/ui/field";
+import { useFieldText } from "#/components/ui/field/shared";
 import { clamp, parseCount } from "#/lib/count";
 import { cn } from "#/lib/utils";
 import { useText } from "#/text";

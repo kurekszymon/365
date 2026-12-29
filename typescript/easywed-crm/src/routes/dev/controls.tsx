@@ -6,12 +6,10 @@ import { Choices } from "#/components/ui/choice/choices";
 import { ChoicePhoto } from "#/components/ui/choice/photo";
 import { ChoiceRow } from "#/components/ui/choice/row";
 import { ChoiceWord } from "#/components/ui/choice/word";
-import {
-	Checkbox,
-	SelectField,
-	TextArea,
-	TextField,
-} from "#/components/ui/field";
+import { TextArea } from "#/components/ui/field/area";
+import { Checkbox } from "#/components/ui/field/checkbox";
+import { SelectField } from "#/components/ui/field/select";
+import { TextField } from "#/components/ui/field/text";
 import { Stepper } from "#/components/ui/stepper";
 
 // Both are in the public domain, see demo/img/CREDITS.md
