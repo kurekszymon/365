@@ -11,7 +11,7 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | Plan | written, changes together with the work |
 | Demo | clickable, no backend, all main flows |
 | Tasks | 142 in 12 milestones; the 40 in M0 to M2 are in Linear |
-| App | an empty home page, the colours and typefaces, a place for all text, buttons and fields, the first things to choose, and checks on every pull request. No product screens yet |
+| App | an empty home page, the colours and typefaces, a place for all text, buttons and fields, things to choose, and checks on every pull request. No product screens yet |
 | Live | nothing is deployed; nothing was created in Cloudflare or Supabase |
 | easywed | not changed |
 
@@ -30,7 +30,7 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | 27 Dec | `EAS-10` colours and typefaces, all screenshots retaken | #111 |
 | 28 Dec | `EAS-9` all interface text in one place, in Polish and English | #112 |
 | 28 Dec | `EAS-13` buttons, fields and number steppers | #113, #114, #115 |
-| 28 Dec | `EAS-14` things to choose: short words and rows. Large blocks and photos come next | not merged yet |
+| 28 Dec | `EAS-14` things to choose: short words, rows, large blocks and photos | not merged yet |
 
 ## Product decisions
 
@@ -100,7 +100,7 @@ Kept from these rounds:
 | Halls show a name, a number and a note | Made-up floor plans |
 | The staff desktop is movable widgets with a full-width occupancy chart | A row of big numbers; the chart was a small strip |
 
-**The Hallmark skill** (`Nutlope/hallmark`) was used once to review the look. Its critique led to the current version; its ready-made themes were not used, because none suited a venue's paper-diary idea. It is not kept in this repo: it adds about 20,000 lines and nothing here runs it.
+**The Hallmark skill** (`Nutlope/hallmark`) was first used to review the look, and later to check the controls. Its critique led to the current version; its ready-made themes were not used, because none suited a venue's paper-diary idea. It is not kept in this repo: it adds about 20,000 lines and nothing here runs it.
 
 ## Technical decisions
 
@@ -129,6 +129,8 @@ Hosting, login and the database are in [Architecture](PLAN.md#architecture).
 | The input is stretched over its whole box and left transparent | The press area and the focus ring belong to the real control. A stepper can lie on top of a chosen row, which a button could not hold |
 | An unavailable choice can be reached with the keyboard and says why | The native `disabled` would skip it, and nobody would hear that 15 May is taken. The reason never says who has the date |
 | An unavailable choice that was chosen earlier can still be let go in a list of extras or dishes | Otherwise a couple would be stuck with a dish that went out of season |
+| A row keeps the place for its stepper or select before it is chosen | It used to grow and push the check aside, so the list jumped with every press. The price of this: on a phone, long names wrap earlier |
+| A menu shows what is inside on a phone too, not only once chosen as in the demo | Choosing one pushed the others down the page, and menus could not be compared before choosing |
 | Fonts are served from our own address | No request to another company from a couple's browser |
 
 ## Not proven yet
@@ -138,6 +140,12 @@ Hosting, login and the database are in [Architecture](PLAN.md#architecture).
 - **Law:** nothing has been checked by a lawyer (`EAS-3`). The button that accepts a contract must say clearly that it means an obligation to pay.
 - **Venues:** no real venue has seen this (`EAS-4`).
 - **Failing check:** a type error was shown to fail on a computer, not in a pull request on GitHub (`EAS-11`).
+
+## Left for later
+
+- **Buttons have no saving state and fields have no "required" marker.** The first real form needs both.
+- **A stepper says nothing when someone types "12.5".** It goes back to the old number. Left like that on purpose.
+- **Hallmark's check of the controls page shows four FAILs, left on purpose:** 20 (no Hallmark stamp), 40 (pale borders on disabled fields), 56 and 62 (put down to the TanStack dev tools).
 
 ## Noticed in easywed, not fixed
 

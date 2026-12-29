@@ -26,7 +26,7 @@ test.describe('things to choose', () => {
       });
 
     const look = ['rgb(11, 107, 75) | rgb(253, 254, 253) | rgb(253, 254, 253) | 8px'];
-    await expect.poll(chosen).toEqual({ word: look, row: look });
+    await expect.poll(chosen).toEqual({ word: look, row: look, block: look, photo: look });
   });
 
   test('choose one word instead of another', async ({ screen }) => {
@@ -42,6 +42,59 @@ test.describe('things to choose', () => {
     await expect(screen.getByRole('checkbox', 'Wiejski stół')).toBeChecked();
     await expect(screen.getByRole('checkbox', 'Korkowe')).toBeChecked();
     await expect(screen.getByRole('checkbox', 'Drewniany stół pary młodej')).not.toBeChecked();
+  });
+
+  test('choose a row by pressing right on its plus', async ({ screen, browser }) => {
+    const place = await browser.evaluate(() => {
+      const plus = [...document.querySelectorAll('[data-choice=row]')]
+        .find((row) => row.textContent?.startsWith('Wiejski stół'))
+        ?.querySelector('svg') as SVGElement;
+      plus.scrollIntoView({ block: 'center' });
+      const { x, y, width, height } = plus.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    });
+
+    await browser.mouse.move(place.x, place.y);
+    await browser.mouse.down();
+    await browser.mouse.up();
+
+    await expect(screen.getByRole('checkbox', 'Wiejski stół')).toBeChecked();
+  });
+
+  test('choose a photo by pressing on the picture', async ({ screen, browser }) => {
+    const place = await browser.evaluate(() => {
+      const picture = document.querySelectorAll('[data-choice=photo] img')[1];
+      picture.scrollIntoView({ block: 'center' });
+      const { x, y, width, height } = picture.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    });
+
+    await browser.mouse.move(place.x, place.y);
+    await browser.mouse.down();
+    await browser.mouse.up();
+
+    await expect(screen.getByRole('checkbox', 'Jajka w majonezie')).toBeChecked();
+    await expect(screen.getByRole('checkbox', 'Kotlet de volaille')).toBeChecked();
+  });
+
+  test('choose one block instead of another', async ({ screen }) => {
+    await screen.getByRole('radio', 'Menu I').tap();
+
+    await expect(screen.getByRole('radio', 'Menu I')).toBeChecked();
+    await expect(screen.getByRole('radio', 'Menu II')).not.toBeChecked();
+  });
+
+  test('do not choose an unavailable block or photo with Space', async ({ screen, browser }) => {
+    const hall = screen.getByRole('radio', 'Sala Belkowa, zajęta tego dnia');
+    const dish = screen.getByRole('checkbox', 'Jajka ze szczypiorkiem, tylko wiosną');
+
+    await hall.focus();
+    await browser.keyboard.press('Space');
+    await dish.focus();
+    await browser.keyboard.press('Space');
+
+    await expect(hall).not.toBeChecked();
+    await expect(dish).not.toBeChecked();
   });
 
   test('keep the earlier choice when an unavailable word is pressed', async ({ screen, browser }) => {
@@ -113,6 +166,39 @@ test.describe('things to choose', () => {
     await expect(screen.getByRole('textbox', 'Porcje')).toHaveValue('2');
     await expect(screen.getByRole('checkbox', 'Tatar przygotowany przy gościach')).toBeChecked();
   });
+
+  test.each([{ width: 360 }, { width: 720 }, { width: 1280 }])(
+    'do not move anything when chosen, at $width px',
+    async ({ width }, { browser }) => {
+      await browser.setViewport({ width, height: 900 });
+
+      // Where every choice and its plus or check are, before and after pressing each one
+      const moved = () =>
+        browser.evaluate(async () => {
+          const boxes = [...document.querySelectorAll<HTMLElement>('[data-choice]')];
+          const places = () =>
+            boxes.map((box) => {
+              const { top, height } = box.getBoundingClientRect();
+              const mark = box.querySelector('span[aria-hidden]')?.getBoundingClientRect();
+              return [top + scrollY, height, mark?.width ? mark.x : 'none'].join(' ');
+            });
+          await document.fonts.ready;
+          const moved: string[] = [];
+          for (const box of boxes) {
+            const input = box.querySelector<HTMLInputElement>(':scope > input') as HTMLInputElement;
+            if (input.ariaDisabled || (input.type === 'radio' && input.checked)) continue;
+            const before = places().join();
+            const was = input.checked;
+            input.click();
+            await new Promise(requestAnimationFrame);
+            if (input.checked === was || places().join() !== before) moved.push(box.textContent ?? '');
+          }
+          return { boxes: boxes.length, moved };
+        });
+
+      await expect.poll(moved).toEqual({ boxes: 32, moved: [] });
+    },
+  );
 
   test('hide the number when its row is let go', async ({ screen, browser }) => {
     await screen.getByRole('checkbox', 'Tatar przygotowany przy gościach').focus();

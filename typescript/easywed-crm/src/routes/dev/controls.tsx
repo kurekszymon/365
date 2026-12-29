@@ -1,7 +1,11 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "#/components/ui/button";
-import { ChoiceRow, Choices, ChoiceWord } from "#/components/ui/choice";
+import { ChoiceBlock } from "#/components/ui/choice/block";
+import { Choices } from "#/components/ui/choice/choices";
+import { ChoicePhoto } from "#/components/ui/choice/photo";
+import { ChoiceRow } from "#/components/ui/choice/row";
+import { ChoiceWord } from "#/components/ui/choice/word";
 import {
 	Checkbox,
 	SelectField,
@@ -9,6 +13,46 @@ import {
 	TextField,
 } from "#/components/ui/field";
 import { Stepper } from "#/components/ui/stepper";
+
+// Both are in the public domain, see demo/img/CREDITS.md
+import eggs from "../../../demo/img/cold8.jpg";
+import cutlet from "../../../demo/img/main0.jpg";
+
+const menus = [
+	{
+		label: "Menu I",
+		figure: "405 zł",
+		note: "Klasyczne przyjęcie z bufetem zimnym",
+		contents: [
+			{ name: "Zupa", count: 1 },
+			{ name: "Dania główne", count: 5 },
+			{ name: "Bufet zimny", count: 7 },
+		],
+	},
+	{
+		label: "Menu II",
+		figure: "435 zł",
+		note: "Więcej dań głównych i deser do wyboru",
+		contents: [
+			{ name: "Zupa", count: 1 },
+			{ name: "Dania główne", count: 6 },
+			{ name: "Deser", count: 1 },
+			{ name: "Bufet zimny", count: 8 },
+		],
+	},
+	{
+		label: "Menu III",
+		figure: "485 zł",
+		note: "Z przystawką i największym bufetem",
+		unavailable: "od 120 gości",
+		contents: [
+			{ name: "Przystawka", count: 1 },
+			{ name: "Zupa", count: 1 },
+			{ name: "Dania główne", count: 6 },
+			{ name: "Bufet zimny", count: 10 },
+		],
+	},
+];
 
 // Every control in every state. Development only. Add a new control here first.
 export const Route = createFileRoute("/dev/controls")({
@@ -245,13 +289,12 @@ function Controls() {
 					</ChoiceRow>
 					<ChoiceRow
 						label="Koktajle"
-						note="22 zł za sztukę"
+						note="22 zł za sztukę, najwyżej 60"
 						unavailable="barman już zajęty"
 						defaultChecked
 					>
 						<Stepper
 							label="Sztuki"
-							help="Najwyżej 60."
 							error="Barman zrobi najwyżej 30."
 							value={cocktails}
 							onChange={setCocktails}
@@ -267,6 +310,58 @@ function Controls() {
 					<ChoiceRow label="Krem z pieczonej papryki" />
 					<ChoiceRow label="Żurek na zakwasie" defaultChecked />
 					<ChoiceRow label="Krem ze szparagów" unavailable="tylko w maju" />
+				</Choices>
+			</section>
+
+			<section className="grid gap-6">
+				<h2 className="text-xl font-semibold">Do wyboru: duże bloki</h2>
+				<Choices legend="Sala" className="grid gap-3 sm:grid-cols-2">
+					<ChoiceBlock
+						name="hall"
+						label="Sala Belkowa"
+						figure="do 130"
+						unit="osób"
+						unavailable="zajęta tego dnia"
+					/>
+					<ChoiceBlock
+						name="hall"
+						label="Sala Biała"
+						figure="do 200"
+						unit="osób"
+						note="Duży parkiet, osobne wejście dla obsługi"
+					/>
+				</Choices>
+				<Choices legend="Menu" className="grid gap-3 sm:grid-cols-3">
+					{menus.map((menu) => (
+						<ChoiceBlock
+							key={menu.label}
+							name="menu"
+							unit="za osobę"
+							defaultChecked={menu.label === "Menu II"}
+							{...menu}
+						/>
+					))}
+				</Choices>
+			</section>
+
+			<section className="grid gap-6">
+				<h2 className="text-xl font-semibold">Do wyboru: zdjęcia</h2>
+				<Choices
+					legend="Dania ze zdjęciem"
+					className="-mx-1 grid grid-cols-2 gap-2 sm:grid-cols-4"
+				>
+					<ChoicePhoto
+						label="Kotlet de volaille"
+						photo={cutlet}
+						defaultChecked
+					/>
+					<ChoicePhoto label="Jajka w majonezie" photo={eggs} />
+					<ChoicePhoto
+						label="Jajka ze szczypiorkiem"
+						note="z własnego ogródka"
+						photo={eggs}
+						unavailable="tylko wiosną"
+					/>
 				</Choices>
 			</section>
 		</main>
