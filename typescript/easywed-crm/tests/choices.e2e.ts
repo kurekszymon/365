@@ -168,35 +168,35 @@ test.describe('things to choose', () => {
   });
 
   test.each([{ width: 360 }, { width: 720 }, { width: 1280 }])(
-    'do not move anything when a row is chosen, at $width px',
+    'do not move anything when chosen, at $width px',
     async ({ width }, { browser }) => {
       await browser.setViewport({ width, height: 900 });
 
-      // Where every row and its plus or check are, before and after pressing each row
+      // Where every choice and its plus or check are, before and after pressing each one
       const moved = () =>
         browser.evaluate(async () => {
-          const rows = [...document.querySelectorAll<HTMLElement>('[data-choice=row]')];
+          const boxes = [...document.querySelectorAll<HTMLElement>('[data-choice]')];
           const places = () =>
-            rows.map((row) => {
-              const { top, height } = row.getBoundingClientRect();
-              const mark = row.querySelector(':scope > span[aria-hidden]')?.getBoundingClientRect();
+            boxes.map((box) => {
+              const { top, height } = box.getBoundingClientRect();
+              const mark = box.querySelector('span[aria-hidden]')?.getBoundingClientRect();
               return [top + scrollY, height, mark?.width ? mark.x : 'none'].join(' ');
             });
           await document.fonts.ready;
           const moved: string[] = [];
-          for (const row of rows) {
-            const input = row.querySelector<HTMLInputElement>(':scope > input') as HTMLInputElement;
-            if (input.ariaDisabled) continue;
+          for (const box of boxes) {
+            const input = box.querySelector<HTMLInputElement>(':scope > input') as HTMLInputElement;
+            if (input.ariaDisabled || (input.type === 'radio' && input.checked)) continue;
             const before = places().join();
             const was = input.checked;
             input.click();
             await new Promise(requestAnimationFrame);
-            if (input.checked === was || places().join() !== before) moved.push(row.textContent ?? '');
+            if (input.checked === was || places().join() !== before) moved.push(box.textContent ?? '');
           }
-          return { rows: rows.length, moved };
+          return { boxes: boxes.length, moved };
         });
 
-      await expect.poll(moved).toEqual({ rows: 10, moved: [] });
+      await expect.poll(moved).toEqual({ boxes: 32, moved: [] });
     },
   );
 

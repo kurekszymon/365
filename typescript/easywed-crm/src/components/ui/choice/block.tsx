@@ -27,7 +27,7 @@ export function ChoiceBlock({
 	figure: ReactNode;
 	/** What the number counts: "osób", "za osobę". */
 	unit?: ReactNode;
-	/** What is inside, and how many. On a phone only shown once chosen. */
+	/** What is inside, and how many. */
 	contents?: { name: string; count: ReactNode }[];
 }) {
 	const id = useId();
@@ -70,7 +70,7 @@ export function ChoiceBlock({
 				</p>
 			)}
 			{contents && (
-				<ul className="mt-2 text-sm text-ink unavailable:text-muted chosen:text-on-chosen max-[45rem]:hidden max-[45rem]:chosen:block">
+				<ul className="mt-2 text-sm text-ink unavailable:text-muted chosen:text-on-chosen">
 					{contents.map((item) => (
 						<li
 							key={item.name}
