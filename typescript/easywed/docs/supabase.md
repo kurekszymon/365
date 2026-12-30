@@ -29,7 +29,7 @@ If a wedding is deleted, Postgres auto-deletes all its halls/tables/guests/remin
 
 `guests.table_id references tables(id) on delete set null` is different - deleting a table doesn't delete its guests, it just unassigns them. Matches `deleteTable` in `planner.store.ts`.
 
-**Soft vs hard delete:** normal table/fixture deletes are _soft_ (`deleted_at` is set; `loadWedding` filters on `deleted_at is null`). The one exception is the `replace_planner_layout` RPC used by the local-wedding migration (adopting a guest-mode plan into a fresh cloud wedding), which _hard_-`delete from`s all tables and fixtures for the wedding before inserting the new layout. This is intentional - it is an explicit "replace everything" action - but it means replaced layouts leave no tombstones for the rows they removed. Guest assignments to the wiped tables fall back to `NULL` via the `on delete set null` FK above.
+**Soft vs hard delete:** normal table/fixture deletes are _soft_ (`deleted_at` is set; `loadWedding` filters on `deleted_at is null`). The one exception is the `replace_planner_layout` RPC used by the local-wedding migration (adopting a guest-mode plan into a fresh cloud wedding), which _hard_-`delete from`s all tables and fixtures for the wedding before inserting the new layout. This is intentional - it is an explicit "replace everything" action - but it means replaced layouts leave no tombstones for the rows they removed. Guest assignments to the wiped tables fall back to `NULL` via the `on delete set null` FK above. Since `20261230000001` it also writes `tables.seats`; before that, custom seat positions were lost when a guest plan moved into an account.
 
 ## Row-Level Security (RLS) - the big one
 
@@ -83,7 +83,15 @@ No schema behind it — it's `supabase.auth.resetPasswordForEmail()` out and `up
 - **Both routes are in `TERMS_EXEMPT_PATHS`.** A signed-in user is exactly what `requireAcceptedTerms` acts on, so without the exemption someone mid-recovery gets bounced to `/accept-terms` and on to `/home` with the password unchanged.
 - **Those tokens are scrubbed from analytics.** PostHog captures `$current_url` on every pageview and `$referrer` on the next one; a recovery token in the event store is an account takeover. `scrubInviteTokens` redacts `code`/`access_token`/`refresh_token` values alongside invite tokens. Session replay is not covered by it - `/reset-password` and `/auth/callback` are kept out of recordings by the replay URL blocklist in the PostHog project settings, see the note at the bottom of that file.
 
+**The email itself** is `templates/email-reset-password.html`, wired up in `config.toml` under `[auth.email.template.recovery]`. That covers local development only: the hosted project needs the same HTML and subject pasted into Dashboard → Authentication → Emails.
+
 **Remote config:** the reset URL has to be reachable from the project's Auth → URL Configuration. Redirect targets are matched against Site URL's origin, so `https://easywed.app/reset-password` is already covered by the existing Site URL — but if a preview deployment is ever added to the allowlist, its `/reset-password` needs to be too. Locally, `site_url` in `config.toml` covers it the same way `/auth/callback` is covered.
+
+## Creating an invitation (`20260828000001`)
+
+`"owners create invites"` used to check only `invited_by` and wedding ownership, which left every other column to the caller. Column defaults are not guarantees, so an owner could hand-write an invitation that was already claimed by a named account, never expired, or had a guessable token. The policy now also requires `claimed_at` and `claimed_by` to be null, `expires_at` to be in the future and at most 30 days out, and `token` to be 64 hex characters. The app sends none of these and takes the defaults, which pass.
+
+It replaces the old policy rather than adding a second one, because permissive policies are OR'd together. And it is a policy clause, not a CHECK, so `seed.sql` can keep its hand-typeable tokens.
 
 ## Account deletion (`delete_own_account`)
 
