@@ -17,7 +17,7 @@ export function VenueSteps({ lang }: { lang: Lang }) {
             key={step}
             className="flex flex-col items-center gap-3 text-center"
           >
-            <span className="font-heading text-5xl font-semibold text-primary/40">
+            <span className="font-heading text-5xl font-semibold text-brand-terracotta">
               {i + 1}
             </span>
             <h3 className="font-medium">

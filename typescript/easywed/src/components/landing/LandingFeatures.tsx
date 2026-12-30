@@ -36,9 +36,10 @@ export function LandingFeatures({ lang }: { lang: Lang }) {
         <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {FEATURES.map(({ key, icon: Icon }) => (
             <li key={key} className="flex items-start gap-4">
-              <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <Icon className="size-4.5" />
-              </span>
+              <Icon
+                aria-hidden="true"
+                className="mt-0.5 size-5 shrink-0 text-brand-green"
+              />
               <div className="flex flex-col gap-1">
                 <h3 className="font-medium">
                   {t(`landing.features.${key}.title`, { lng: lang })}

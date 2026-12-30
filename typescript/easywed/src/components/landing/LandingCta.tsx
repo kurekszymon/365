@@ -8,11 +8,11 @@ export function LandingCta({ lang }: { lang: Lang }) {
 
   return (
     <section className="mx-auto w-full max-w-6xl px-6 pb-16 lg:pb-24">
-      <div className="flex flex-col items-center gap-6 rounded-3xl bg-primary px-6 py-14 text-center text-primary-foreground">
+      <div className="flex flex-col items-center gap-6 rounded-3xl bg-brand-green px-6 py-14 text-center text-brand-foreground">
         <h2 className="font-heading text-3xl font-semibold text-balance sm:text-4xl">
           {t("landing.cta_band.title", { lng: lang })}
         </h2>
-        <p className="max-w-prose text-primary-foreground/80">
+        <p className="max-w-prose text-brand-foreground/90">
           {t("landing.cta_band.subtitle", { lng: lang })}
         </p>
         <div className="flex flex-wrap justify-center gap-3">
@@ -23,7 +23,7 @@ export function LandingCta({ lang }: { lang: Lang }) {
             asChild
             size="lg"
             variant="outline"
-            className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            className="border-brand-foreground/50 bg-transparent text-brand-foreground hover:bg-brand-foreground/10 hover:text-brand-foreground"
           >
             <Link to="/wedding/local">
               {t("landing.hero.try_local", { lng: lang })}

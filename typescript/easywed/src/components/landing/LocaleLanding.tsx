@@ -8,6 +8,7 @@ import { LandingSteps } from "./LandingSteps"
 import { LandingFaq } from "./LandingFaq"
 import { LandingCta } from "./LandingCta"
 import { VenueOwnersBanner } from "./VenueOwnersBanner"
+import { BrandMark } from "@/components/brand/BrandMark"
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton"
 import { Button } from "@/components/ui/button"
 import { useAuthStore } from "@/stores/auth.store"
@@ -36,7 +37,11 @@ export function LocaleLanding({ lang }: { lang: Lang }) {
     <div className="flex min-h-svh flex-col bg-background">
       <header className="sticky top-0 z-10 border-b bg-background/80 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6">
-          <Link to="/" className="font-heading text-xl font-semibold">
+          <Link
+            to="/"
+            className="flex items-center gap-2 font-heading text-xl font-semibold"
+          >
+            <BrandMark className="size-6 max-sm:hidden" />
             easywed.
           </Link>
           <div className="flex items-center gap-4">

@@ -26,6 +26,9 @@
   --color-seat-empty-border: var(--seat-empty-border);
   --color-seat-filled: var(--seat-filled);
   --color-seat-filled-border: var(--seat-filled-border);
+  --color-brand-green: var(--brand-green);
+  --color-brand-terracotta: var(--brand-terracotta);
+  --color-brand-foreground: var(--brand-foreground);
   --color-fixture: var(--fixture);
   --color-fixture-border: var(--fixture-border);
   --color-fixture-foreground: var(--fixture-foreground);
@@ -95,6 +98,12 @@
   --seat-empty-border: oklch(0.5 0.09 150);
   --seat-filled: oklch(0.55 0.115 50);
   --seat-filled-border: oklch(0.46 0.11 50);
+
+  /* The logo's green and terracotta (see BrandMark), for the marketing pages.
+       Constant across palettes, like the logo. */
+  --brand-green: #43684b;
+  --brand-terracotta: #a9592b;
+  --brand-foreground: oklch(0.97 0.01 85);
 
   /* Room elements (dance floor, bar, DJ). A cool blue in every palette, so they
        never read as a table. */
