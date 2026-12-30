@@ -4,6 +4,12 @@
 
 ### 30.12
 
+- 1.3.5: design audit, all of it. the list and what was done about each item is in `docs/design-audit.md`
+- landing loops are cropped to the planner, 1200x944 instead of 960x540, and still a third of the size. rendered by `pnpm run render:landing-loops` in `../easywed-video`; the crop and the aspect ratio in `LandingLoop.tsx` have to change together
+- new tokens: `--brand-green`, `--brand-terracotta`, `--warning`, `--success`, `--fixture*`, `--shadow-tint`. no stock tailwind amber, red or green left in the components
+- `--input` is dark enough to pass 3:1 in every palette, it was 1.21:1
+- venues page: pricing and the closing call to action are one block, `VenueCta` is gone
+- `CLAUDE.md` is a page long, the detail moved to `docs/architecture.md`
 - easywed is back at the 1.3.3 code, without the crm. venues, menus and the tenant tables never shipped, they only lived on `main` - the crm continues in `../easywed-crm`, the old one is readable at the `archive/easywed-with-crm` tag. `20260816000001` stays although 1.3.3 didn't have it, because production does
 - 1.3.4: the general fixes that were stuck on `main` behind the crm, below
 - `replace_planner_layout` writes `tables.seats`. the app always sent the seat overrides, the insert left the column out, so seats moved in guest mode reset when the plan went into an account. new migration `20261230000001`, tested against a real database
