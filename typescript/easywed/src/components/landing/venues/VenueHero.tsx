@@ -9,7 +9,7 @@ export function VenueHero({ lang }: { lang: Lang }) {
   const { t } = useTranslation()
 
   return (
-    <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
+    <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:py-20">
       <div className="flex flex-col items-start gap-6">
         <p className="text-sm font-medium text-primary">
           {t("venues.hero.eyebrow", { lng: lang })}

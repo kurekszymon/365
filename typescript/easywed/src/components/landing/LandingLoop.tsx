@@ -12,6 +12,10 @@ export type LoopName = "swap" | "scale" | "shape"
 // decorative - the caption beside it carries the meaning - so the media itself
 // is aria-hidden and the pause control is the only thing a reader reaches.
 //
+// The files are the 1920x1080 renders cropped to the planner itself
+// (`crop=1200:944:660:68`), without the headline the film carries on its left:
+// the page has its own heading beside it, and the room is readable this way.
+//
 // What keeps it cheap and quiet:
 //   - `preload="none"` plus an IntersectionObserver, so the mp4 behind a loop
 //     below the fold is not fetched until it is scrolled to, and the loop
@@ -79,7 +83,7 @@ export function LandingLoop({
   }, [reduced, paused])
 
   const shell =
-    "aspect-video w-full overflow-hidden rounded-2xl border bg-background object-cover shadow-xl"
+    "aspect-[75/59] w-full overflow-hidden rounded-2xl border bg-background object-cover shadow-xl"
 
   if (reduced) {
     return (
