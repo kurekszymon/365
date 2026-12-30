@@ -93,7 +93,7 @@ function ForgotPassword() {
             nothing about the address, so showing them is not the same leak -
             and authErrorKey deliberately has no "no such user" message. */}
         {status.kind === "success" && (
-          <p className="text-sm text-green-600">{t("auth.reset_link_sent")}</p>
+          <p className="text-sm text-success">{t("auth.reset_link_sent")}</p>
         )}
         {status.kind === "error" && (
           <p className="text-sm text-destructive">{t(status.messageKey)}</p>

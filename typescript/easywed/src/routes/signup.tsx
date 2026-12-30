@@ -179,7 +179,7 @@ function Signup() {
         </div>
 
         {status.kind === "success" && (
-          <p className="text-sm text-green-600">{t("auth.email_sent")}</p>
+          <p className="text-sm text-success">{t("auth.email_sent")}</p>
         )}
         {status.kind === "error" && (
           <p className="text-sm text-destructive">{t(status.messageKey)}</p>

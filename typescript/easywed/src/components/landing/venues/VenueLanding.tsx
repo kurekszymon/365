@@ -58,7 +58,12 @@ export function VenueLanding({ lang }: { lang: Lang }) {
                 EN
               </Link>
             </nav>
-            <Button asChild size="sm" variant="outline">
+            <Button
+              asChild
+              size="sm"
+              variant="outline"
+              className="max-[359px]:hidden"
+            >
               <a href={salesMailto(lang)}>
                 {t("venues.contact_sales", { lng: lang })}
               </a>

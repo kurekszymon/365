@@ -4,7 +4,7 @@
 - **Tool:** `/hallmark audit easywed` (Hallmark 2.0.0, genre inferred as editorial)
 - **Covered:** `/pl`, `/en`, `/pl/venues`, `/en/venues`, `/login`, `/home`, `/wedding/local` (empty guest plan)
 - **Not covered:** a signed-in wedding, or a plan with tables and guests in it
-- **Status:** section 1 fixed on 2026-12-30. Tick items off here as they land.
+- **Status:** sections 1 to 3 done on 2026-12-30.
 
 Line numbers are from the audit date. Numbers in brackets are Hallmark gate ids (`references/gates.md` in the skill).
 
@@ -34,21 +34,22 @@ The landing pages need a **polish**, not a redesign. A full redesign is only wor
 - [x] **Hardcoded shadow colours** (48), move to a token: `Minimap.tsx:126`, `MobileZoomControl.tsx:17`, `ScalePill.tsx:27`, `OnboardingChecklist.tsx:83`, `MobileTabBar.tsx:71`, `SidebarRail.tsx:134`. **Done:** `shadow-float`, `shadow-dock` and `shadow-drawer`.
 - [x] **SVGs with no label or `aria-hidden`** (33): `GoogleSignInButton.tsx:15`, `HallOutline.tsx:28`, `ShapeEditOverlay.tsx:204`. **Done:** hidden from screen readers. The shape editor is pointer-only, so it has nothing to announce; keyboard editing would be a feature.
 - [x] **Landing buttons are 36px high** (39b); aim for 44px or more, especially on phones. **Done:** `size="lg"` is now 44px; only the landing pages use it. The small header button stays at 28px.
-- [x] **Stock amber instead of theme colours** (74): `SeatAssignPopover.tsx:102`, `GuestAssignmentPicker.tsx:193`. `FixtureVisual.tsx:84` uses stock slate. **Done:** `--warning` and `--fixture` tokens, amber replaced everywhere. Stock red and green are still used in `CanvasActionButton`, `AiMessageList`, `signup` and `forgot-password`.
+- [x] **Stock amber instead of theme colours** (74): `SeatAssignPopover.tsx:102`, `GuestAssignmentPicker.tsx:193`. `FixtureVisual.tsx:84` uses stock slate. **Done:** `--warning` and `--fixture` tokens, amber replaced everywhere. The last stock red and green followed: `--destructive` and a new `--success`.
 - [x] **10px planner labels** (75): `SidebarRail.tsx:126` and others. **Done:** 11px everywhere on screen. The print view keeps 10px.
 - [x] **"easywed." is not in the brand font** on `login.tsx:101` and `signup.tsx:107`. **Done:** also on the forgot and reset password pages.
-- [x] **Table presets out of line** (found after the audit): the shapes and labels in the "add table" cards sat at different heights. `EntityForms/AddCard.tsx`. **Done:** the preview has a fixed height.
+- [x] **Table presets out of line** (found after the audit): the shapes and labels in the "add table" cards sat at different heights. `EntityForms/AddCard.tsx`. **Done:** the preview has a fixed height, and "Niestandardowy" became "Własny", which fits at 320px.
+- [x] **3px overflow on `/pl/venues` at 320px** (34): dismissed at first, but real. The header button stuck out. **Done:** that button is hidden below 360px; the hero has the same one.
 
-## 3. Layout, needs a decision
+## 3. Layout
 
-These go beyond a polish.
+These went beyond a polish. All agreed on 2026-12-30.
 
-- **Hero video is too small.** The planner's labels are unreadable at that size, and the video repeats a headline beside the page's own. Fixing it may need new renders from `easywed-video`.
-- **No brand colour.** The logo's green and terracotta barely appear on the landing page outside the videos.
-- **Weak hierarchy** (78): section headings are 36px against a 60px hero.
-- **Text density** (58): up to 264 words on one screen on `/en`. Hallmark's limit is about 80, which is harsh for an FAQ.
-- **Template-like venues page** (3, 8): six equal icon cards, three steps, pricing card, call to action.
-- **Repeated venue button:** "Contact sales" appears four times, while the pricing section gives no price.
+- [x] **Hero video is too small.** The planner's labels are unreadable at that size, and the video repeats a headline beside the page's own. **Done:** loops re-rendered and cropped to the planner. `pnpm run render:landing-loops` in `easywed-video` does both.
+- [x] **No brand colour.** The logo's green and terracotta barely appear on the landing page outside the videos. **Done:** logo in the header, green closing banner, terracotta step numbers.
+- [x] **Weak hierarchy** (78): section headings are 36px against a 60px hero. **Done:** 48px on desktop.
+- [x] **Text density** (58): up to 264 words on one screen on `/en`. Hallmark's limit is about 80, which is harsh for an FAQ. **Done:** larger text and more space, no words cut.
+- [x] **Template-like venues page** (3, 8): six equal icon cards, three steps, pricing card, call to action. **Done:** one large loop and a plain list; pricing and the call to action are one block.
+- [x] **Repeated venue button:** "Contact sales" appears four times, while the pricing section gives no price. **Done:** three, and the header one is quieter.
 
 ## 4. Dismissed
 
@@ -57,7 +58,6 @@ The raw counts (65 strict failures on the landing run, 86 on the app run) overla
 - 43 colour hits in `styles.css`, from the unused `.dark` block and Google's button styles.
 - "Two sticky elements" (56): one or both are TanStack devtools, which is not part of the page design.
 - "Hidden text" (62): put down to devtools, **not confirmed**. Check against a production build.
-- 3px overflow on `/pl/venues` at 320px (34): did not recur with devtools removed. Check against a production build.
 
 ## Running it again
 

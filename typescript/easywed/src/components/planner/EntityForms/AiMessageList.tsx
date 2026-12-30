@@ -25,7 +25,7 @@ const ToolChipRow = ({ chip }: { chip: ToolChip }) => {
           <Loader2Icon className="size-3.5 animate-spin" />
         )}
         {chip.status === "done" && (
-          <CheckIcon className="size-3.5 text-emerald-600" />
+          <CheckIcon className="size-3.5 text-success" />
         )}
         {chip.status === "cancelled" && <XIcon className="size-3.5" />}
         {chip.status === "error" && (

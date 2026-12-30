@@ -13,7 +13,7 @@ export const AddCard = ({ label, onClick, children }: AddCardProps) => (
   <button
     type="button"
     onClick={onClick}
-    className="flex flex-col items-center gap-2.5 rounded-2xl border p-4 text-center transition-colors hover:bg-accent/50"
+    className="flex flex-col items-center gap-2.5 rounded-2xl border px-2 py-4 text-center transition-colors hover:bg-accent/50"
   >
     {/* Fixed height, so labels line up whatever the preview's own height is. */}
     <span className="flex h-11 items-center justify-center">{children}</span>

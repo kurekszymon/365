@@ -25,7 +25,7 @@ export const CanvasActionButton = ({
         className={cn(
           "cursor-pointer rounded-md border bg-background p-1 shadow-sm",
           variant === "danger"
-            ? "border-red-200 text-red-600 hover:bg-red-50"
+            ? "border-destructive/30 text-destructive hover:bg-destructive/10"
             : "border-planner-table-border text-planner-table-foreground hover:bg-planner-soft"
         )}
         aria-label={label}
