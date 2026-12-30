@@ -21,8 +21,8 @@ export const SeatingProgress = ({ seated, total }: SeatingProgressProps) => {
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-muted">
         <div
-          className="h-full rounded-full bg-primary transition-[width] duration-300"
-          style={{ width: `${pct}%` }}
+          className="h-full rounded-full bg-primary transition-transform duration-300 motion-reduce:transition-none"
+          style={{ transform: `translateX(${pct - 100}%)` }}
         />
       </div>
     </div>

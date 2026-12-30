@@ -141,8 +141,10 @@ export const OnboardingChecklist = () => {
             aria-valuemax={STEP_COUNT}
           >
             <div
-              className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
-              style={{ width: `${(doneCount / STEP_COUNT) * 100}%` }}
+              className="h-full rounded-full bg-primary transition-transform duration-500 ease-out motion-reduce:transition-none"
+              style={{
+                transform: `translateX(${(doneCount / STEP_COUNT) * 100 - 100}%)`,
+              }}
             />
           </div>
 
