@@ -94,7 +94,8 @@ docs/               supabase.md, guest-vs-account.md, DEVLOG.md, copy-voice.md
 
 ## Docs
 
-- [`CLAUDE.md`](./CLAUDE.md): architecture notes (data flow, roles, RLS tripwires, routing quirks)
+- [`docs/architecture.md`](./docs/architecture.md): architecture notes (data flow, roles, RLS tripwires, routing quirks)
+- [`CLAUDE.md`](./CLAUDE.md): the short list of rules for working in this repo
 - [`docs/supabase.md`](./docs/supabase.md): schema, policies, CLI flow
 - [`docs/guest-vs-account.md`](./docs/guest-vs-account.md): guest vs signed-in feature matrix
 - [`docs/copy-voice.md`](./docs/copy-voice.md): how user-facing text is written
