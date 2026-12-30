@@ -1,0 +1,6 @@
+{
+  "title": "Privacy and security",
+  "summary": "Two fixes you won't see in the planner.",
+  "i1": "We send only what our statistics need, without extra identifiers.",
+  "i2": "We updated the libraries easywed. runs on and closed the known security holes."
+}

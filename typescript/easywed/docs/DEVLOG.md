@@ -4,6 +4,10 @@
 
 ### 30.12
 
+- 1.3.6: dependencies updated, `pnpm audit` goes from 152 to 0. i18next stays on 26 - 27 changes defaults and needs react-i18next 18. compared against the old build with playwright, 230 of 233 screenshots identical
+- `scrubInviteTokens` catches the encoded path too. a signed-out visitor goes to `/login?next=%2Finvite%2F<token>`, the regex only knew `/invite/`, so the token went to posthog. replay still isn't covered, that's the url blocklist in posthog
+- `/` reliably sends english browsers to `/en`. the polish landing it renders saves `pl` as the language in an effect, and that used to race the redirect. nothing in our code changed for it, it came with the updates
+- posthog now also stores when someone rejected the cookie banner, `__ph_opt_in_out_<token>_out_at` in localStorage
 - 1.3.5: design audit, all of it. the list and what was done about each item is in `docs/design-audit.md`
 - landing loops are cropped to the planner, 1200x944 instead of 960x540, and still a third of the size. rendered by `pnpm run render:landing-loops` in `../easywed-video`; the crop and the aspect ratio in `LandingLoop.tsx` have to change together
 - new tokens: `--brand-green`, `--brand-terracotta`, `--warning`, `--success`, `--fixture*`, `--shadow-tint`. no stock tailwind amber, red or green left in the components

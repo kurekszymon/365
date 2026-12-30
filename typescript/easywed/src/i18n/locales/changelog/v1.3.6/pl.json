@@ -1,0 +1,6 @@
+{
+  "title": "Prywatność i bezpieczeństwo",
+  "summary": "Dwie poprawki, których nie widać w planerze.",
+  "i1": "Do statystyk wysyłamy tylko tyle, ile potrzeba, bez zbędnych identyfikatorów.",
+  "i2": "Zaktualizowaliśmy biblioteki, na których działa easywed., i usunęliśmy znane luki w zabezpieczeniach."
+}
