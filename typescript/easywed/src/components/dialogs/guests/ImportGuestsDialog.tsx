@@ -133,12 +133,12 @@ export const ImportGuestsDialog = () => {
                   ` · ${t("guests.import.skipped", { count: stage.skipped })}`}
               </p>
               {stage.overflowed > 0 && (
-                <p className="text-sm text-amber-600 dark:text-amber-500">
+                <p className="text-sm text-warning">
                   {t("guests.import.overflowed", { count: stage.overflowed })}
                 </p>
               )}
               {stage.guests.length > LARGE_IMPORT_THRESHOLD && (
-                <p className="text-sm text-amber-600 dark:text-amber-500">
+                <p className="text-sm text-warning">
                   {t("guests.import.large_warning", {
                     count: stage.guests.length,
                   })}

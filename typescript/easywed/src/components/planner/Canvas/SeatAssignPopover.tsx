@@ -45,7 +45,7 @@ export const SeatAssignPopover = ({
   const normalizedQuery = searchQuery.trim().toLowerCase()
   // The seat's current occupant leads the list (own section), then guests
   // already at this table (seatless ones first - the natural candidates), then
-  // unassigned guests, then guests seated at another table (the amber "moves
+  // unassigned guests, then guests seated at another table (the warning-toned "moves
   // them" affordance).
   const groups = useMemo(() => {
     const selected: Array<Guest> = []
@@ -107,7 +107,7 @@ export const SeatAssignPopover = ({
         className={cn(
           "w-full justify-start",
           elsewhere &&
-            "border-amber-300/80 bg-amber-50/70 text-amber-900 hover:bg-amber-100/70 dark:border-amber-700/70 dark:bg-amber-950/20 dark:text-amber-200"
+            "border-warning/60 bg-card text-warning hover:bg-warning/10"
         )}
         onClick={() => assign(guest.id)}
       >

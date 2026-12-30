@@ -88,7 +88,7 @@ export const DisplayNameForm = () => {
           onChange={(e) => setValue(e.target.value)}
         />
         {isUnsaved && (
-          <p className="text-xs font-medium text-amber-700 dark:text-amber-500">
+          <p className="text-xs font-medium text-warning">
             {t("settings.display_name.unsaved")}
           </p>
         )}

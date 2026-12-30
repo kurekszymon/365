@@ -53,8 +53,8 @@ export const FixtureVisual = ({
       data-canvas-element-id={id}
       aria-label={hasName ? name : "Fixture"}
       className={cn(
-        "absolute flex items-center justify-center text-slate-700",
-        !isPolygon && "border border-slate-400 bg-slate-200 shadow-sm",
+        "absolute flex items-center justify-center text-fixture-foreground",
+        !isPolygon && "border border-fixture-border bg-fixture shadow-sm",
         !isPolygon && SHAPE_CLASS[shape],
         className
       )}
@@ -83,13 +83,13 @@ export const FixtureVisual = ({
           {geometry.closed ? (
             <polygon
               points={geometry.vertices.map((v) => `${v.x},${v.y}`).join(" ")}
-              className="fill-slate-200 stroke-slate-400"
+              className="fill-fixture stroke-fixture-border"
               vectorEffect="non-scaling-stroke"
             />
           ) : (
             <polyline
               points={geometry.vertices.map((v) => `${v.x},${v.y}`).join(" ")}
-              className="fill-none stroke-slate-400"
+              className="fill-none stroke-fixture-border"
               vectorEffect="non-scaling-stroke"
             />
           )}

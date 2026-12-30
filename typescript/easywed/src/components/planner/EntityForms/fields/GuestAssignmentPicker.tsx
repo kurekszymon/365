@@ -157,7 +157,7 @@ export const GuestAssignmentPicker = ({
             />
 
             {hasReachedCapacity && (
-              <p className="text-xs text-amber-700">
+              <p className="text-xs text-warning">
                 {t("tables.guests_capacity_reached")}
               </p>
             )}
@@ -198,7 +198,7 @@ export const GuestAssignmentPicker = ({
                       className={cn(
                         "w-full justify-between",
                         seatedElsewhereAt &&
-                          "border-amber-300/80 bg-amber-50/70 text-amber-900 hover:bg-amber-100/70 dark:border-amber-700/70 dark:bg-amber-950/20 dark:text-amber-200"
+                          "border-warning/60 bg-card text-warning hover:bg-warning/10"
                       )}
                       onClick={() => {
                         toggleGuest(guest.id)
@@ -210,7 +210,7 @@ export const GuestAssignmentPicker = ({
                           <TooltipTrigger asChild>
                             <span className="inline-flex shrink-0 items-center">
                               <InfoIcon
-                                className="size-3.5 shrink-0 text-amber-700 dark:text-amber-300"
+                                className="size-3.5 shrink-0 text-warning"
                                 aria-hidden
                               />
                             </span>

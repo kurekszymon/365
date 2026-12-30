@@ -107,7 +107,7 @@ export const AiChatSettings = ({
           />
           <FieldDescription>{t("assistant.base_url_hint")}</FieldDescription>
           {isInsecureRemote(draftBaseUrl) && (
-            <p className="rounded-md bg-amber-500/10 px-2 py-1.5 text-xs text-amber-700 dark:text-amber-500">
+            <p className="rounded-md bg-warning/10 px-2 py-1.5 text-xs text-warning">
               {t("assistant.setup.insecure_url")}
             </p>
           )}
@@ -157,7 +157,7 @@ export const AiChatSettings = ({
             <li>{t("assistant.setup.llamacpp_step_2")}</li>
             <li>{t("assistant.setup.llamacpp_step_3")}</li>
           </ol>
-          <p className="rounded-md bg-amber-500/10 px-2 py-1.5 text-xs text-muted-foreground">
+          <p className="rounded-md bg-warning/10 px-2 py-1.5 text-xs text-muted-foreground">
             {t("assistant.setup.llamacpp_jinja")}
           </p>
           <a
