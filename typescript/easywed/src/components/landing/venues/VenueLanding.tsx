@@ -5,7 +5,6 @@ import { VenueHero } from "./VenueHero"
 import { VenueFeatures } from "./VenueFeatures"
 import { VenueSteps } from "./VenueSteps"
 import { VenuePricing } from "./VenuePricing"
-import { VenueCta } from "./VenueCta"
 import { salesMailto } from "./salesMailto"
 import type { Lang } from "@/components/landing/LocaleLanding"
 import { BrandMark } from "@/components/brand/BrandMark"
@@ -59,7 +58,7 @@ export function VenueLanding({ lang }: { lang: Lang }) {
                 EN
               </Link>
             </nav>
-            <Button asChild size="sm">
+            <Button asChild size="sm" variant="outline">
               <a href={salesMailto(lang)}>
                 {t("venues.contact_sales", { lng: lang })}
               </a>
@@ -73,7 +72,6 @@ export function VenueLanding({ lang }: { lang: Lang }) {
         <VenueFeatures lang={lang} />
         <VenueSteps lang={lang} />
         <VenuePricing lang={lang} />
-        <VenueCta lang={lang} />
       </main>
 
       <footer className="border-t">

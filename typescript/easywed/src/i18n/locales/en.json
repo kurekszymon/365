@@ -87,7 +87,6 @@
   "venues.steps.three.desc": "Print the final plan, headcount, and dietary summary for your team.",
   "venues.pricing.title": "Pricing that fits your venue",
   "venues.pricing.subtitle": "We're onboarding our first venues. Scope, timing and price are agreed individually - in a conversation about your halls.",
-  "venues.pricing.plan": "Venue plan",
   "venues.pricing.price": "Custom pricing",
   "venues.pricing.note": "Billed per venue - never per event or per couple. Availability is confirmed when you enquire.",
   "venues.pricing.f1": "Unlimited weddings and events",
@@ -95,8 +94,6 @@
   "venues.pricing.f3": "Couple and planner collaboration included",
   "venues.pricing.f4": "Printable reports for kitchen and service",
   "venues.pricing.f5": "Onboarding and priority support",
-  "venues.cta_band.title": "Make your venue the easiest one to plan",
-  "venues.cta_band.subtitle": "Tell us about your halls and event volume - we'll get in touch and agree the scope and timing of onboarding together.",
 
   "privacy.seo_title": "Privacy policy - easywed.",
   "privacy.seo_description": "How easywed. handles your data: what we collect, on what legal basis, who processes it for us, and your rights.",
