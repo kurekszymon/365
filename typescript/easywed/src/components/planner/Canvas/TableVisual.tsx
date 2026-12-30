@@ -113,7 +113,7 @@ export const TableVisual = ({
             {name}
           </span>
         )}
-        <span className="max-w-full truncate text-[10px] text-planner-table-foreground/75 tabular-nums">
+        <span className="max-w-full truncate text-[11px] text-planner-table-foreground/75 tabular-nums">
           {guestCountLabel}
         </span>
       </div>

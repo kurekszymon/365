@@ -24,7 +24,7 @@ export const ScalePill = ({
   const currentScale = scale ?? viewport.scale
 
   return (
-    <div className="flex shrink-0 items-center rounded-full border bg-card text-[10px] text-muted-foreground tabular-nums shadow-float">
+    <div className="flex shrink-0 items-center rounded-full border bg-card text-[11px] text-muted-foreground tabular-nums shadow-float">
       <button
         type="button"
         aria-label={t("canvas.zoom.out")}

@@ -133,7 +133,7 @@ export const TableSeatMap = ({
                     : t("seats.numbered", { n: index + 1 })
                 }
                 className={cn(
-                  "absolute flex items-center justify-center rounded-full border text-[10px] font-semibold tabular-nums transition-colors",
+                  "absolute flex items-center justify-center rounded-full border text-[11px] font-semibold tabular-nums transition-colors",
                   occupied
                     ? "border-seat-filled-border bg-seat-filled text-white"
                     : "border-seat-empty-border bg-seat-empty text-white hover:brightness-110"

@@ -96,7 +96,7 @@ export const TableSeatList = ({
                     size="sm"
                     className="gap-1.5"
                   >
-                    <span className="flex size-5 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
+                    <span className="flex size-5 items-center justify-center rounded-full bg-primary/10 text-[11px] font-bold text-primary">
                       {getInitials(guest.name)}
                     </span>
                     <span className="max-w-32 truncate">{guest.name}</span>

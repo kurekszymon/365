@@ -32,7 +32,7 @@ export const OnboardingStepRow = ({
       <span
         key={done ? "done" : "todo"}
         className={cn(
-          "flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold transition-colors",
+          "flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition-colors",
           done
             ? "animate-in bg-primary text-primary-foreground duration-200 zoom-in-50"
             : "bg-muted text-muted-foreground"

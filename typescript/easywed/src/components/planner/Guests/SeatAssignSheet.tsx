@@ -174,10 +174,10 @@ export const SeatAssignSheet = ({
                       key={seat.id}
                       className="flex flex-col items-center gap-1 rounded-lg border bg-muted/40 px-1 py-2 text-center"
                     >
-                      <span className="flex size-8 items-center justify-center rounded-full bg-muted text-[10px] font-bold text-muted-foreground">
+                      <span className="flex size-8 items-center justify-center rounded-full bg-muted text-[11px] font-bold text-muted-foreground">
                         {getInitials(occupant.name)}
                       </span>
-                      <span className="w-full truncate text-[10px] text-muted-foreground">
+                      <span className="w-full truncate text-[11px] text-muted-foreground">
                         {occupant.name}
                       </span>
                     </div>
@@ -198,10 +198,10 @@ export const SeatAssignSheet = ({
                       isCurrentGuest && "border-primary/60 bg-primary/5"
                     )}
                   >
-                    <span className="flex size-8 items-center justify-center rounded-full border border-dashed text-[10px] text-muted-foreground">
+                    <span className="flex size-8 items-center justify-center rounded-full border border-dashed text-[11px] text-muted-foreground">
                       {index + 1}
                     </span>
-                    <span className="w-full truncate text-[10px] text-muted-foreground">
+                    <span className="w-full truncate text-[11px] text-muted-foreground">
                       {isCurrentGuest ? t("seats.current") : t("seats.empty")}
                     </span>
                   </button>
