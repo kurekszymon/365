@@ -9,7 +9,7 @@ export function LandingCta({ lang }: { lang: Lang }) {
   return (
     <section className="mx-auto w-full max-w-6xl px-6 pb-16 lg:pb-24">
       <div className="flex flex-col items-center gap-6 rounded-3xl bg-brand-green px-6 py-14 text-center text-brand-foreground">
-        <h2 className="font-heading text-3xl font-semibold text-balance sm:text-4xl">
+        <h2 className="font-heading text-3xl leading-tight font-semibold text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
           {t("landing.cta_band.title", { lng: lang })}
         </h2>
         <p className="max-w-prose text-brand-foreground/90">

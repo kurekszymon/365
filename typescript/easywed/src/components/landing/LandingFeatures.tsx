@@ -30,7 +30,7 @@ export function LandingFeatures({ lang }: { lang: Lang }) {
   return (
     <section className="border-y bg-card/50">
       <div className="mx-auto w-full max-w-6xl px-6 py-16 lg:py-20">
-        <h2 className="font-heading text-3xl font-semibold text-balance sm:text-4xl">
+        <h2 className="font-heading text-3xl leading-tight font-semibold text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
           {t("landing.features.title", { lng: lang })}
         </h2>
         <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">

@@ -13,7 +13,7 @@ export function VenueOwnersBanner({ lang }: { lang: Lang }) {
     <section className="mx-auto w-full max-w-6xl px-6 pb-16 lg:pb-20">
       <div className="flex flex-col items-start gap-6 rounded-2xl border bg-card p-8 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-2">
-          <h2 className="font-heading text-2xl font-semibold text-balance">
+          <h2 className="font-heading text-2xl font-semibold text-balance sm:text-3xl">
             {t("landing.venues_banner.title", { lng: lang })}
           </h2>
           <p className="max-w-prose text-muted-foreground">

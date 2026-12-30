@@ -13,7 +13,7 @@ export function VenuePricing({ lang }: { lang: Lang }) {
     <section className="border-y bg-card/50">
       <div className="mx-auto w-full max-w-6xl px-6 py-16 lg:py-20">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-heading text-3xl font-semibold text-balance sm:text-4xl">
+          <h2 className="font-heading text-3xl leading-tight font-semibold text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
             {t("venues.pricing.title", { lng: lang })}
           </h2>
           <p className="mt-3 text-muted-foreground">

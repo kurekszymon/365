@@ -10,7 +10,7 @@ export function LandingFaq({ lang }: { lang: Lang }) {
 
   return (
     <section className="mx-auto w-full max-w-6xl px-6 pb-16 lg:pb-24">
-      <h2 className="font-heading text-3xl font-semibold text-balance sm:text-4xl">
+      <h2 className="font-heading text-3xl leading-tight font-semibold text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
         {t("landing.faq.title", { lng: lang })}
       </h2>
       <dl className="mt-10 divide-y border-y">

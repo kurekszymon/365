@@ -8,7 +8,7 @@ export function LandingSteps({ lang }: { lang: Lang }) {
 
   return (
     <section className="mx-auto w-full max-w-6xl px-6 py-16 lg:py-20">
-      <h2 className="text-center font-heading text-3xl font-semibold text-balance sm:text-4xl">
+      <h2 className="text-center font-heading text-3xl leading-tight font-semibold text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
         {t("landing.steps.title", { lng: lang })}
       </h2>
       <ol className="mt-12 grid gap-10 sm:grid-cols-3">

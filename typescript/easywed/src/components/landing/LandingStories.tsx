@@ -30,7 +30,7 @@ export function LandingStories({ lang }: { lang: Lang }) {
             className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
           >
             <div className="flex flex-col gap-4">
-              <h2 className="font-heading text-3xl font-semibold text-balance sm:text-4xl">
+              <h2 className="font-heading text-3xl leading-tight font-semibold text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
                 {t(`landing.stories.${key}.title`, { lng: lang })}
               </h2>
               <p className="max-w-prose leading-relaxed text-muted-foreground">
