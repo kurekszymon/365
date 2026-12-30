@@ -1,0 +1,8 @@
+{
+  "title": "Seats stay where you put them",
+  "summary": "A few fixes - the biggest one is for anyone who started planning without an account.",
+  "i1": "If you plan without an account and move the seats around a table, they now stay where you put them when the plan moves into an account. They used to jump back to the default layout.",
+  "i2": "When you're offline, your list of weddings now says it couldn't load and lets you try again. Before, it could keep loading forever.",
+  "i3": "When an invite link doesn't work, the page now tells you what to do: ask for a new link if the old one is invalid or expired, or check your connection and reload.",
+  "i4": "The assistant can now name a custom-shaped table when it tells you what it changed in the plan."
+}
