@@ -36,56 +36,67 @@ export const CookieBanner = () => {
   return (
     <section
       aria-labelledby="cookie-banner-title"
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex flex-col gap-3 rounded-xl border bg-background p-4 shadow-lg sm:right-auto sm:left-4 sm:max-w-md"
+      className="fixed inset-x-0 bottom-0 z-50 border-t bg-background pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg"
     >
-      <div className="flex items-start justify-between gap-2">
-        <h2 id="cookie-banner-title" className="text-sm font-semibold">
-          {/* Hidden from screen readers, which would announce it as
-              "cookie" in English ahead of a Polish sentence. */}
-          <span aria-hidden="true">🍪 </span>
-          {t("consent.title")}
-        </h2>
-        {dismissible && (
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={closeSettings}
-            aria-label={t("consent.close")}
-          >
-            <XIcon />
-          </Button>
-        )}
-      </div>
-
-      <p className="text-justify text-xs leading-relaxed text-muted-foreground">
-        {t("consent.body")}{" "}
-        <Link
-          to={isPolish ? "/pl/privacy" : "/en/privacy"}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-4 hover:text-foreground"
-        >
-          {t("consent.privacy_link")}
-        </Link>
-      </p>
-
-      {dismissible && (
-        <p className="text-xs text-muted-foreground">
-          {t(
-            status === "granted"
-              ? "consent.current_granted"
-              : "consent.current_denied"
+      {/* A bar rather than a floating card: the card sat on top of the landing
+          hero's buttons on a 1280x800 laptop. Keep it short enough to clear
+          them - the full explanation lives in the privacy policy. */}
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 md:flex-row md:items-center md:gap-8">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <h2 id="cookie-banner-title" className="text-sm font-semibold">
+            {/* Hidden from screen readers, which would announce it as
+                "cookie" in English ahead of a Polish sentence. */}
+            <span aria-hidden="true">🍪 </span>
+            {t("consent.title")}
+          </h2>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {t("consent.body")}{" "}
+            <Link
+              to={isPolish ? "/pl/privacy" : "/en/privacy"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              {t("consent.privacy_link")}
+            </Link>
+          </p>
+          {dismissible && (
+            <p className="text-xs text-muted-foreground">
+              {t(
+                status === "granted"
+                  ? "consent.current_granted"
+                  : "consent.current_denied"
+              )}
+            </p>
           )}
-        </p>
-      )}
+        </div>
 
-      <div className="flex gap-2">
-        <Button variant="outline" className="flex-1" onClick={reject}>
-          {t("consent.reject")}
-        </Button>
-        <Button variant="outline" className="flex-1" onClick={accept}>
-          {t("consent.accept")}
-        </Button>
+        <div className="flex shrink-0 items-center gap-2">
+          <Button
+            variant="outline"
+            className="flex-1 md:min-w-36"
+            onClick={reject}
+          >
+            {t("consent.reject")}
+          </Button>
+          <Button
+            variant="outline"
+            className="flex-1 md:min-w-36"
+            onClick={accept}
+          >
+            {t("consent.accept")}
+          </Button>
+          {dismissible && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={closeSettings}
+              aria-label={t("consent.close")}
+            >
+              <XIcon />
+            </Button>
+          )}
+        </div>
       </div>
     </section>
   )

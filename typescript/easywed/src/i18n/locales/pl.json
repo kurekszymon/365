@@ -587,7 +587,7 @@
   "settings.legal.terms": "Regulamin",
   "settings.legal.privacy": "Polityka prywatności",
   "consent.title": "Ciasteczka - Twój wybór",
-  "consent.body": "Bez Twojej zgody zbieramy tylko statystyki o tym, które funkcje planera są używane najczęściej - bez ciasteczek i bez zapisywania czegokolwiek na Twoim urządzeniu. Jeśli się zgodzisz, PostHog zapisze ciasteczko i nagra przebieg wizyty, żebyśmy widzieli, gdzie planer sprawia kłopot. Tekst i pola formularzy są w nagraniu zakryte, więc imiona Twoich gości się w nim nie pojawią.",
+  "consent.body": "Za Twoją zgodą PostHog zapisze ciasteczko i nagra przebieg wizyty, żebyśmy widzieli, gdzie planer sprawia kłopot. Bez niej zbieramy tylko statystyki, bez ciasteczek.",
   "consent.privacy_link": "Szczegóły w polityce prywatności",
   "consent.accept": "Zgadzam się",
   "consent.reject": "Nie zgadzam się",

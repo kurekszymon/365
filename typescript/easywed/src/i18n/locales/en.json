@@ -587,7 +587,7 @@
   "settings.legal.terms": "Terms of Service",
   "settings.legal.privacy": "Privacy policy",
   "consent.title": "Cookies - your choice",
-  "consent.body": "Without your consent we only collect statistics on which planner features get used most - no cookies, nothing stored on your device. If you agree, PostHog sets a cookie and records how your visit went, so we can see where the planner gets in your way. Text and form fields are blanked out in the recording, so your guests' names never show up in it.",
+  "consent.body": "If you agree, PostHog sets a cookie and records how your visit went, so we can see where the planner gets in your way. If not, we only collect statistics, without cookies.",
   "consent.privacy_link": "Details in the privacy policy",
   "consent.accept": "Accept",
   "consent.reject": "Reject",
