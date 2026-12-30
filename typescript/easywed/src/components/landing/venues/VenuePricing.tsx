@@ -21,7 +21,7 @@ export function VenuePricing({ lang }: { lang: Lang }) {
           </p>
         </div>
         <div className="mx-auto mt-12 flex max-w-md flex-col rounded-2xl border bg-card p-8 shadow-sm">
-          <p className="text-sm font-medium tracking-widest text-primary uppercase">
+          <p className="text-sm font-medium text-primary">
             {t("venues.pricing.plan", { lng: lang })}
           </p>
           <p className="mt-3 font-heading text-4xl font-semibold">

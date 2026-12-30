@@ -29,7 +29,7 @@ export function TermsOfService({ lang }: { lang: Lang }) {
       </p>
 
       <nav aria-label={tr("terms.toc")} className="mt-8 rounded-lg border p-5">
-        <h2 className="font-heading text-sm font-semibold tracking-wide uppercase">
+        <h2 className="font-heading text-base font-semibold">
           {tr("terms.toc")}
         </h2>
         <ol className="mt-3 space-y-1.5 text-sm text-muted-foreground">

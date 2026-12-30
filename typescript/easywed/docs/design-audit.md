@@ -26,7 +26,7 @@ The landing pages need a **polish**, not a redesign. A full redesign is only wor
 
 ## 2. Polish
 
-- [ ] **Uppercase labels** (54, 67). Landing: `LandingHero.tsx:13`, `venues/VenueHero.tsx:14`, `venues/VenuePricing.tsx:24`. App: `MemberList.tsx:28`, `InvitationManager.tsx:65`, `SeatAssignPopover.tsx:209`, `login.tsx:111`, `signup.tsx:165`, `TermsOfService.tsx:32`. The hero labels carry search terms ("Planer gości weselnych i plan sali"), so check the SEO effect before cutting them.
+- [x] **Uppercase labels** (54, 67). Landing: `LandingHero.tsx:13`, `venues/VenueHero.tsx:14`, `venues/VenuePricing.tsx:24`. App: `MemberList.tsx:28`, `InvitationManager.tsx:65`, `SeatAssignPopover.tsx:209`, `login.tsx:111`, `signup.tsx:165`, `TermsOfService.tsx:32`. The hero labels carry search terms ("Planer gości weselnych i plan sali"), so check the SEO effect before cutting them. **Done:** all in sentence case, untracked. The hero lines keep their wording for search, so gate 54 (a short line above the heading) still flags them.
 - [ ] **`transition-all`** (10a): `badge.tsx:7`, `button.tsx:8`, `switch.tsx:14`, `tabs.tsx:61` in `src/components/ui/`. Name the properties.
 - [ ] **Progress bars animate `width`** (10a): `SeatingProgress.tsx:23`, `OnboardingChecklist.tsx:143`. Use a transform.
 - [ ] **No reduced-motion fallback** on the button press movement (27): `button.tsx:8`.

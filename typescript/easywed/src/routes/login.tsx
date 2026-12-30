@@ -108,7 +108,7 @@ function Login() {
 
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <div className="h-px flex-1 bg-border" />
-          <span className="uppercase">{t("auth.or")}</span>
+          <span>{t("auth.or")}</span>
           <div className="h-px flex-1 bg-border" />
         </div>
 

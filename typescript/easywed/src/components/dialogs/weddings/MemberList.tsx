@@ -25,7 +25,7 @@ export const MemberList = ({
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-xs font-medium text-muted-foreground uppercase">
+      <p className="text-xs font-medium text-muted-foreground">
         {t("members.active")}
       </p>
       <ul className="flex flex-col gap-2">

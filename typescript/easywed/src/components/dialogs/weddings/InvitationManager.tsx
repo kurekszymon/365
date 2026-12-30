@@ -62,7 +62,7 @@ export const InvitationManager = ({
 
       {pending.length > 0 && (
         <div className="flex flex-col gap-2">
-          <p className="text-xs font-medium text-muted-foreground uppercase">
+          <p className="text-xs font-medium text-muted-foreground">
             {t("members.pending")}
           </p>
           <ul className="flex flex-col gap-2">
