@@ -7,8 +7,7 @@ import {
   Loader2Icon,
 } from "lucide-react"
 
-// Every palette in theme.store is light - it switches palettes, not light/dark -
-// so the toaster takes no theme and next-themes is not pulled in.
+// The app has no theme system (light-only), so we don't pull in next-themes.
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner

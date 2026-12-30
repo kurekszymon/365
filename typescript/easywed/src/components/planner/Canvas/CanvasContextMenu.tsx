@@ -41,8 +41,7 @@ export const CanvasContextMenu = ({
   })
   const [inHall, setInHall] = useState(false)
   const [target, setTarget] = useState<CapturedElement>({ kind: "hall" })
-  // Bumped on every open to remount the content, so Radix positions it at the
-  // new pointer rather than where the previous menu was.
+  // hack to render at correct position
   const [contentKey, setContentKey] = useState(0)
 
   return (
