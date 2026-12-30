@@ -44,9 +44,6 @@ export const CookieBanner = () => {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 md:flex-row md:items-center md:gap-8">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h2 id="cookie-banner-title" className="text-sm font-semibold">
-            {/* Hidden from screen readers, which would announce it as
-                "cookie" in English ahead of a Polish sentence. */}
-            <span aria-hidden="true">🍪 </span>
             {t("consent.title")}
           </h2>
           <p className="text-xs leading-relaxed text-muted-foreground">
