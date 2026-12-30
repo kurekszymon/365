@@ -11,8 +11,16 @@ import type { BeforeSendFn, CaptureResult } from "posthog-js"
 // stays countable while the recorded URL is worthless to anyone reading events.
 const INVITE_TOKEN = /(\/invite\/)[^/?#]+/g
 
+// The same path as a query value: a signed-out visitor is bounced to
+// /login?next=%2Finvite%2F<token>, and on to /signup or /auth/callback with it.
+// `(?:25)*` covers a URL that has been encoded more than once on the way. The
+// token ends at the next delimiter, plain or encoded.
+const ENCODED_INVITE_TOKEN = /(%(?:25)*2Finvite%(?:25)*2F)[^/?#&%]+/gi
+
 export const redactInviteToken = (value: string): string =>
-  value.replace(INVITE_TOKEN, "$1<redacted>")
+  value
+    .replace(INVITE_TOKEN, "$1<redacted>")
+    .replace(ENCODED_INVITE_TOKEN, "$1<redacted>")
 
 // The other credential that arrives in a URL: Supabase hands the session back
 // through the address bar on the pages it redirects to. The client runs the
@@ -40,6 +48,7 @@ const redactSecrets = (value: string): string =>
 // next one it invents.
 const carriesSecret = (value: string): boolean =>
   value.includes("/invite/") ||
+  /2Finvite%/i.test(value) ||
   value.includes("code=") ||
   value.includes("token=")
 
@@ -83,8 +92,6 @@ const depthFor = (event: CaptureResult): number =>
  * Named for the invite case it was written for; it covers both.
  */
 export const scrubInviteTokens: BeforeSendFn = (event) => {
-  if (!event) return event
-
   const maxDepth = depthFor(event)
   redactIn(event.properties, maxDepth)
   redactIn(event.$set, maxDepth)

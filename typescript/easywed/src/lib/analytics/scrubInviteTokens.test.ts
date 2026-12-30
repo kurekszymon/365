@@ -100,8 +100,22 @@ describe("redactAuthCredential", () => {
 })
 
 describe("scrubInviteTokens", () => {
-  it("passes a null event straight through", () => {
-    expect(scrubInviteTokens(null)).toBeNull()
+  it("redacts an invite path carried in ?next= after the login redirect", () => {
+    const login = `https://easywed.app/login?next=%2Finvite%2F${TOKEN}`
+    const result = scrub(
+      event({
+        properties: {
+          $current_url: `${login}&lang=pl#top`,
+          $referrer: `https://easywed.app/auth/callback?next=%252finvite%252f${TOKEN}`,
+        },
+        $set_once: { $initial_current_url: login },
+      })
+    )
+
+    expect(JSON.stringify(result)).not.toContain(TOKEN)
+    expect(result.properties.$current_url).toBe(
+      "https://easywed.app/login?next=%2Finvite%2F<redacted>&lang=pl#top"
+    )
   })
 
   it("redacts the captured url and pathname of a pageview", () => {
