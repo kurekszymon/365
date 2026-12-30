@@ -202,6 +202,7 @@ export const ShapeEditOverlay = ({
 
   return (
     <svg
+      aria-hidden="true"
       data-no-pan
       className="absolute z-40 touch-none overflow-visible"
       style={{ left, top }}

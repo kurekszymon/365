@@ -26,6 +26,7 @@ export const HallOutline = ({
   strokeWidth = 1,
 }: HallOutlineProps) => (
   <svg
+    aria-hidden="true"
     className="pointer-events-none absolute top-0 left-0 z-10 overflow-visible"
     width={widthPx}
     height={heightPx}
