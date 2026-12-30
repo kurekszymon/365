@@ -72,11 +72,7 @@ export const EditGuestDialog = () => {
           <ResponsiveDialogTitle>{t("guests.edit")}</ResponsiveDialogTitle>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody>
-          <GuestFormFields
-            value={form}
-            onChange={setForm}
-            guestId={guest?.id}
-          />
+          <GuestFormFields value={form} onChange={setForm} />
           <Button
             disabled={!form.name.trim()}
             onClick={() => {
