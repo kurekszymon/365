@@ -188,13 +188,13 @@ export const AddHubContent = ({
                 onClick={() => insertTablePreset(preset)}
               >
                 {preset.preview === "round" && (
-                  <div className="size-11 rounded-full border-2 border-planner-table-border bg-planner-table" />
+                  <span className="size-11 rounded-full border-2 border-planner-table-border bg-planner-table" />
                 )}
                 {preset.preview === "rect" && (
-                  <div className="h-8 w-14 rounded-md border-2 border-planner-table-border bg-planner-table" />
+                  <span className="h-8 w-14 rounded-md border-2 border-planner-table-border bg-planner-table" />
                 )}
                 {preset.preview === "oval" && (
-                  <div className="h-8 w-14 rounded-full border-2 border-planner-table-border bg-planner-table" />
+                  <span className="h-8 w-14 rounded-full border-2 border-planner-table-border bg-planner-table" />
                 )}
               </AddCard>
             ))
@@ -206,9 +206,9 @@ export const AddHubContent = ({
                   label={t(preset.labelKey)}
                   onClick={() => insertFixturePreset(preset)}
                 >
-                  <div className="flex size-11 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                  <span className="flex size-11 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                     <Icon className="size-5" />
-                  </div>
+                  </span>
                 </AddCard>
               )
             })}
