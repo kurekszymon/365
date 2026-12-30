@@ -96,17 +96,12 @@ pnpm run render:kitchen-report:vertical  # -> out/pl/features/easywed-report-ver
 pnpm run render:kids-count           # -> out/pl/features/easywed-kids.mp4 (16:9)
 pnpm run render:kids-count:vertical  # -> out/pl/features/easywed-kids-vertical.mp4 (9:16)
 
-pnpm run render:to-scale         # -> out/pl/landing-loops/easywed-scale.mp4 (16:9, at 960x540 for its page slot)
-pnpm run render:to-scale:poster  # -> out/pl/landing-loops/easywed-scale-poster.png (frame 0 at 960x540, the <video> poster)
-
-pnpm run render:seat-swap         # -> out/pl/landing-loops/easywed-swap.mp4 (16:9, at 960x540 for its page slot)
-pnpm run render:seat-swap:poster  # -> out/pl/landing-loops/easywed-swap-poster.png (frame 0 at 960x540, the <video> poster)
+pnpm run render:landing-loops                 # -> out/{pl,en}/landing-loops/easywed-{swap,scale,shape}.mp4 + -poster.webp
+pnpm run render:landing-loops swap            # just one loop, still in both languages
+pnpm run render:landing-loops swap --publish  # and copy it into ../easywed/public/landing
 
 pnpm run render:seat-swap-cut           # -> out/pl/features/easywed-swap-cut.mp4 (16:9)
 pnpm run render:seat-swap-cut:vertical  # -> out/pl/features/easywed-swap-cut-vertical.mp4 (9:16)
-
-pnpm run render:odd-room         # -> out/pl/landing-loops/easywed-shape.mp4 (16:9, at 960x540 for its page slot)
-pnpm run render:odd-room:poster  # -> out/pl/landing-loops/easywed-shape-poster.png (frame 0 at 960x540, the <video> poster)
 
 pnpm run render:walkthrough-long           # -> out/pl/showcase/easywed-walkthrough.mp4 (16:9)
 pnpm run render:walkthrough-long:vertical  # -> out/pl/showcase/easywed-walkthrough-vertical.mp4 (9:16)
@@ -356,6 +351,10 @@ whole timeline. The social cuts' scenes are registered at 9:16, the cut they are
 The landing-page loops - `easywed-scale`, `easywed-swap` and `easywed-shape` - sit together in the
 Studio folder "Landing-loops", each with its beats in a nested folder ("Scale", "Swap", "Shape") at
 16:9, their only size.
+
+The page doesn't show them at 16:9: `scripts/landing-loops.mjs` crops each render to the planner,
+because the page has its own heading beside the loop. It needs `ffmpeg` and ImageMagick. If the crop
+changes, change the aspect ratio in easywed's `LandingLoop.tsx` too.
 
 ## Structure
 
