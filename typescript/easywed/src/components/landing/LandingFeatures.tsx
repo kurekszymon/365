@@ -29,11 +29,11 @@ export function LandingFeatures({ lang }: { lang: Lang }) {
 
   return (
     <section className="border-y bg-card/50">
-      <div className="mx-auto w-full max-w-6xl px-6 py-16 lg:py-20">
+      <div className="mx-auto w-full max-w-6xl px-6 py-20 lg:py-28">
         <h2 className="font-heading text-3xl leading-tight font-semibold text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
           {t("landing.features.title", { lng: lang })}
         </h2>
-        <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        <ul className="mt-10 grid gap-x-16 gap-y-10 sm:grid-cols-2">
           {FEATURES.map(({ key, icon: Icon }) => (
             <li key={key} className="flex items-start gap-4">
               <Icon
@@ -41,10 +41,10 @@ export function LandingFeatures({ lang }: { lang: Lang }) {
                 className="mt-0.5 size-5 shrink-0 text-brand-green"
               />
               <div className="flex flex-col gap-1">
-                <h3 className="font-medium">
+                <h3 className="text-lg leading-snug font-semibold">
                   {t(`landing.features.${key}.title`, { lng: lang })}
                 </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <p className="leading-relaxed text-muted-foreground">
                   {t(`landing.features.${key}.desc`, { lng: lang })}
                 </p>
               </div>

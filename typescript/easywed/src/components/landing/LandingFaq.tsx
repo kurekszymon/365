@@ -9,7 +9,7 @@ export function LandingFaq({ lang }: { lang: Lang }) {
   const { t } = useTranslation()
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-6 pb-16 lg:pb-24">
+    <section className="mx-auto w-full max-w-6xl px-6 pb-20 lg:pb-32">
       <h2 className="font-heading text-3xl leading-tight font-semibold text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
         {t("landing.faq.title", { lng: lang })}
       </h2>
@@ -17,12 +17,12 @@ export function LandingFaq({ lang }: { lang: Lang }) {
         {FAQ_ITEMS.map((key) => (
           <div
             key={key}
-            className="grid gap-2 py-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-10"
+            className="grid gap-2 py-7 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-10"
           >
-            <dt className="font-medium">
+            <dt className="text-lg leading-snug font-semibold">
               {t(`landing.faq.${key}.q`, { lng: lang })}
             </dt>
-            <dd className="text-sm leading-relaxed text-muted-foreground">
+            <dd className="max-w-prose leading-relaxed text-muted-foreground">
               {t(`landing.faq.${key}.a`, { lng: lang })}
             </dd>
           </div>
