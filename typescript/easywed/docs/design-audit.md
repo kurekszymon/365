@@ -31,7 +31,7 @@ The landing pages need a **polish**, not a redesign. A full redesign is only wor
 - [x] **Progress bars animate `width`** (10a): `SeatingProgress.tsx:23`, `OnboardingChecklist.tsx:143`. Use a transform. **Done:** both slide with a transform.
 - [x] **No reduced-motion fallback** on the button press movement (27): `button.tsx:8`. **Done:** the press movement only runs when motion is allowed.
 - [x] **Cookie emoji** (30a) in `CookieBanner.tsx`. The justified text went with the banner fix. **Done:** removed.
-- [ ] **Hardcoded shadow colours** (48), move to a token: `Minimap.tsx:126`, `MobileZoomControl.tsx:17`, `ScalePill.tsx:27`, `OnboardingChecklist.tsx:83`, `MobileTabBar.tsx:71`, `SidebarRail.tsx:134`.
+- [x] **Hardcoded shadow colours** (48), move to a token: `Minimap.tsx:126`, `MobileZoomControl.tsx:17`, `ScalePill.tsx:27`, `OnboardingChecklist.tsx:83`, `MobileTabBar.tsx:71`, `SidebarRail.tsx:134`. **Done:** `shadow-float`, `shadow-dock` and `shadow-drawer`.
 - [ ] **SVGs with no label or `aria-hidden`** (33): `GoogleSignInButton.tsx:15`, `HallOutline.tsx:28`, `ShapeEditOverlay.tsx:204`.
 - [x] **Landing buttons are 36px high** (39b); aim for 44px or more, especially on phones. **Done:** `size="lg"` is now 44px; only the landing pages use it. The small header button stays at 28px.
 - [ ] **Stock amber instead of theme colours** (74): `SeatAssignPopover.tsx:102`, `GuestAssignmentPicker.tsx:193`. `FixtureVisual.tsx:84` uses stock slate.

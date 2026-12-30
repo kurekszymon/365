@@ -70,7 +70,7 @@ export const MobileTabBar = () => {
     <>
       <nav
         className={cn(
-          "fixed inset-x-0 bottom-0 z-40 grid rounded-t-3xl border-t bg-background pb-[env(safe-area-inset-bottom)] shadow-[0_-14px_30px_-22px_rgba(40,60,45,0.4)]",
+          "fixed inset-x-0 bottom-0 z-40 grid rounded-t-3xl border-t bg-background pb-[env(safe-area-inset-bottom)] shadow-dock",
           canEdit ? "grid-cols-5" : "grid-cols-4"
         )}
       >

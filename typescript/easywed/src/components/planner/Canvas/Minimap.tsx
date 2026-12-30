@@ -125,7 +125,7 @@ export const Minimap = ({
   return (
     <div
       data-no-pan
-      className="absolute right-4 bottom-4 z-20 rounded-[10px] border bg-card p-1 shadow-[0_8px_20px_-12px_rgba(40,60,45,0.4)]"
+      className="absolute right-4 bottom-4 z-20 rounded-[10px] border bg-card p-1 shadow-float"
       style={{ width: BOX_WIDTH, height: BOX_HEIGHT }}
     >
       <div

@@ -133,7 +133,7 @@ export const SidebarRail = () => {
 
       <div
         className={cn(
-          "absolute top-0 bottom-0 left-full flex w-[400px] flex-col border-r bg-background shadow-[8px_0_24px_-16px_rgba(40,60,45,0.45)]",
+          "absolute top-0 bottom-0 left-full flex w-[400px] flex-col border-r bg-background shadow-drawer",
           // `content-visibility` is transitioned discretely alongside the
           // slide: it flips to `visible` at the start of the open and back to
           // `hidden` only once the close finishes. That gives the old

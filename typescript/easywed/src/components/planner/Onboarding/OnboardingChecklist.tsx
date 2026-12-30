@@ -83,7 +83,7 @@ export const OnboardingChecklist = () => {
     <div
       data-no-pan
       className={cn(
-        "absolute right-3 z-20 w-[17.5rem] max-w-[calc(100%-1.5rem)] animate-in rounded-2xl border bg-card/95 p-3.5 shadow-[0_8px_20px_-12px_rgba(40,60,45,0.4)] duration-300 fade-in slide-in-from-top-2 supports-backdrop-filter:backdrop-blur-sm",
+        "absolute right-3 z-20 w-[17.5rem] max-w-[calc(100%-1.5rem)] animate-in rounded-2xl border bg-card/95 p-3.5 shadow-float duration-300 fade-in slide-in-from-top-2 supports-backdrop-filter:backdrop-blur-sm",
         // Under the canvas toolbar on desktop, which owns top-right; on mobile
         // that toolbar isn't rendered, so the card takes the corner itself.
         isMobile ? "top-3" : "top-14"
