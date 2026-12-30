@@ -1,6 +1,6 @@
 # Splitting easywed and the CRM
 
-Status: **ready to execute, nothing executed yet.** Written 29 December 2026 against `main` at `d488ce8c`, updated 30 December with the production migration list.
+Status: **phases 0 to 3 are done, 1.3.4 is live since 30 December.** Phase 4 (1.4.0) is postponed, decided by Szymon on 30 December; it stays on `easywed/1.4.0-bump-version`. Phase 5 is in progress. Written 29 December 2026 against `main` at `d488ce8c`, updated 30 December with the production migration list.
 
 Goal: `typescript/easywed` goes back to the released `easywed/v1.3.3` without any CRM code. The CRM is developed only in `typescript/easywed-crm`. They are connected later, on purpose, through an API (M11).
 
@@ -71,9 +71,9 @@ Left out on purpose: comment rewording across about 80 files, the `localeDocPath
 
 ### Before handing over
 
-- [ ] **Commit this file.** Until then an agent in a new worktree cannot see it.
-- [ ] Create the archive tag (phase 0). Commands below read from it.
-- [ ] Start Docker before agent C. It was not running on 30 December.
+- [x] **Commit this file.** Until then an agent in a new worktree cannot see it.
+- [x] Create the archive tag (phase 0). Commands below read from it.
+- [x] Start Docker before agent C. It was not running on 30 December.
 
 To start an agent: *"Read `typescript/easywed-crm/docs/easywed-split.md` and do phase 2, agent B. Follow the rules in it."*
 
@@ -135,9 +135,9 @@ Removing first matters: a plain checkout would leave the 103 files that were add
 
 Done when:
 
-- [ ] `git diff --cached --name-status easywed/v1.3.3 -- typescript/easywed` lists only that migration, as `A`
-- [ ] `git diff --cached --name-only -- . ':!typescript/easywed'` is empty
-- [ ] All four checks pass after `pnpm install --frozen-lockfile`; 370 tests
+- [x] `git diff --cached --name-status easywed/v1.3.3 -- typescript/easywed` lists only that migration, as `A`
+- [x] `git diff --cached --name-only -- . ':!typescript/easywed'` is empty
+- [x] All four checks pass after `pnpm install --frozen-lockfile`; 370 tests
 
 Commit: `easywed: restore to v1.3.3, crm continues in easywed-crm`
 
@@ -216,15 +216,15 @@ Szymon then: `supabase db push --dry-run`, which should list exactly `2026082800
 
 One agent, about 10 minutes, any time after phases 0 and 1. Edits only `typescript/easywed-crm/docs`, `typescript/easywed-crm/scripts` and the root `README.md`.
 
-- [ ] `docs/easywed/README.md`: it says v1.3.3 but describes `main` with the CRM. Split it into "easywed today" and "the old CRM, in `archive/easywed-with-crm`"
-- [ ] `docs/easywed/file-map.md`: regenerate with `node scripts/map-easywed.mjs`
-- [ ] `docs/PLAN.md`, "Reused from easywed": point to the archive, for example `git show archive/easywed-with-crm:typescript/easywed/src/lib/money.ts`
-- [ ] `docs/PLAN.md`, "Living next to easywed": the overlap is gone, and so is the rule that easywed is not edited before M11
-- [ ] `docs/tasks/M11-easywed.md`: M11-05 (retire the old menu editor) is done by the restore; M11-01 no longer has to decide about `/crm`
-- [ ] `docs/LOG.md`: the decision and the reason
-- [ ] Root `README.md`: easywed no longer has "a small crm"
+- [x] `docs/easywed/README.md`: it says v1.3.3 but describes `main` with the CRM. Split it into "easywed today" and "the old CRM, in `archive/easywed-with-crm`"
+- [x] `docs/easywed/file-map.md`: regenerate with `node scripts/map-easywed.mjs`
+- [x] `docs/PLAN.md`, "Reused from easywed": point to the archive, for example `git show archive/easywed-with-crm:typescript/easywed/src/lib/money.ts`
+- [x] `docs/PLAN.md`, "Living next to easywed": the overlap is gone, and so is the rule that easywed is not edited before M11
+- [x] `docs/tasks/M11-easywed.md`: M11-05 (retire the old menu editor) is done by the restore; M11-01 no longer has to decide about `/crm`
+- [x] `docs/LOG.md`: the decision and the reason
+- [x] Root `README.md`: easywed no longer has "a small crm"
 
-### Phase 4: 1.4.0
+### Phase 4: 1.4.0 (postponed)
 
 One agent, 10 to 15 minutes, after 1.3.4. Source: `easywed/1.4.0-bump-version` (13 commits; the other 1.4.0 branches are steps towards it, except one old version bump on `origin/easywed/1.4.0-polish-ui`).
 
@@ -244,7 +244,7 @@ Szymon approves each item.
 
 - [ ] Delete merged CRM branches in easywed: `crm-*`, `venue-*`, `tenant-*`, `invites-*`, `menu-*`, `link-weddings-to-venues`, `couple-venue-consent`, `guest-menu-choice`. List them with their last commits first
 - [ ] Check whether hosted Supabase allows logins to return to `https://*.easywed.app/**`. The old docs say it should. Remove it: those addresses will belong to the CRM, a different product with its own login
-- [ ] Remove any test venue addresses from Cloudflare Pages, so they are free for EAS-7
+- [x] Remove any test venue addresses from Cloudflare Pages, so they are free for EAS-7. Checked on 30 December: there are none, only `easywed.app` and `www`
 
 ## How they connect later
 

@@ -127,7 +127,7 @@ const lines = [
 		.sort(([a], [b]) => a.localeCompare(b))
 		.map(([name, users]) => `| \`${name}\` | ${list(users)} |`),
 	"",
-	"Calls whose table name is a variable are not detected: `components/crm/useTenantMenus.ts` writes `menu_packages`, `menu_courses`, `menu_options` and calls `reorder_menu_courses()` / `reorder_menu_options()`; `lib/sync/mutations/shared.ts` updates `tables` and `fixtures`.",
+	"Calls whose table name is a variable are not detected: `lib/sync/mutations/shared.ts` updates `tables` and `fixtures`.",
 	"",
 	"## Folder to folder imports",
 	"",

@@ -85,7 +85,7 @@ key takeways:
 
 ### easywed
 
-wedding seating planner ([easywed.app](https://easywed.app)) for couples and venues: draw the hall to scale, import the guest list, seat everyone. works without an account (localStorage), venues get `<slug>.easywed.app` with a small crm.
+wedding seating planner ([easywed.app](https://easywed.app)) for couples: draw the hall to scale, import the guest list, seat everyone. works without an account (localStorage).
 
 - tanstack start, prerendered to cloudflare pages
 - zustand, optimistic writes synced to supabase (auth, postgres, rls)

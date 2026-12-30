@@ -10,7 +10,7 @@ A venue puts its offer online: halls and dates, menus, extras, hotel rooms. A co
 
 | Topic | Decision |
 |---|---|
-| Relation to easywed | Separate product with its own database. It works without easywed; easywed can plug into it later. **No changes to easywed for now** |
+| Relation to easywed | Separate product with its own database. It works without easywed; easywed can plug into it later. easywed has no CRM code since 1.3.4 ([the split](easywed-split.md)) |
 | Choosing the offer | A step-by-step walkthrough defined by the venue. The couple does it alone and sends a request, or staff do it with them at the venue |
 | Needed to sign | Date, hall, menu package, guest estimate. The rest can wait until the deadlines in the contract |
 | Guests | Numbers by age bracket and diet, optionally per table and seat. Never names |
@@ -213,7 +213,7 @@ The couple can type the first two into the CRM. The third is realistic only from
 - **Any tool can send it.** The couple creates a private link in the CRM; it works for guest numbers of their wedding only and can be switched off.
 - **Names are removed before sending,** on the couple's side. The endpoint rejects unknown fields. Diets and age brackets must be ones the venue has defined; easywed allows free text there, so the couple matches unusual entries before sending ("no nuts, Anna" becomes "nut allergy").
 - **Each send replaces the previous one,** except service providers. They are not on a guest list, so their number stays as entered in the CRM. The CRM shows what changed and the new estimate. The couple confirms before the price moves; after the headcount deadline, staff must accept it too.
-- **easywed already has what is needed:** tables, seat numbers, diets, age groups and dishes.
+- **easywed already has what is needed:** tables, seat numbers, diets and age groups. It does not know dishes, so those are chosen in the CRM.
 
 "Seat 1 at the head table is vegan" can still point to a person. So the couple is told what is sent, and the data is deleted after the wedding is settled.
 
@@ -259,7 +259,7 @@ Starting set, editable by the venue: Nowe zapytanie, Termin wstępnie zarezerwow
 
 One catalogue per season, so 2027 prices never touch a 2026 contract.
 
-- **Menus:** package → course ("choose 5") → dish. Unlike today's easywed, the count is enforced, at the dish deadline rather than at signing. Dishes can have a season.
+- **Menus:** package → course ("choose 5") → dish. Unlike the old CRM in easywed, the count is enforced, at the dish deadline rather than at signing. Dishes can have a season.
 - **Headcount categories,** defined by the venue with a percentage: adult 100, child 3-5 50, under 3 0, service provider 75.
 - **Extras,** each with one pricing rule:
 
@@ -375,7 +375,15 @@ An exclusion constraint on `hall_bookings` (hall and time range, break included)
 
 ### Reused from easywed
 
-Copied, not shared: `lib/money.ts`, the pure parts of `lib/menu.ts`, slug rules from `lib/tenant/host.ts`, and the look of `components/ui`. A one-off script imports a venue's existing menus.
+Copied, not shared: `lib/money.ts`, the pure parts of `lib/menu.ts`, slug rules from `lib/tenant/host.ts`, and the look of `components/ui`.
+
+The first three are no longer in easywed. Read them from the archive tag:
+
+```bash
+git show archive/easywed-with-crm:typescript/easywed/src/lib/money.ts
+```
+
+There are no menus to import: the old menu editor was never released, so no venue has any.
 
 ## Weekday prices and several events a day
 
@@ -422,11 +430,11 @@ Rules:
 
 ## Living next to easywed
 
-The CRM does not depend on easywed, and easywed is not edited before M11.
+The CRM does not depend on easywed, and easywed has no CRM code. Each has its own versions, design and releases, so easywed can change at any time. What waits for M11 is connecting them.
 
 - **Subdomains.** No real venue uses `{venue}.easywed.app` yet, so new venues are simply pointed at the CRM. There is nothing to migrate. Venues should not be set up on the same address in both apps.
-- **Overlap.** easywed keeps its own small `/crm` and menu editor until M11. Until then, CRM venues should not use them, or they will maintain two menus.
-- **M11, only with your go-ahead:** add the modal, allow the CRM as an embedded page in easywed's security headers, update its privacy policy, and decide what happens to the old `/crm`.
+- **No overlap.** easywed's own small `/crm` and menu editor were never released and were removed in the [split](easywed-split.md).
+- **M11, only with your go-ahead:** add the modal, allow the CRM as an embedded page in easywed's security headers, and update its privacy policy.
 
 ## Phases
 
@@ -445,7 +453,7 @@ The work is split into milestones, with every task described in [tasks/](tasks/R
 | M8 | **Contract:** template, PDF, acceptance, confirmation, appendix versions; the couple's start, choices and contract pages | e2e from sending to signed; stored fingerprint matches the file |
 | M9 | **Payments:** schedule, transfers, reminders; the couple's payments page | tests for partial, late, refunded and short-notice cases |
 | M10 | **Before the wedding:** cancellation log, the couple's guests page, guests per table, guest numbers endpoint, kitchen and hotel printouts, settlement | the example ends at 22,303.13; 120 signed, 5 cancel in time and 8 too late: 107 expected, 115 billed; a payload with a name in it is refused |
-| M11 | **easywed:** modal and "send guest numbers" (first change to easywed) | e2e: request and guest numbers sent from easywed appear in the CRM |
+| M11 | **easywed:** modal and "send guest numbers" | e2e: request and guest numbers sent from easywed appear in the CRM |
 
 A pilot venue can start using it after M4, configure weddings with couples after M6 and sign real contracts after M9, provided the lawyer has approved the documents.
 

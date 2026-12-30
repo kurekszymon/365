@@ -1,6 +1,6 @@
 # Project log
 
-What was done, what was decided and why, up to 29 December 2026 (`EAS-14`). [The plan](PLAN.md) says how the product should work now. This file says how it got there, including what was tried and dropped, so nobody proposes it again.
+What was done, what was decided and why, up to 30 December 2026. [The plan](PLAN.md) says how the product should work now. This file says how it got there, including what was tried and dropped, so nobody proposes it again.
 
 Add to it when a pull request changes a decision or drops an approach. The state of each task lives in Linear, not here.
 
@@ -13,7 +13,7 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | Tasks | 142 in 12 milestones; the 40 in M0 to M2 are in Linear |
 | App | an empty home page, the colours and typefaces, a place for all text, buttons and fields, things to choose, and checks on every pull request. No product screens yet |
 | Live | nothing is deployed; nothing was created in Cloudflare or Supabase |
-| easywed | not changed |
+| easywed | 1.3.4 is live, without any CRM code |
 
 ## What was done
 
@@ -31,6 +31,7 @@ Add to it when a pull request changes a decision or drops an approach. The state
 | 28 Dec | `EAS-9` all interface text in one place, in Polish and English | #112 |
 | 28 Dec | `EAS-13` buttons, fields and number steppers | #113, #114, #115 |
 | 28 Dec | `EAS-14` things to choose: short words, rows, large blocks and photos | #117, #118 |
+| 30 Dec | easywed restored to 1.3.3 without the old CRM, then released as 1.3.4 with the general fixes that had been waiting behind it | [the split](easywed-split.md), #121, #124 |
 
 ## Product decisions
 
@@ -39,6 +40,7 @@ The full list is under [Decided](PLAN.md#decided). These are the ones where the 
 | Decision | Why |
 |---|---|
 | Separate product and database, easywed can plug in later | It can be sold to venues whose couples do not use easywed |
+| The old CRM is taken out of easywed, not left there until M11 | It was never released, but it blocked every easywed release from `main`. Apart, each product has its own design and versions. The code stays readable in the tag `archive/easywed-with-crm` |
 | One walkthrough, used by couples at home and by staff in a meeting | Venues sit down with couples and go step by step, so both need the same thing. Building it once keeps them equal |
 | Step types are fixed; a venue can order them, hide them and add questions | A price cannot be calculated from a free-form builder |
 | A request carries choices, never prices | The CRM calculates the price, so nobody can send in a cheaper one |
