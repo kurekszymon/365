@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
     if (typeof window === "undefined") return
 
     const detected =
-      i18n.resolvedLanguage || i18n.language || navigator.language || ""
+      i18n.resolvedLanguage || i18n.language || navigator.language
     throw redirect({
       to: detected.toLowerCase().startsWith("pl") ? "/pl" : "/en",
       replace: true,

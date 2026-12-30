@@ -9,77 +9,37 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as PlRouteImport } from './routes/pl'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as HomeRouteImport } from './routes/home'
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
-import { Route as EnRouteImport } from './routes/en'
-import { Route as AppShellRouteImport } from './routes/app-shell'
-import { Route as AcceptTermsRouteImport } from './routes/accept-terms'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WeddingLocalRouteImport } from './routes/wedding.local'
-import { Route as WeddingIdRouteImport } from './routes/wedding.$id'
-import { Route as PlVenuesRouteImport } from './routes/pl_.venues'
-import { Route as PlTermsRouteImport } from './routes/pl_.terms'
-import { Route as PlPrivacyRouteImport } from './routes/pl_.privacy'
-import { Route as PlChangelogRouteImport } from './routes/pl_.changelog'
-import { Route as InviteTokenRouteImport } from './routes/invite.$token'
-import { Route as EnVenuesRouteImport } from './routes/en_.venues'
-import { Route as EnTermsRouteImport } from './routes/en_.terms'
-import { Route as EnPrivacyRouteImport } from './routes/en_.privacy'
-import { Route as EnChangelogRouteImport } from './routes/en_.changelog'
+import { Route as AcceptTermsRouteImport } from './routes/accept-terms'
+import { Route as AppShellRouteImport } from './routes/app-shell'
+import { Route as EnRouteImport } from './routes/en'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as HomeRouteImport } from './routes/home'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PlRouteImport } from './routes/pl'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
-import { Route as WeddingLocalIndexRouteImport } from './routes/wedding.local/index'
+import { Route as EnChangelogRouteImport } from './routes/en_.changelog'
+import { Route as EnPrivacyRouteImport } from './routes/en_.privacy'
+import { Route as EnTermsRouteImport } from './routes/en_.terms'
+import { Route as EnVenuesRouteImport } from './routes/en_.venues'
+import { Route as InviteTokenRouteImport } from './routes/invite.$token'
+import { Route as PlChangelogRouteImport } from './routes/pl_.changelog'
+import { Route as PlPrivacyRouteImport } from './routes/pl_.privacy'
+import { Route as PlTermsRouteImport } from './routes/pl_.terms'
+import { Route as PlVenuesRouteImport } from './routes/pl_.venues'
+import { Route as WeddingIdRouteImport } from './routes/wedding.$id'
+import { Route as WeddingLocalRouteImport } from './routes/wedding.local'
 import { Route as WeddingIdIndexRouteImport } from './routes/wedding.$id/index'
-import { Route as WeddingLocalPlannerRouteImport } from './routes/wedding.local/planner'
 import { Route as WeddingIdPlannerRouteImport } from './routes/wedding.$id/planner'
+import { Route as WeddingLocalIndexRouteImport } from './routes/wedding.local/index'
+import { Route as WeddingLocalPlannerRouteImport } from './routes/wedding.local/planner'
 
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlRoute = PlRouteImport.update({
-  id: '/pl',
-  path: '/pl',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HomeRoute = HomeRouteImport.update({
-  id: '/home',
-  path: '/home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnRoute = EnRouteImport.update({
-  id: '/en',
-  path: '/en',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppShellRoute = AppShellRouteImport.update({
-  id: '/app-shell',
-  path: '/app-shell',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AcceptTermsRoute = AcceptTermsRouteImport.update({
@@ -87,64 +47,49 @@ const AcceptTermsRoute = AcceptTermsRouteImport.update({
   path: '/accept-terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AppShellRoute = AppShellRouteImport.update({
+  id: '/app-shell',
+  path: '/app-shell',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WeddingLocalRoute = WeddingLocalRouteImport.update({
-  id: '/wedding/local',
-  path: '/wedding/local',
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WeddingIdRoute = WeddingIdRouteImport.update({
-  id: '/wedding/$id',
-  path: '/wedding/$id',
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlVenuesRoute = PlVenuesRouteImport.update({
-  id: '/pl_/venues',
-  path: '/pl/venues',
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlTermsRoute = PlTermsRouteImport.update({
-  id: '/pl_/terms',
-  path: '/pl/terms',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlPrivacyRoute = PlPrivacyRouteImport.update({
-  id: '/pl_/privacy',
-  path: '/pl/privacy',
+const PlRoute = PlRouteImport.update({
+  id: '/pl',
+  path: '/pl',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlChangelogRoute = PlChangelogRouteImport.update({
-  id: '/pl_/changelog',
-  path: '/pl/changelog',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InviteTokenRoute = InviteTokenRouteImport.update({
-  id: '/invite/$token',
-  path: '/invite/$token',
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EnVenuesRoute = EnVenuesRouteImport.update({
-  id: '/en_/venues',
-  path: '/en/venues',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnTermsRoute = EnTermsRouteImport.update({
-  id: '/en_/terms',
-  path: '/en/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnPrivacyRoute = EnPrivacyRouteImport.update({
-  id: '/en_/privacy',
-  path: '/en/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnChangelogRoute = EnChangelogRouteImport.update({
-  id: '/en_/changelog',
-  path: '/en/changelog',
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -152,25 +97,80 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WeddingLocalIndexRoute = WeddingLocalIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => WeddingLocalRoute,
+const EnChangelogRoute = EnChangelogRouteImport.update({
+  id: '/en_/changelog',
+  path: '/en/changelog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnPrivacyRoute = EnPrivacyRouteImport.update({
+  id: '/en_/privacy',
+  path: '/en/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnTermsRoute = EnTermsRouteImport.update({
+  id: '/en_/terms',
+  path: '/en/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnVenuesRoute = EnVenuesRouteImport.update({
+  id: '/en_/venues',
+  path: '/en/venues',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlChangelogRoute = PlChangelogRouteImport.update({
+  id: '/pl_/changelog',
+  path: '/pl/changelog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlPrivacyRoute = PlPrivacyRouteImport.update({
+  id: '/pl_/privacy',
+  path: '/pl/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlTermsRoute = PlTermsRouteImport.update({
+  id: '/pl_/terms',
+  path: '/pl/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlVenuesRoute = PlVenuesRouteImport.update({
+  id: '/pl_/venues',
+  path: '/pl/venues',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeddingIdRoute = WeddingIdRouteImport.update({
+  id: '/wedding/$id',
+  path: '/wedding/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeddingLocalRoute = WeddingLocalRouteImport.update({
+  id: '/wedding/local',
+  path: '/wedding/local',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const WeddingIdIndexRoute = WeddingIdIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => WeddingIdRoute,
 } as any)
-const WeddingLocalPlannerRoute = WeddingLocalPlannerRouteImport.update({
-  id: '/planner',
-  path: '/planner',
-  getParentRoute: () => WeddingLocalRoute,
-} as any)
 const WeddingIdPlannerRoute = WeddingIdPlannerRouteImport.update({
   id: '/planner',
   path: '/planner',
   getParentRoute: () => WeddingIdRoute,
+} as any)
+const WeddingLocalIndexRoute = WeddingLocalIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WeddingLocalRoute,
+} as any)
+const WeddingLocalPlannerRoute = WeddingLocalPlannerRouteImport.update({
+  id: '/planner',
+  path: '/planner',
+  getParentRoute: () => WeddingLocalRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -375,67 +375,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pl': {
-      id: '/pl'
-      path: '/pl'
-      fullPath: '/pl'
-      preLoaderRoute: typeof PlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/home': {
-      id: '/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof HomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/forgot-password': {
-      id: '/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof ForgotPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en': {
-      id: '/en'
-      path: '/en'
-      fullPath: '/en'
-      preLoaderRoute: typeof EnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app-shell': {
-      id: '/app-shell'
-      path: '/app-shell'
-      fullPath: '/app-shell'
-      preLoaderRoute: typeof AppShellRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/accept-terms': {
@@ -445,88 +389,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AcceptTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/app-shell': {
+      id: '/app-shell'
+      path: '/app-shell'
+      fullPath: '/app-shell'
+      preLoaderRoute: typeof AppShellRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wedding/local': {
-      id: '/wedding/local'
-      path: '/wedding/local'
-      fullPath: '/wedding/local'
-      preLoaderRoute: typeof WeddingLocalRouteImport
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wedding/$id': {
-      id: '/wedding/$id'
-      path: '/wedding/$id'
-      fullPath: '/wedding/$id'
-      preLoaderRoute: typeof WeddingIdRouteImport
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pl_/venues': {
-      id: '/pl_/venues'
-      path: '/pl/venues'
-      fullPath: '/pl/venues'
-      preLoaderRoute: typeof PlVenuesRouteImport
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pl_/terms': {
-      id: '/pl_/terms'
-      path: '/pl/terms'
-      fullPath: '/pl/terms'
-      preLoaderRoute: typeof PlTermsRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pl_/privacy': {
-      id: '/pl_/privacy'
-      path: '/pl/privacy'
-      fullPath: '/pl/privacy'
-      preLoaderRoute: typeof PlPrivacyRouteImport
+    '/pl': {
+      id: '/pl'
+      path: '/pl'
+      fullPath: '/pl'
+      preLoaderRoute: typeof PlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pl_/changelog': {
-      id: '/pl_/changelog'
-      path: '/pl/changelog'
-      fullPath: '/pl/changelog'
-      preLoaderRoute: typeof PlChangelogRouteImport
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/invite/$token': {
-      id: '/invite/$token'
-      path: '/invite/$token'
-      fullPath: '/invite/$token'
-      preLoaderRoute: typeof InviteTokenRouteImport
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/en_/venues': {
-      id: '/en_/venues'
-      path: '/en/venues'
-      fullPath: '/en/venues'
-      preLoaderRoute: typeof EnVenuesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en_/terms': {
-      id: '/en_/terms'
-      path: '/en/terms'
-      fullPath: '/en/terms'
-      preLoaderRoute: typeof EnTermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en_/privacy': {
-      id: '/en_/privacy'
-      path: '/en/privacy'
-      fullPath: '/en/privacy'
-      preLoaderRoute: typeof EnPrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en_/changelog': {
-      id: '/en_/changelog'
-      path: '/en/changelog'
-      fullPath: '/en/changelog'
-      preLoaderRoute: typeof EnChangelogRouteImport
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback': {
@@ -536,12 +459,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wedding/local/': {
-      id: '/wedding/local/'
-      path: '/'
-      fullPath: '/wedding/local/'
-      preLoaderRoute: typeof WeddingLocalIndexRouteImport
-      parentRoute: typeof WeddingLocalRoute
+    '/en_/changelog': {
+      id: '/en_/changelog'
+      path: '/en/changelog'
+      fullPath: '/en/changelog'
+      preLoaderRoute: typeof EnChangelogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/privacy': {
+      id: '/en_/privacy'
+      path: '/en/privacy'
+      fullPath: '/en/privacy'
+      preLoaderRoute: typeof EnPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/terms': {
+      id: '/en_/terms'
+      path: '/en/terms'
+      fullPath: '/en/terms'
+      preLoaderRoute: typeof EnTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/venues': {
+      id: '/en_/venues'
+      path: '/en/venues'
+      fullPath: '/en/venues'
+      preLoaderRoute: typeof EnVenuesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl_/changelog': {
+      id: '/pl_/changelog'
+      path: '/pl/changelog'
+      fullPath: '/pl/changelog'
+      preLoaderRoute: typeof PlChangelogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl_/privacy': {
+      id: '/pl_/privacy'
+      path: '/pl/privacy'
+      fullPath: '/pl/privacy'
+      preLoaderRoute: typeof PlPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl_/terms': {
+      id: '/pl_/terms'
+      path: '/pl/terms'
+      fullPath: '/pl/terms'
+      preLoaderRoute: typeof PlTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl_/venues': {
+      id: '/pl_/venues'
+      path: '/pl/venues'
+      fullPath: '/pl/venues'
+      preLoaderRoute: typeof PlVenuesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wedding/$id': {
+      id: '/wedding/$id'
+      path: '/wedding/$id'
+      fullPath: '/wedding/$id'
+      preLoaderRoute: typeof WeddingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wedding/local': {
+      id: '/wedding/local'
+      path: '/wedding/local'
+      fullPath: '/wedding/local'
+      preLoaderRoute: typeof WeddingLocalRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/wedding/$id/': {
       id: '/wedding/$id/'
@@ -550,19 +543,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeddingIdIndexRouteImport
       parentRoute: typeof WeddingIdRoute
     }
-    '/wedding/local/planner': {
-      id: '/wedding/local/planner'
-      path: '/planner'
-      fullPath: '/wedding/local/planner'
-      preLoaderRoute: typeof WeddingLocalPlannerRouteImport
-      parentRoute: typeof WeddingLocalRoute
-    }
     '/wedding/$id/planner': {
       id: '/wedding/$id/planner'
       path: '/planner'
       fullPath: '/wedding/$id/planner'
       preLoaderRoute: typeof WeddingIdPlannerRouteImport
       parentRoute: typeof WeddingIdRoute
+    }
+    '/wedding/local/': {
+      id: '/wedding/local/'
+      path: '/'
+      fullPath: '/wedding/local/'
+      preLoaderRoute: typeof WeddingLocalIndexRouteImport
+      parentRoute: typeof WeddingLocalRoute
+    }
+    '/wedding/local/planner': {
+      id: '/wedding/local/planner'
+      path: '/planner'
+      fullPath: '/wedding/local/planner'
+      preLoaderRoute: typeof WeddingLocalPlannerRouteImport
+      parentRoute: typeof WeddingLocalRoute
     }
   }
 }
