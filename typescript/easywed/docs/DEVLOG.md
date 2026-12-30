@@ -2,6 +2,22 @@
 
 <!-- wrangler picks up HEAD by default, running `git rev-parse --short HEAD` gives last commit hash for DEPLOY MARKING -->
 
+### 30.12
+
+- easywed is back at the 1.3.3 code, without the crm. venues, menus and the tenant tables never shipped, they only lived on `main` - the crm continues in `../easywed-crm`, the old one is readable at the `archive/easywed-with-crm` tag. `20260816000001` stays although 1.3.3 didn't have it, because production does
+- 1.3.4: the general fixes that were stuck on `main` behind the crm, below
+- `replace_planner_layout` writes `tables.seats`. the app always sent the seat overrides, the insert left the column out, so seats moved in guest mode reset when the plan went into an account. new migration `20261230000001`, tested against a real database
+- `"owners create invites"` pins `claimed_at`, `claimed_by`, `expires_at` and `token`. an owner could hand-write an invitation that somebody had supposedly accepted, or one that never expired. `20260828000001`
+- marketing pages build to `pl.html` instead of `pl/index.html`. pages derives the trailing slash from the filename, so `/pl` was a 308 to `/pl/` while the canonicals and the whole sitemap said `/pl`
+- `sanitizeNextPath` checks what the browser will resolve, not what the string looks like - `/\evil.example` and `/<tab>/evil.example` both start with a single slash and both leave the site
+- wedding list: a request that never completes rejects instead of returning an error, and nothing caught it - offline meant loading forever. older reads are aborted too, so a slow one can't overwrite a retry
+- invite errors go through i18n: `P0001` is a bad or expired link, anything else says check the connection. it used to print the raw english message
+- missing `assistant.tool.label.table_custom` in both languages
+- one `getInitials` instead of two, the planner's copy cut emoji in half
+- branded password reset email. `config.toml` only covers local, the hosted project needs the template pasted into the dashboard
+- vite 8, plugin-react 6
+- readme that describes the app rather than the starter template
+
 ### 16.10
 
 - 1.3.3: a lone hall has no drag handle. the label chip only becomes the `useDraggable` handle (grip icon, `cursor-grab`, listeners) when `halls.length > 1` - with one hall there's nothing to arrange it against. the chip is still the settings button either way

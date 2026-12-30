@@ -1,0 +1,8 @@
+{
+  "title": "Miejsca zostają tam, gdzie je ustawisz",
+  "summary": "Kilka poprawek - najważniejsza dla tych, którzy zaczęli planować bez konta.",
+  "i1": "Jeśli planujesz bez konta i poprzesuwasz miejsca przy stole, po przeniesieniu planu na konto zostaną tak, jak je ustawisz. Do tej pory wracały do domyślnego układu.",
+  "i2": "Gdy zabraknie internetu, lista wesel powie, że nie udało się jej wczytać, i pozwoli spróbować jeszcze raz. Wcześniej potrafiła wczytywać się bez końca.",
+  "i3": "Gdy link z zaproszeniem nie zadziała, przeczytasz co się stało: czy zaproszenie wygasło i trzeba poprosić o nowe, czy wystarczy sprawdzić połączenie i odświeżyć stronę.",
+  "i4": "Asystent umie już nazwać stół o własnym kształcie, kiedy pisze, co zmienił w planie."
+}

@@ -613,6 +613,7 @@
 
   "invite.claiming": "Dołączanie do wesela…",
   "invite.invalid": "To zaproszenie jest nieprawidłowe lub wygasło. Poproś osobę, która Cię zaprosiła, o nowy link.",
+  "invite.failed": "Nie udało się dołączyć do wesela. Sprawdź połączenie i odśwież stronę.",
 
   "wedding": "Wesele",
   "wedding.rename": "Zmień nazwę wesela",
@@ -1003,6 +1004,7 @@
   "assistant.tool.label.named": "„{{name}}”",
   "assistant.tool.label.table_round": "okrągły stół",
   "assistant.tool.label.table_rectangular": "prostokątny stół",
+  "assistant.tool.label.table_custom": "stół o własnym kształcie",
   "assistant.tool.label.fixture_rectangle": "prostokątny element",
   "assistant.tool.label.fixture_circle": "okrągły element",
   "assistant.tool.label.fixture_rounded": "zaokrąglony element",

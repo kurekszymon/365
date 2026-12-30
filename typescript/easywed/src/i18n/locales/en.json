@@ -612,6 +612,7 @@
 
   "invite.claiming": "Joining wedding…",
   "invite.invalid": "This invitation is invalid or expired. Ask whoever invited you for a new link.",
+  "invite.failed": "Could not join the wedding. Check your connection and reload the page.",
 
   "wedding": "Wedding",
   "wedding.rename": "Rename wedding",
@@ -984,6 +985,7 @@
   "assistant.tool.label.named": "\"{{name}}\"",
   "assistant.tool.label.table_round": "the round table",
   "assistant.tool.label.table_rectangular": "the rectangular table",
+  "assistant.tool.label.table_custom": "the custom-shaped table",
   "assistant.tool.label.fixture_rectangle": "the rectangular room element",
   "assistant.tool.label.fixture_circle": "the circle room element",
   "assistant.tool.label.fixture_rounded": "the rounded room element",

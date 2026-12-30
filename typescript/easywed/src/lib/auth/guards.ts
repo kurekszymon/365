@@ -2,10 +2,34 @@ import { redirect } from "@tanstack/react-router"
 import { useAuthStore } from "@/stores/auth.store"
 import { useProfileStore } from "@/stores/profile.store"
 
+/**
+ * A `?next=` value, reduced to something that can only ever be a path here.
+ *
+ * The single chokepoint for attacker-controllable navigation targets, so it
+ * validates what the *browser* will see rather than what the string looks like:
+ *
+ *   - tab, newline and carriage return are stripped from anywhere in a URL
+ *     before it is parsed, so "/\tevil.example" is not the path it resembles;
+ *   - a backslash in the authority position is normalised to a slash, so
+ *     "/\evil.example" resolves as "//evil.example" - protocol-relative, i.e.
+ *     somebody else's origin, on this browser's current scheme.
+ *
+ * Every consumer today feeds the router, which builds against the current
+ * origin. So the second rule is hardening rather than a live hole - and the
+ * reason to keep it here is that this is the function the next cross-origin
+ * caller will reasonably trust.
+ */
 export const sanitizeNextPath = (next: unknown): string | undefined => {
   if (typeof next !== "string") return undefined
-  if (!next.startsWith("/") || next.startsWith("//")) return undefined
-  return next
+
+  // Normalise to what a browser would resolve, then validate *that* - the
+  // stripped value is also what gets returned, so no consumer re-introduces
+  // the characters this just decided about.
+  const path = next.replace(/[\t\n\r]/g, "")
+
+  if (!path.startsWith("/") || /^\/[/\\]/.test(path)) return undefined
+
+  return path
 }
 
 export const requireAuth = (nextPath: string) => {
