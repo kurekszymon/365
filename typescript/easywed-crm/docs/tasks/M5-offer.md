@@ -164,6 +164,8 @@ Done when:
 
 `P2` `data` · Size S · After [M5-02](M5-offer.md#m5-02-menus-and-dishes)
 
+**Not needed any more:** easywed's menu editor was never released, so there are no menus to import. Kept until you confirm dropping it.
+
 A one-off script that only reads from easywed. easywed itself is not changed.
 
 Done when:

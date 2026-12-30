@@ -18,11 +18,11 @@ easywed can send requests and guest numbers to the CRM.
 
 `P0` `decision` · Size S · After [M10-11](M10-before-the-wedding.md#m10-11-test-from-signing-to-settlement)
 
-Until now easywed was not to be touched. This needs a clear yes.
+easywed is developed on its own and knows nothing about the CRM. Connecting them needs a clear yes.
 
 Done when:
 
-- [ ] Decided, together with what happens to the old `/crm` in easywed
+- [ ] Decided. The old `/crm` is not part of it any more: it was removed on 30 December 2026
 
 Plan: [Living next to easywed](../PLAN.md#living-next-to-easywed)
 
@@ -68,11 +68,11 @@ Done when:
 
 `P1` `ui` · Size M · After [M11-02](M11-easywed.md#m11-02-walkthrough-in-a-window)
 
-So that a venue does not keep two menus.
+**Already done** by [the split](../easywed-split.md) on 30 December 2026. The editor was never released, so there were no menus to move and nobody to inform.
 
 Done when:
 
-- [ ] Menus are moved or their owners informed
-- [ ] Nothing disappears without notice
+- [x] Menus are moved or their owners informed
+- [x] Nothing disappears without notice
 
 Plan: [Living next to easywed](../PLAN.md#living-next-to-easywed)
