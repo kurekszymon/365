@@ -7,6 +7,7 @@
     "dev": "vite dev --port 3000",
     "build": "vite build",
     "deploy:pages": "pnpm run release:check && pnpm run legal:check && pnpm typecheck && pnpm test && pnpm run build && pnpm dlx wrangler pages deploy .output/public",
+    "postdeploy:pages": "node scripts/print-tag-command.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "legal:check": "node scripts/check-legal-placeholders.mjs",

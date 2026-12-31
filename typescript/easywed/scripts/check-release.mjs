@@ -15,7 +15,8 @@
 // manual item has to be confirmed by hand - deliberately interactive, so a
 // deploy never happens without someone reading the list.
 //
-// Wired into `deploy:pages`, run from the package root like `legal:check`.
+// Wired into `deploy:pages`, run from the package root like `legal:check`. The
+// command for the tag is printed at the end of it, by `print-tag-command.mjs`.
 
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
@@ -422,8 +423,3 @@ for (const item of checklist) {
 rl.close()
 
 console.log(`\nRelease ${version} checked.`)
-if (!redeploy) {
-  console.log(
-    `After the deploy succeeds, tag it:\n\n  git tag -a ${tag} -m "easywed v${version}"\n`
-  )
-}

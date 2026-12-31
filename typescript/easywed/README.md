@@ -55,16 +55,16 @@ VITE_PUBLIC_POSTHOG_HOST=
 
 ## Scripts
 
-| Command                  | What                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------------ |
-| `pnpm dev`               | dev server on port 3000                                                              |
-| `pnpm build` / `preview` | production build to `.output/public`                                                 |
-| `pnpm test [file]`       | Vitest (`pnpm dlx vitest` for watch mode)                                            |
-| `pnpm typecheck`         | `tsc --noEmit`                                                                       |
-| `pnpm lint` / `format`   | ESLint / Prettier                                                                    |
-| `pnpm legal:check`       | fails while `src/lib/legal/config.ts` has placeholders or `launchReviewed: false`    |
-| `pnpm release:check`     | checks version, release notes, date and tags, then asks a manual checklist           |
-| `pnpm deploy:pages`      | `release:check` → `legal:check` → typecheck → test → build → `wrangler pages deploy` |
+| Command                  | What                                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`               | dev server on port 3000                                                                                       |
+| `pnpm build` / `preview` | production build to `.output/public`                                                                          |
+| `pnpm test [file]`       | Vitest (`pnpm dlx vitest` for watch mode)                                                                     |
+| `pnpm typecheck`         | `tsc --noEmit`                                                                                                |
+| `pnpm lint` / `format`   | ESLint / Prettier                                                                                             |
+| `pnpm legal:check`       | fails while `src/lib/legal/config.ts` has placeholders or `launchReviewed: false`                             |
+| `pnpm release:check`     | checks version, release notes, date and tags, then asks a manual checklist                                    |
+| `pnpm deploy:pages`      | `release:check` → `legal:check` → typecheck → test → build → `wrangler pages deploy` → prints the tag command |
 
 `supabase db reset` re-applies every migration and is the fast loop while you edit one. Once a migration is pushed to remote, never edit it; add a new one instead.
 
