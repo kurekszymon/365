@@ -7,21 +7,21 @@
   "private": true,
   "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0",
   "dependencies": {
-    "@remotion/cli": "4.0.502",
-    "@remotion/google-fonts": "4.0.502",
-    "@remotion/tailwind-v4": "4.0.502",
-    "@remotion/transitions": "4.0.502",
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/tailwind-v4": "4.0.551",
+    "@remotion/transitions": "4.0.551",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "remotion": "4.0.502",
+    "remotion": "4.0.551",
     "tailwindcss": "4.0.0"
   },
   "devDependencies": {
-    "@remotion/eslint-config-flat": "4.0.502",
+    "@remotion/eslint-config-flat": "4.0.551",
     "@types/node": "26.1.2",
     "@types/react": "19.2.7",
     "@types/web": "0.0.166",
-    "eslint": "9.19.0",
+    "eslint": "9.39.5",
     "prettier": "3.8.1",
     "typescript": "5.9.3"
   },

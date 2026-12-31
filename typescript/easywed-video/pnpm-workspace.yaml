@@ -1,2 +1,6 @@
 allowBuilds:
   esbuild: true
+overrides:
+  # @remotion/renderer pins ws 8.23.0 exactly; the fixes are in 8.23.4.
+  # Drop once Remotion ships a patched ws.
+  ws: ^8.23.4
