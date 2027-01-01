@@ -184,6 +184,8 @@ describe("legal dates", () => {
     expect(check("2027-01-16")).toEqual([])
     expect(check("2027-01-15")).toHaveLength(1)
     expect(check(undefined)).toHaveLength(1)
+    expect(check("2027-01-01")[0].canOverride).toBe(true)
+    expect(check(undefined)[0].canOverride).toBe(false)
   })
 
   it("wants a changed policy dated the day it goes live", () => {
@@ -191,6 +193,7 @@ describe("legal dates", () => {
       legalDateProblems(before, { ...before, privacyUpdated }, "2027-01-01")
     expect(check("2027-01-01")).toEqual([])
     expect(check("2026-12-31")).toHaveLength(1)
+    expect(check("2026-12-31")[0].canOverride).toBe(false)
   })
 
   it("leaves dates alone that an earlier release already published", () => {

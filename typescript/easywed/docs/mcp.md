@@ -86,7 +86,7 @@ The connector is then at `http://localhost:8787`. Without `--local-upstream` the
 The connector goes live with release 1.4.0, without waiting for the new terms to start applying. The site announces it as soon as the pages are deployed, so do steps 3 to 7 in one sitting.
 
 1. Have a lawyer read the terms, the privacy policy, the email and the questions below.
-2. Merge `main`. On the day of the release, set the date of `v1.4` in `releases.ts` and `privacyUpdated` to that day. `termsEffective` still has to be at least 15 days later, because § 16 ust. 3 gives people 14 days and `release:check` holds to it. Then read `src/lib/legal/config.ts` and set `launchReviewed` to `true`.
+2. Merge `main`. On the day of the release, set the date of `v1.4` in `releases.ts` and `privacyUpdated` to that day. `termsEffective` still has to be at least 15 days later, because § 16 ust. 3 gives people 14 days and `release:check` asks before it lets you publish sooner. Then read `src/lib/legal/config.ts` and set `launchReviewed` to `true`.
 3. Add `/oauth/` to the URL blocklist for session replay in PostHog.
 4. `supabase db push`. Then `pnpm dlx wrangler secret put SUPABASE_KEY -c mcp/wrangler.jsonc` and `pnpm run mcp:deploy`. The custom domain `mcp.easywed.app` is created by the deploy.
 5. Check that the Auth version is at least v2.198.0. In the Supabase dashboard, check that the site URL is `https://easywed.app`, set the OAuth authorization path to `/oauth/consent`, then enable the OAuth server and dynamic client registration.

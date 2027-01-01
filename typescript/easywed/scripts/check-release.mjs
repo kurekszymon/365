@@ -20,6 +20,7 @@
 
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
+import { emitKeypressEvents } from "node:readline"
 import readline from "node:readline/promises"
 import {
   compareSemver,
@@ -46,6 +47,9 @@ const LEGAL_DIR = "src/lib/legal"
 const TAG_PREFIX = "easywed/v"
 
 const errors = []
+// Problems the person deploying may decide to accept. Asked about one by one,
+// once nothing else stands in the way.
+const decisions = []
 const warnings = []
 
 const git = (...args) =>
@@ -325,7 +329,10 @@ if (previousTag) {
     parseLegalDates(fs.readFileSync(legalConfig, "utf8")),
     latest.date
   )
-  for (const problem of problems) errors.push(`${legalConfig}  ${problem}`)
+  for (const { message, canOverride } of problems) {
+    const list = canOverride ? decisions : errors
+    list.push(`${legalConfig}  ${message}`)
+  }
 }
 
 // 4b. Not checks themselves - what changed since previousTag decides which
@@ -406,7 +413,8 @@ const checklist = [
         `Ran \`supabase db push\` - the ${newMigrations.length} new migration(s) above are on remote`,
       ]
     : []),
-  ...(legalChanged
+  // Publishing the terms early was already decided above.
+  ...(legalChanged && !decisions.length
     ? [
         "Legal config changed - if the terms changed, the notice email (docs/terms-change-email.md) goes out today",
       ]
@@ -422,6 +430,30 @@ if (!process.stdin.isTTY) {
   fail(
     "the manual checklist needs a terminal to confirm - run it interactively"
   )
+}
+
+/** Enter continues, Esc or Ctrl+C stops. Any other key is ignored. */
+const confirmKey = () =>
+  new Promise((resolve) => {
+    const { stdin } = process
+    const onKey = (_, key) => {
+      const isStop = key.name === "escape" || (key.ctrl && key.name === "c")
+      if (!isStop && key.name !== "return" && key.name !== "enter") return
+      stdin.off("keypress", onKey)
+      stdin.setRawMode(false)
+      stdin.pause()
+      resolve(!isStop)
+    }
+    emitKeypressEvents(stdin)
+    stdin.setRawMode(true)
+    stdin.on("keypress", onKey)
+    stdin.resume()
+  })
+
+for (const decision of decisions) {
+  console.warn(`\n  problem  ${decision}`)
+  console.log("\nAre you sure you want to continue? Enter = yes, Esc = no")
+  if (!(await confirmKey())) fail("stopped by you")
 }
 
 console.log("\nConfirm each item (y to continue, anything else aborts):\n")

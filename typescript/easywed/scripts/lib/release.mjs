@@ -182,6 +182,9 @@ export function parseLegalDates(source) {
 /**
  * What is wrong with the legal dates of a release that changes them. Dates
  * that didn't move since the previous release are not this release's problem.
+ *
+ * `canOverride` marks the notice period, which is the owner's call to make. A
+ * date that is missing or out of step with the release is simply a mistake.
  */
 export function legalDateProblems(previous, current, releaseDate) {
   const problems = []
@@ -190,9 +193,10 @@ export function legalDateProblems(previous, current, releaseDate) {
     const earliest = new Date(`${releaseDate}T00:00:00Z`)
     earliest.setUTCDate(earliest.getUTCDate() + TERMS_NOTICE_DAYS)
     if (!(current.termsEffective >= utcIsoDate(earliest))) {
-      problems.push(
-        `termsEffective is ${current.termsEffective}, but terms published on ${releaseDate} can't bind before ${utcIsoDate(earliest)} (§ 16 ust. 3)`
-      )
+      problems.push({
+        message: `termsEffective is ${current.termsEffective}, but terms published on ${releaseDate} can't bind before ${utcIsoDate(earliest)} (§ 16 ust. 3)`,
+        canOverride: current.termsEffective !== undefined,
+      })
     }
   }
 
@@ -200,9 +204,10 @@ export function legalDateProblems(previous, current, releaseDate) {
     current.privacyUpdated !== previous.privacyUpdated &&
     current.privacyUpdated !== releaseDate
   ) {
-    problems.push(
-      `privacyUpdated is ${current.privacyUpdated}, but the new policy goes live with this release on ${releaseDate}`
-    )
+    problems.push({
+      message: `privacyUpdated is ${current.privacyUpdated}, but the new policy goes live with this release on ${releaseDate}`,
+      canOverride: false,
+    })
   }
 
   return problems
