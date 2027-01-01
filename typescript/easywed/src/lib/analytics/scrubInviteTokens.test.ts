@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import {
   redactAuthCredential,
+  redactAuthorizationId,
   redactInviteToken,
   scrubInviteTokens,
 } from "./scrubInviteTokens"
@@ -22,6 +23,24 @@ const scrub = (input: CaptureResult): CaptureResult => {
   if (!result) throw new Error("expected an event back")
   return result
 }
+
+describe("redactAuthorizationId", () => {
+  it.each([
+    [
+      "https://easywed.app/oauth/consent?authorization_id=abc123&x=1",
+      "https://easywed.app/oauth/consent?authorization_id=<redacted>&x=1",
+    ],
+    ["/oauth/authorize/abc123", "/oauth/authorize/<redacted>"],
+    [
+      "/login?next=%2Foauth%2Fauthorize%2Fabc123",
+      "/login?next=%2Foauth%2Fauthorize%2F<redacted>",
+    ],
+  ])("redacts %s", (input, expected) => {
+    expect(redactAuthorizationId(input)).toBe(expected)
+    const scrubbed = scrub(event({ properties: { $current_url: input } }))
+    expect(scrubbed.properties.$current_url).toBe(expected)
+  })
+})
 
 describe("redactInviteToken", () => {
   it("replaces the token segment of an absolute claim URL", () => {

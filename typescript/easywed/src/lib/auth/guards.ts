@@ -74,6 +74,10 @@ const TERMS_EXEMPT_PATHS = [
   "/reset-password",
   "/auth/callback",
   "/accept-terms",
+  // Only forwards to /oauth/authorize/<id>, which is guarded. It has to get that
+  // far: the id arrives as a query parameter, and the redirect below keeps just
+  // the path.
+  "/oauth/consent",
 ]
 
 const isTermsExempt = (pathname: string): boolean =>

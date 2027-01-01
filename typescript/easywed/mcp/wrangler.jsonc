@@ -1,0 +1,19 @@
+// The AI connector. Deployed on its own, separately from the Pages site:
+// `pnpm run mcp:deploy`. See docs/mcp.md.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "easywed-mcp",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "mcp.easywed.app", "custom_domain": true }],
+  "workers_dev": false,
+  // Request logs would record nothing but paths and statuses, and the tools
+  // never log arguments - they are full of guests' names.
+  "observability": { "enabled": true },
+  "vars": {
+    "APP_URL": "https://easywed.app",
+    "SUPABASE_URL": "https://iteuwqbqrulwdwyjohtx.supabase.co",
+  },
+  // SUPABASE_KEY (the publishable key the site already ships) is set with
+  // `wrangler secret put`, so that this file never needs to change with it.
+}

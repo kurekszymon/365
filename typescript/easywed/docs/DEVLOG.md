@@ -7,6 +7,12 @@
 - the glow on a selected table shows again, `shadow-sm` was overriding it
 - a selected table sits above the hall label, which used to cover its buttons on a phone
 - retyping a table's capacity from 4 to 12 no longer unseats people on the way through "1", it applies when you leave the field
+- ai connector, not launched: an mcp server in `mcp/` so a couple can plan from claude or chatgpt. saves guests, tables, rules about who sits with whom, and seating that the database checks before it takes it. `docs/mcp.md` has the whole thing and the launch checklist
+- an assistant's token can only call `agent_*` functions, `restrict_oauth_clients` runs before every postgrest request. supabase scopes don't limit anything in the database
+- supabase auth before v2.198.0 let an assistant's token change the password. production is on v2.201.0, where it's a 403. the oauth server stays off until the privacy policy is rewritten anyway
+- assistants never get diets or notes, and can only set standard, vegetarian or vegan
+- the planner reloads when you come back to the tab. skipped while something is open or still saving
+- `/oauth/authorize` reads the request once: two reads at the same time race to claim it and the loser gets a 404
 
 ### 30.12
 

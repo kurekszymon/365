@@ -8,6 +8,8 @@
     "build": "vite build",
     "deploy:pages": "pnpm run release:check && pnpm run legal:check && pnpm typecheck && pnpm test && pnpm run build && pnpm dlx wrangler pages deploy .output/public",
     "postdeploy:pages": "node scripts/print-tag-command.mjs",
+    "mcp:dev": "pnpm dlx wrangler dev -c mcp/wrangler.jsonc",
+    "mcp:deploy": "pnpm typecheck && pnpm test && pnpm dlx wrangler deploy -c mcp/wrangler.jsonc",
     "preview": "vite preview",
     "test": "vitest run",
     "legal:check": "node scripts/check-legal-placeholders.mjs",
@@ -21,6 +23,7 @@
     "@dnd-kit/core": "^6.3.1",
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource/playfair-display": "^5.3.1",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@posthog/react": "^1.11.3",
     "@supabase/supabase-js": "^2.121.0",
     "@tailwindcss/vite": "^4.3.5",
@@ -52,6 +55,7 @@
     "vaul": "^1.1.2",
     "vite-tsconfig-paths": "^5.1.4",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "^4.6.7",
     "zustand": "^5.1.1"
   },
   "devDependencies": {

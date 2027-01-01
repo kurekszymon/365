@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest"
-import { run } from "./shared"
+import { getWriteActivity, run } from "./shared"
 import { LOCAL_WEDDING_ID } from "@/lib/localWedding"
 import { useGlobalStore } from "@/stores/global.store"
 
@@ -34,6 +34,20 @@ describe("run", () => {
 
     await expect(run("test", query)).resolves.toBe(true)
     expect(invoked).toBe(false)
+  })
+
+  it("counts a write from the moment it starts until it settles", async () => {
+    useGlobalStore.setState({ weddingId: "cloud-uuid", role: "editor" })
+    const before = getWriteActivity()
+
+    const write = run("test", Promise.reject(new Error("offline")))
+    expect(getWriteActivity()).toEqual({
+      started: before.started + 1,
+      inFlight: before.inFlight + 1,
+    })
+
+    await write
+    expect(getWriteActivity().inFlight).toBe(before.inFlight)
   })
 
   it("awaits and resolves per the query result for a cloud wedding", async () => {

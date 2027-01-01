@@ -3,6 +3,7 @@ import { Outlet, createFileRoute } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 import { requireAuth } from "@/lib/auth/guards"
 import { loadWedding } from "@/lib/sync/loadWedding"
+import { useReloadOnReturn } from "@/hooks/useReloadOnReturn"
 import { ErrorFallback } from "@/components/ErrorFallback"
 
 export const Route = createFileRoute("/wedding/$id")({
@@ -43,6 +44,8 @@ function WeddingLayout() {
 
     return () => ctrl.abort()
   }, [id, t])
+
+  useReloadOnReturn(id, resolvedId === id)
 
   const error = errorState?.id === id ? errorState.message : null
   const loading = !error && resolvedId !== id

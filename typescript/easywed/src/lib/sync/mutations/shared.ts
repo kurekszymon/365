@@ -31,6 +31,16 @@ const log = (label: string, error: unknown) => {
   toast.error(i18n.t("sync.save_failed"), { id: "sync-error" })
 }
 
+// How many writes have started, and how many of those are still on their way.
+// Lets a background reload tell that what it read may already be out of date.
+let writesStarted = 0
+let writesInFlight = 0
+
+export const getWriteActivity = () => ({
+  started: writesStarted,
+  inFlight: writesInFlight,
+})
+
 // Runs a Supabase write, logs + toasts on failure, and reports success as a
 // boolean. Every mutation funnels through this so they share one contract:
 // `true` = persisted (to Supabase, or locally for a guest wedding - see the
@@ -66,6 +76,8 @@ export const run = async <T extends { error: unknown }>(
     return false
   }
 
+  writesStarted += 1
+  writesInFlight += 1
   try {
     const { error } = await query
     if (error) {
@@ -76,6 +88,8 @@ export const run = async <T extends { error: unknown }>(
   } catch (error) {
     log(label, error)
     return false
+  } finally {
+    writesInFlight -= 1
   }
 }
 

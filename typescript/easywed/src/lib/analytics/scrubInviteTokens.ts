@@ -17,6 +17,16 @@ const INVITE_TOKEN = /(\/invite\/)[^/?#]+/g
 // token ends at the next delimiter, plain or encoded.
 const ENCODED_INVITE_TOKEN = /(%(?:25)*2Finvite%(?:25)*2F)[^/?#&%]+/gi
 
+// The id of a pending "let this assistant in" request, in both the forms it
+// takes: the query parameter Supabase sends and the path we forward it to. It
+// needs the user's session to be worth anything, but it is live while they are
+// looking at the page, and nobody reading analytics needs it.
+const AUTHORIZATION_ID =
+  /(\/oauth\/authorize\/|%(?:25)*2Foauth%(?:25)*2Fauthorize%(?:25)*2F|authorization_id=)[^/?#&%]+/gi
+
+export const redactAuthorizationId = (value: string): string =>
+  value.replace(AUTHORIZATION_ID, "$1<redacted>")
+
 export const redactInviteToken = (value: string): string =>
   value
     .replace(INVITE_TOKEN, "$1<redacted>")
@@ -39,7 +49,7 @@ export const redactAuthCredential = (value: string): string =>
   value.replace(AUTH_CREDENTIAL, "$1<redacted>")
 
 const redactSecrets = (value: string): string =>
-  redactAuthCredential(redactInviteToken(value))
+  redactAuthorizationId(redactAuthCredential(redactInviteToken(value)))
 
 // Deliberately keyed on the value rather than a list of property names.
 // PostHog derives its person properties by prefixing - $initial_current_url is
@@ -50,7 +60,9 @@ const carriesSecret = (value: string): boolean =>
   value.includes("/invite/") ||
   /2Finvite%/i.test(value) ||
   value.includes("code=") ||
-  value.includes("token=")
+  value.includes("token=") ||
+  value.includes("authorization_id=") ||
+  /(?:\/|2F)oauth(?:\/|%)/i.test(value)
 
 // Properties are a mostly-flat bag, but $set/$set_once can arrive nested inside
 // them, so a shallow pass isn't enough. The cap keeps this from turning into a

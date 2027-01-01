@@ -8,6 +8,7 @@ easywed is a wedding seating planner: TanStack Start + React 19 + TypeScript, Su
 | --- | --- |
 | Stores, sync, routing, planner, dialogs, import/export, AI, analytics | the matching section of `docs/architecture.md` |
 | Schema, RLS, triggers, migrations | `docs/supabase.md` |
+| AI connector: `mcp/`, `agent_*` functions, OAuth consent | `docs/mcp.md` |
 | Guest mode vs account | `docs/guest-vs-account.md` |
 | Any user-facing text | `docs/copy-voice.md` |
 | Any visual change | `docs/design-audit.md` |

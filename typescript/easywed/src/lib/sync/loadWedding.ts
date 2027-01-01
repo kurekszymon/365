@@ -24,7 +24,16 @@ import { useAuthStore } from "@/stores/auth.store"
 import { useGlobalStore } from "@/stores/global.store"
 import { useRemindersStore } from "@/stores/reminders.store"
 
-export const loadWedding = async (id: string, signal: AbortSignal) => {
+/**
+ * `canCommit` is for reloading a wedding that is already on screen: it is asked
+ * once the data is here and again before the plan is replaced, and a `false`
+ * drops the result, so a reload never overwrites something typed meanwhile.
+ */
+export const loadWedding = async (
+  id: string,
+  signal: AbortSignal,
+  canCommit: () => boolean = () => true
+) => {
   const userId = useAuthStore.getState().session?.user.id
 
   const [
@@ -103,6 +112,8 @@ export const loadWedding = async (id: string, signal: AbortSignal) => {
   if (remindersRes.error) throw remindersRes.error
   if (memberRes.error) throw memberRes.error
   if (fixturesRes.error) throw fixturesRes.error
+
+  if (!canCommit()) return
 
   const memberRows = memberRes.data ?? []
 
@@ -268,7 +279,18 @@ export const loadWedding = async (id: string, signal: AbortSignal) => {
 
   // hallZOrder reset: the raise order is per-wedding UI state, so a freshly
   // loaded wedding starts from creation order.
-  usePlannerStore.setState({ tables, guests, halls, fixtures, hallZOrder: [] })
+  // On a reload of the same wedding the couple keeps the order they raised.
+  if (!canCommit()) return
+  const isReload = usePlannerStore
+    .getState()
+    .hallZOrder.some((hallId) => hallIds.has(hallId))
+  usePlannerStore.setState({
+    tables,
+    guests,
+    halls,
+    fixtures,
+    ...(isReload ? {} : { hallZOrder: [] }),
+  })
 
   const reminders: Array<Reminder> = remindersRes.data.map((r) => ({
     uuid: r.id,

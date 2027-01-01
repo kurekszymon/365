@@ -180,6 +180,10 @@ backfill and the client never writes the literal `'adult'` (see
 
 Could've used Postgres enums instead of `text` + CHECK. Enums are faster but a pain to alter (`ALTER TYPE ... ADD VALUE` is locking). CHECK constraints are easier to evolve. Analogy: enums ≈ `const enum`, CHECK ≈ union type of string literals.
 
+## Connected AI assistants (`20270101000001`)
+
+`db_pre_request` is set to `restrict_oauth_clients()`. It runs before every PostgREST request and lets a token with a `client_id` claim call `/rpc/agent_*` only. `seating_rules` is readable by owners and editors, not viewers. `agent_seating_changes` has RLS on and no policies, so only the `agent_*` functions reach it. See `docs/mcp.md`.
+
 ## Supabase CLI
 
 Context: two modes - **local dev** (Docker Postgres on your machine) and **remote** (hosted project at supabase.co).
