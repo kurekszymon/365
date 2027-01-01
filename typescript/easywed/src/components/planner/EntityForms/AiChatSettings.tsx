@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useShallow } from "zustand/react/shallow"
 import { ExternalLinkIcon } from "lucide-react"
+import { ConnectAssistantCard } from "./ConnectAssistantCard"
 import type { AiProvider } from "@/stores/ai.store"
 import {
   DEFAULT_BASE_URL,
@@ -81,6 +82,7 @@ export const AiChatSettings = ({
 
   return (
     <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-4">
+      {mode !== "local" && <ConnectAssistantCard />}
       <div className="flex flex-col gap-1">
         <h3 className="font-heading text-sm font-semibold">
           {t("assistant.setup.title")}

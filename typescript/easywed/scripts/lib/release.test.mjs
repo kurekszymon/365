@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest"
 import {
   compareSemver,
   devlogHeading,
+  legalDateProblems,
   newestTag,
   orderingProblems,
   padVersion,
+  parseLegalDates,
   parseReleases,
   parseSemver,
   parseTagRefs,
@@ -159,5 +161,39 @@ describe("dates", () => {
 
   it("matches the DEVLOG heading format", () => {
     expect(devlogHeading("2026-10-04")).toBe("### 04.10")
+  })
+})
+
+describe("legal dates", () => {
+  const before = { termsEffective: "2026-08-15", privacyUpdated: "2026-10-04" }
+
+  it("reads the values, not the comments about them", () => {
+    const source = `
+      // termsEffective: "2001-01-01" is an example
+      dates: { termsEffective: "2027-01-16",
+        privacyUpdated: "2027-01-01" }`
+    expect(parseLegalDates(source)).toEqual({
+      termsEffective: "2027-01-16",
+      privacyUpdated: "2027-01-01",
+    })
+  })
+
+  it("wants 14 full days between publishing terms and binding anyone", () => {
+    const check = (termsEffective) =>
+      legalDateProblems(before, { ...before, termsEffective }, "2027-01-01")
+    expect(check("2027-01-16")).toEqual([])
+    expect(check("2027-01-15")).toHaveLength(1)
+    expect(check(undefined)).toHaveLength(1)
+  })
+
+  it("wants a changed policy dated the day it goes live", () => {
+    const check = (privacyUpdated) =>
+      legalDateProblems(before, { ...before, privacyUpdated }, "2027-01-01")
+    expect(check("2027-01-01")).toEqual([])
+    expect(check("2026-12-31")).toHaveLength(1)
+  })
+
+  it("leaves dates alone that an earlier release already published", () => {
+    expect(legalDateProblems(before, before, "2027-01-10")).toEqual([])
   })
 })

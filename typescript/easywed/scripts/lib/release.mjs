@@ -157,3 +157,53 @@ export function tagDrift(local, remote) {
     ),
   }
 }
+
+// § 16 ust. 3: new terms bind 14 days after people were told about them. The
+// day they are told doesn't count, so the 15th day after it is the first.
+const TERMS_NOTICE_DAYS = 15
+
+/**
+ * The dates in legal/config.ts, read as text like `parseReleases`. Comment
+ * lines are dropped first, because they mention the fields by name.
+ */
+export function parseLegalDates(source) {
+  const code = source
+    .split("\n")
+    .filter((line) => !/^\s*(\/\/|\/\*|\*)/.test(line))
+    .join("\n")
+  const field = (name) =>
+    new RegExp(`${name}:\\s*"(\\d{4}-\\d{2}-\\d{2})"`).exec(code)?.[1]
+  return {
+    termsEffective: field("termsEffective"),
+    privacyUpdated: field("privacyUpdated"),
+  }
+}
+
+/**
+ * What is wrong with the legal dates of a release that changes them. Dates
+ * that didn't move since the previous release are not this release's problem.
+ */
+export function legalDateProblems(previous, current, releaseDate) {
+  const problems = []
+
+  if (current.termsEffective !== previous.termsEffective) {
+    const earliest = new Date(`${releaseDate}T00:00:00Z`)
+    earliest.setUTCDate(earliest.getUTCDate() + TERMS_NOTICE_DAYS)
+    if (!(current.termsEffective >= utcIsoDate(earliest))) {
+      problems.push(
+        `termsEffective is ${current.termsEffective}, but terms published on ${releaseDate} can't bind before ${utcIsoDate(earliest)} (§ 16 ust. 3)`
+      )
+    }
+  }
+
+  if (
+    current.privacyUpdated !== previous.privacyUpdated &&
+    current.privacyUpdated !== releaseDate
+  ) {
+    problems.push(
+      `privacyUpdated is ${current.privacyUpdated}, but the new policy goes live with this release on ${releaseDate}`
+    )
+  }
+
+  return problems
+}

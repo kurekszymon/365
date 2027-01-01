@@ -82,7 +82,7 @@ src/
   i18n/             translations + per-release changelog
 supabase/
   migrations/       schema, RLS, triggers, RPCs
-templates/          Supabase auth email templates
+templates/          Supabase auth emails, and notices about policy changes
 docs/               supabase.md, guest-vs-account.md, DEVLOG.md, copy-voice.md
 ```
 

@@ -71,10 +71,16 @@ export const LEGAL_CONFIG = {
    * version that was never published under that date. Changing it later means
    * running the § 16 ust. 2 change procedure (notify by email, 14 days to
    * object), not editing this line.
+   * `release:check` refuses a release that moves it with less than 14 full days
+   * between the release and the new date.
    */
   dates: {
-    termsEffective: "2026-08-15",
-    privacyUpdated: "2026-10-04",
+    termsEffective: "2027-01-16",
+    /**
+     * Set this to the day the policy describing the AI connector goes live,
+     * not the day it was written.
+     */
+    privacyUpdated: "2027-01-01",
     /**
      * The day the acceptance gate started running. Deliberately a separate
      * literal rather than `termsEffective`: derived, it would silently absolve
@@ -129,5 +135,7 @@ export const LEGAL_CONFIG = {
    * retention figure, an address from before a move. This is the deliberate
    * pause in front of the one action that makes the documents binding.
    */
-  launchReviewed: true,
+  // False since the policy was rewritten for the AI connector: nobody has read
+  // the new text yet. This blocks `deploy:pages` and `mcp:deploy`.
+  launchReviewed: false,
 } as const

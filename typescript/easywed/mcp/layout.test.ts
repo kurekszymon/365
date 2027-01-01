@@ -53,6 +53,25 @@ describe("placeTables", () => {
     }
   })
 
+  it.each([
+    ["no hall", null, HALL],
+    ["a hall that is gone", "deleted", HALL],
+    // What add_tables passes for a wedding without any hall.
+    ["no hall in a wedding without one", null, { ...HALL, id: "" }],
+  ])("keeps clear of something with %s", (_, hallId, hall) => {
+    const stray = { hall_id: hallId, x: 0, y: 0, width: 6, height: 3 }
+    const { tables } = placeTables(rounds(12), [hall], [stray])
+    expect(tables).toHaveLength(12)
+    for (const table of tables ?? []) expect(overlaps(stray, table)).toBe(false)
+  })
+
+  it("counts something without a hall in the first hall only", () => {
+    const second = { ...HALL, id: "second" }
+    const stray = { hall_id: null, x: 0, y: 0, width: 20, height: 12 }
+    const { tables } = placeTables(rounds(1), [HALL, second], [stray])
+    expect(tables).toEqual(placeTables(rounds(1), [second], []).tables)
+  })
+
   it("reads a rotated obstacle with its sides swapped", () => {
     const bar = {
       hall_id: "hall",
@@ -73,6 +92,14 @@ describe("placeTables", () => {
     expect(result.tables).toBeNull()
     expect(result.fitted).toBeGreaterThan(0)
     expect(result.fitted).toBeLessThan(100)
+  })
+
+  it("still finds room for small tables once a big one doesn't fit", () => {
+    const big = { name: "Big", shape: "round" as const, capacity: 30 }
+    const room = { id: "room", width: 10, height: 10 }
+    const result = placeTables([big, big, ...rounds(2)], [room], [])
+    expect(result.tables).toBeNull()
+    expect(result.fitted).toBe(3)
   })
 
   it("moves on to the next hall when the first is full", () => {

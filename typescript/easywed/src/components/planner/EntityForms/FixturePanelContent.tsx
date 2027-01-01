@@ -1,8 +1,8 @@
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useShallow } from "zustand/react/shallow"
 import { PencilRulerIcon } from "lucide-react"
 import { verticesForFootprint } from "../Canvas/geometryEdit"
+import { useEntityForm } from "./useEntityForm"
 import { TableNameField } from "./fields/TableNameField"
 import { TableRotationField } from "./fields/TableRotationField"
 import { RectangularTable } from "./fields/TableRectDimensionsField"
@@ -45,7 +45,7 @@ export const FixturePanelContent = ({ fixtureId }: { fixtureId: string }) => {
   )
   const hallDimensions = hall?.size ?? { width: Infinity, height: Infinity }
 
-  const [form, setForm] = useState(() => {
+  const readForm = () => {
     const source = editedFixture ?? DEFAULT_FIXTURE
     const visible = getEffectiveSize(source.size, source.rotation)
     return {
@@ -55,7 +55,8 @@ export const FixturePanelContent = ({ fixtureId }: { fixtureId: string }) => {
       height: visible.height,
       rotation: source.rotation,
     }
-  })
+  }
+  const [form, setForm] = useEntityForm(fixtureId, readForm, saveFixture)
 
   const { width: hallMaxWidth, height: hallMaxHeight } = hallDimensions
 

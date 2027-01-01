@@ -13,21 +13,24 @@ import type {
 import type { Reminder } from "@/stores/reminders.store"
 import type { WeddingMember, WeddingRole } from "@/stores/global.store"
 import { supabase } from "@/lib/supabase"
-import {
-  insertHall,
-  updateFixturePos,
-  updateTablePos,
-} from "@/lib/sync/mutations"
+import { updateFixturePos, updateTablePos } from "@/lib/sync/mutations"
 import { fetchDisplayNames } from "@/lib/sync/profile"
-import { DEFAULT_HALL, usePlannerStore } from "@/stores/planner.store"
+import { clearEdits } from "@/lib/sync/unsavedEdits"
+import {
+  DEFAULT_HALL,
+  insertPendingHall,
+  usePlannerStore,
+} from "@/stores/planner.store"
 import { useAuthStore } from "@/stores/auth.store"
 import { useGlobalStore } from "@/stores/global.store"
 import { useRemindersStore } from "@/stores/reminders.store"
 
 /**
  * `canCommit` is for reloading a wedding that is already on screen: it is asked
- * once the data is here and again before the plan is replaced, and a `false`
- * drops the result, so a reload never overwrites something typed meanwhile.
+ * once the data is here, and a `false` drops the result, so a reload never
+ * overwrites something typed meanwhile. Everything from that check to the last
+ * store write has to stay synchronous, and the repair writes come after it:
+ * they count as write activity, which is what `canCommit` looks at.
  */
 export const loadWedding = async (
   id: string,
@@ -117,10 +120,19 @@ export const loadWedding = async (
 
   const memberRows = memberRes.data ?? []
 
+  // A reload keeps the names it already has, so the avatars do not fall back to
+  // role labels each time the couple returns to the tab.
+  const loaded = useGlobalStore.getState()
+  const knownNames = new Map(
+    loaded.weddingId === id
+      ? loaded.members.map((m) => [m.userId, m.displayName])
+      : []
+  )
+
   const members: Array<WeddingMember> = memberRows.map((m) => ({
     userId: m.user_id,
     role: m.role as WeddingRole,
-    displayName: null,
+    displayName: knownNames.get(m.user_id) ?? null,
   }))
 
   useGlobalStore.setState({
@@ -140,7 +152,7 @@ export const loadWedding = async (
   // every wedding open a serial request to change a tooltip. Names patch
   // themselves in when they arrive.
   void fetchDisplayNames(
-    memberRows.map((m) => m.user_id),
+    members.filter((m) => !m.displayName).map((m) => m.userId),
     signal
   ).then((profileNames) => {
     if (signal.aborted) return
@@ -192,25 +204,22 @@ export const loadWedding = async (
   // null hall_id or a non-null one pointing at a hall absent from this
   // wedding's hall list. Adopt both into the first hall - creating a default
   // one when entities exist but no hall does - and repair the rows in the
-  // background. The fallback insert is awaited: the orphan backfill below and
-  // any user mutation against the adoptive hall reference its id, so it must
-  // exist server-side first or they FK-violate.
+  // background, once the stores are filled.
   //
   // Known race: two clients loading a hall-less wedding at once each insert
   // their own fallback hall, leaving a duplicate. Accepted - the state is
   // already anomalous and the surplus hall is visible/deletable in the UI.
-  let adoptiveHallPersisted = true
+  let fallbackHall: Hall | null = null
   if (
     halls.length === 0 &&
     (tablesRes.data.length > 0 || fixturesRes.data.length > 0)
   ) {
-    const fallback: Hall = {
+    fallbackHall = {
       ...DEFAULT_HALL,
       id: crypto.randomUUID(),
       position: { x: 0, y: 0 },
     }
-    halls.push(fallback)
-    adoptiveHallPersisted = await insertHall(fallback)
+    halls.push(fallbackHall)
   }
   const adoptiveHallId = halls[0]?.id
   // A row is orphaned when its hall_id is null or points outside this
@@ -258,6 +267,40 @@ export const loadWedding = async (
     ...(f.geometry ? { geometry: f.geometry as unknown as Geometry } : {}),
   }))
 
+  // hallZOrder reset: the raise order is per-wedding UI state, so a freshly
+  // loaded wedding starts from creation order.
+  // On a reload of the same wedding the couple keeps the order they raised.
+  const isReload = usePlannerStore
+    .getState()
+    .hallZOrder.some((hallId) => hallIds.has(hallId))
+  clearEdits()
+  usePlannerStore.setState((state) => ({
+    tables,
+    guests,
+    halls,
+    fixtures,
+    loadCount: state.loadCount + 1,
+    ...(isReload ? {} : { hallZOrder: [] }),
+  }))
+  // Started in the same step as the store write: after a reload the couple can
+  // edit right away, and edits in this hall wait for a pending insert.
+  const fallbackInsert = fallbackHall ? insertPendingHall(fallbackHall) : null
+
+  const reminders: Array<Reminder> = remindersRes.data.map((r) => ({
+    uuid: r.id,
+    text: r.text,
+    due: r.due ? new Date(r.due) : undefined,
+    status: r.status as "open" | "completed",
+    createdAt: new Date(r.created_at),
+    updatedAt: new Date(r.updated_at),
+  }))
+
+  useRemindersStore.setState({ reminders })
+
+  // The fallback insert is awaited: the orphan backfill and any user mutation
+  // against the adoptive hall reference its id, so it must exist server-side
+  // first or they FK-violate.
+  const adoptiveHallPersisted = fallbackInsert ? await fallbackInsert : true
   if (hasOrphans && adoptiveHallId && adoptiveHallPersisted) {
     for (const t of tablesRes.data)
       if (isOrphan(t.hall_id))
@@ -276,30 +319,4 @@ export const loadWedding = async (
           adoptiveHallId
         )
   }
-
-  // hallZOrder reset: the raise order is per-wedding UI state, so a freshly
-  // loaded wedding starts from creation order.
-  // On a reload of the same wedding the couple keeps the order they raised.
-  if (!canCommit()) return
-  const isReload = usePlannerStore
-    .getState()
-    .hallZOrder.some((hallId) => hallIds.has(hallId))
-  usePlannerStore.setState({
-    tables,
-    guests,
-    halls,
-    fixtures,
-    ...(isReload ? {} : { hallZOrder: [] }),
-  })
-
-  const reminders: Array<Reminder> = remindersRes.data.map((r) => ({
-    uuid: r.id,
-    text: r.text,
-    due: r.due ? new Date(r.due) : undefined,
-    status: r.status as "open" | "completed",
-    createdAt: new Date(r.created_at),
-    updatedAt: new Date(r.updated_at),
-  }))
-
-  useRemindersStore.setState({ reminders })
 }

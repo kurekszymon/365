@@ -266,3 +266,57 @@ export const verticesForHallPreset = (
       return rectVertices(size)
   }
 }
+
+// Where a newly added hall lands: two halls per row ("1 2 / 3 4"), so the
+// fit-to-view zoom stays readable as halls accumulate - a single long strip
+// shrinks everything until the dimension labels (fixed screen px, just
+// outside each hall's top/left edge) collide with the neighbouring hall.
+// Odd count → beside the last hall; even count → a new row under everything,
+// left-aligned with the leftmost hall. The gap leaves room for those labels.
+// This is only the starting spot - halls are freely draggable afterwards.
+const HALL_GAP = 3
+
+export const nextHallPosition = (
+  halls: Array<Pick<Hall, "position" | "size">>
+): Position => {
+  if (halls.length === 0) return { x: 0, y: 0 }
+  const last = halls[halls.length - 1]
+  if (halls.length % 2 === 1) {
+    return {
+      x: last.position.x + last.size.width + HALL_GAP,
+      y: last.position.y,
+    }
+  }
+  const minX = Math.min(...halls.map((h) => h.position.x))
+  const maxY = Math.max(...halls.map((h) => h.position.y + h.size.height))
+  return { x: minX, y: maxY + HALL_GAP }
+}
+
+// Whether an outline is one you could walk around: no edge crosses, touches or
+// doubles back over another.
+export const isSimplePolygon = (vertices: Array<Position>): boolean => {
+  const edges = vertices.map((a, i) => ({
+    a,
+    b: vertices[(i + 1) % vertices.length],
+  }))
+  return edges.every(({ a, b }, i) => {
+    if (Math.hypot(b.x - a.x, b.y - a.y) < EPS) return false
+    return edges.every((other, j) => {
+      if (j <= i) return true
+      const next = j === i + 1
+      const previous = i === 0 && j === edges.length - 1
+      // Neighbours share a corner, so only their far ends are tested.
+      if (next)
+        return !onSegment(other.b, a, b) && !onSegment(a, other.a, other.b)
+      if (previous)
+        return !onSegment(other.a, a, b) && !onSegment(b, other.a, other.b)
+      return !(
+        segmentsIntersect(a, b, other.a, other.b) ||
+        onSegment(other.a, a, b) ||
+        onSegment(other.b, a, b) ||
+        onSegment(a, other.a, other.b) ||
+        onSegment(b, other.a, other.b)
+      )
+    })
+  })
+}

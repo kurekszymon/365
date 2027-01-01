@@ -67,18 +67,37 @@ const tooClose = (a: PlacedRect, b: PlacedRect, gap: number): boolean =>
   a.y < b.y + b.height + gap &&
   b.y < a.y + a.height + gap
 
+/**
+ * The first free spot, scanning from the top-left corner or on from `from`.
+ * The Worker may get only 10 ms of CPU per request, so this must stay cheap.
+ */
 const findSpot = (
   hall: HallArea,
   size: Size,
   taken: Array<PlacedRect>,
-  clearance: number
+  clearance: number,
+  from?: Position
 ): Position | null => {
   const wall = clearance / 2
   const inHall = taken.filter((r) => r.hall_id === hall.id)
-  for (let y = wall; y + size.height + wall <= hall.height; y += STEP) {
-    for (let x = wall; x + size.width + wall <= hall.width; x += STEP) {
+  for (
+    let y = from?.y ?? wall;
+    y + size.height + wall <= hall.height;
+    y += STEP
+  ) {
+    let blockedUntil = 0
+    for (
+      let x = y === from?.y ? from.x : wall;
+      x + size.width + wall <= hall.width;
+      x += STEP
+    ) {
+      if (x < blockedUntil) continue
       const rect = { hall_id: hall.id, x, y, ...size }
-      if (inHall.some((other) => tooClose(rect, other, clearance))) continue
+      const blocker = inHall.find((other) => tooClose(rect, other, clearance))
+      if (blocker) {
+        blockedUntil = blocker.x + blocker.width + clearance
+        continue
+      }
       if (
         hall.geometry &&
         !rectInsidePolygon(
@@ -89,10 +108,24 @@ const findSpot = (
       ) {
         continue
       }
-      return { x: round3(x), y: round3(y) }
+      return { x, y }
     }
   }
   return null
+}
+
+/**
+ * A table or fixture whose hall is missing stands in the first one, because
+ * that is where the app draws it (see isOrphan in loadWedding.ts).
+ */
+export const inKnownHall = <T extends PlacedRect>(
+  rects: Array<T>,
+  halls: Array<{ id: string }>
+): Array<T> => {
+  const known = new Set<string | null>(halls.map((h) => h.id))
+  return rects.map((rect) =>
+    known.has(rect.hall_id) ? rect : { ...rect, hall_id: halls[0]?.id ?? null }
+  )
 }
 
 /**
@@ -105,18 +138,32 @@ export const placeTables = (
   halls: Array<HallArea>,
   occupied: Array<PlacedRect>
 ): { tables: Array<PlacedTable> | null; fitted: number } => {
-  const obstacles = occupied.map(footprint)
+  const obstacles = inKnownHall(occupied, halls).map(footprint)
   let fitted = 0
 
   for (const clearance of CLEARANCES) {
     const placed: Array<PlacedTable> = []
+    // Where each size last went, per hall. The floor only fills up, so the next
+    // one can't go anywhere earlier, and a size that failed (null) fails again.
+    const lastSpots = new Map<string, Position | null>()
     for (const { hall_id: hallId, ...request } of requests) {
       const size = sizeForCapacity(request.shape, request.capacity)
       const candidates = hallId ? halls.filter((h) => h.id === hallId) : halls
       for (const hall of candidates) {
-        const spot = findSpot(hall, size, [...obstacles, ...placed], clearance)
+        const key = `${hall.id} ${size.width}x${size.height}`
+        const last = lastSpots.get(key)
+        if (last === null) continue
+        const taken = [...obstacles, ...placed]
+        const spot = findSpot(hall, size, taken, clearance, last)
+        lastSpots.set(key, spot)
         if (!spot) continue
-        placed.push({ ...request, ...size, ...spot, hall_id: hall.id })
+        placed.push({
+          ...request,
+          ...size,
+          x: round3(spot.x),
+          y: round3(spot.y),
+          hall_id: hall.id,
+        })
         break
       }
     }

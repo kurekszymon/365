@@ -1,6 +1,6 @@
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useShallow } from "zustand/react/shallow"
+import { useEntityForm } from "./useEntityForm"
 import { TableNameField } from "./fields/TableNameField"
 import { TableShapeField } from "./fields/TableShapeField"
 import { TableCapacityField } from "./fields/TableCapacityField"
@@ -54,7 +54,7 @@ export const TablePanelContent = ({
     )
   )
 
-  const [form, setForm] = useState(() => {
+  const readForm = () => {
     const visible = editedTable
       ? getEffectiveSize(editedTable.size, editedTable.rotation)
       : { width: 0, height: 0 }
@@ -67,7 +67,8 @@ export const TablePanelContent = ({
       height: visible.height,
       rotation: editedTable?.rotation ?? 0,
     }
-  })
+  }
+  const [form, setForm] = useEntityForm(tableId, readForm, saveTable)
 
   const { width: hallMaxWidth, height: hallMaxHeight } = hallDimensions
   const isWidthOutOfBounds = form.width > hallMaxWidth
