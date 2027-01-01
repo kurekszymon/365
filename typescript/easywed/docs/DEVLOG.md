@@ -11,6 +11,8 @@
 - an assistant's token can only call `agent_*` functions, `restrict_oauth_clients` runs before every postgrest request. supabase scopes don't limit anything in the database
 - supabase auth before v2.198.0 let an assistant's token change the password. production is on v2.201.0, where it's a 403. the oauth server stays off until the privacy policy is rewritten anyway
 - assistants never get diets or notes, and can only set standard, vegetarian or vegan
+- privacy policy rewritten for the connector, in both languages. `launchReviewed` is back to false, so nothing deploys until someone has read it. the terms still need a change, listed in `docs/mcp.md`
+- cloudflare's per-request logs are off for the mcp worker, they keep ip addresses
 - the planner reloads when you come back to the tab. skipped while something is open or still saving
 - `/oauth/authorize` reads the request once: two reads at the same time race to claim it and the loser gets a 404
 

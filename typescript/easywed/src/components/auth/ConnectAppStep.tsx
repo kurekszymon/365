@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { Link } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 import type { OAuthAuthorizationDetails } from "@supabase/supabase-js"
 import { returnHost } from "@/lib/auth/connectedApps"
@@ -9,14 +10,18 @@ import { Button } from "@/components/ui/button"
  * "Let this assistant into your weddings?"
  *
  * What it lists has to stay true to what the agent_* database functions allow;
- * see docs/mcp.md before changing either side.
+ * see docs/mcp.md before changing either side. The privacy policy
+ * (`privacy.connector.*`) says the same at more length.
  */
 export const ConnectAppStep = ({
   details,
 }: {
   details: OAuthAuthorizationDetails
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const privacyPath = i18n.language.startsWith("pl")
+    ? "/pl/privacy"
+    : "/en/privacy"
   const [isSaving, setIsSaving] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -67,6 +72,16 @@ export const ConnectAppStep = ({
 
         <div className="flex flex-col gap-1 text-xs leading-relaxed text-muted-foreground">
           <p>{t("connect.provider_note")}</p>
+          <p>
+            <Link
+              to={privacyPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-foreground"
+            >
+              {t("connect.privacy_link")}
+            </Link>
+          </p>
           <p>
             {t("connect.returns_to", {
               host: returnHost(details.redirect_uri),

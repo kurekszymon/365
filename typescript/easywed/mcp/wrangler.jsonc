@@ -7,9 +7,13 @@
   "compatibility_date": "2026-12-01",
   "routes": [{ "pattern": "mcp.easywed.app", "custom_domain": true }],
   "workers_dev": false,
-  // Request logs would record nothing but paths and statuses, and the tools
-  // never log arguments - they are full of guests' names.
-  "observability": { "enabled": true },
+  // Only what rpc.ts logs on a failure: the function, status and error code.
+  // Cloudflare's own per-request logs keep headers, IP address included, and
+  // the privacy policy doesn't mention any.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+  },
   "vars": {
     "APP_URL": "https://easywed.app",
     "SUPABASE_URL": "https://iteuwqbqrulwdwyjohtx.supabase.co",

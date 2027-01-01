@@ -74,7 +74,11 @@ export const LEGAL_CONFIG = {
    */
   dates: {
     termsEffective: "2026-08-15",
-    privacyUpdated: "2026-10-04",
+    /**
+     * Set this to the day the policy describing the AI connector goes live,
+     * not the day it was written.
+     */
+    privacyUpdated: "2027-01-01",
     /**
      * The day the acceptance gate started running. Deliberately a separate
      * literal rather than `termsEffective`: derived, it would silently absolve
@@ -129,5 +133,7 @@ export const LEGAL_CONFIG = {
    * retention figure, an address from before a move. This is the deliberate
    * pause in front of the one action that makes the documents binding.
    */
-  launchReviewed: true,
+  // False since the policy was rewritten for the AI connector: nobody has read
+  // the new text yet. This blocks `deploy:pages` and `mcp:deploy`.
+  launchReviewed: false,
 } as const
