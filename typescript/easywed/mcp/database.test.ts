@@ -188,6 +188,7 @@ describe.skipIf(!reachable)("the connector's database functions", () => {
       "profiles",
       "seating_rules",
       "agent_seating_changes",
+      "agent_layout_changes",
       "wedding_members",
       "wedding_invitations",
     ])("refuses to read %s", async (table) => {
@@ -221,6 +222,15 @@ describe.skipIf(!reachable)("the connector's database functions", () => {
       ["require_wedding_editor", { p_wedding_id: SHARED_WEDDING }],
       ["seating_version", { p_wedding_id: SHARED_WEDDING }],
       ["move_guests", { p_wedding_id: SHARED_WEDDING, p_moves: [] }],
+      [
+        "write_layout_state",
+        {
+          p_wedding_id: SHARED_WEDDING,
+          p_kind: "hall",
+          p_id: SHARED_WEDDING,
+          p_fields: {},
+        },
+      ],
     ])("refuses to call %s", async (fn, args) => {
       const { error } = await assistant.rpc(fn, args)
       expect(error?.code).toBe("42501")
@@ -259,6 +269,13 @@ describe.skipIf(!reachable)("the connector's database functions", () => {
         })
       ).toBe("42501")
       expect(await errorOf("agent_undo_seating", args)).toBe("42501")
+      expect(await errorOf("agent_undo_layout", args)).toBe("42501")
+      expect(
+        await errorOf("agent_change_layout", {
+          ...args,
+          p_changes: [{ kind: "hall", id: args.p_wedding_id, fields: {} }],
+        })
+      ).toBe("42501")
     })
 
     it("lets a viewer read, but not write or see rules", async () => {
@@ -498,6 +515,272 @@ describe.skipIf(!reachable)("the connector's database functions", () => {
       })
       expect((await guest(guests.ewa)).table_id).toBe(tables[1])
       expect((await guest(guests.marek)).table_id).toBeNull()
+    })
+  })
+
+  describe("layout", () => {
+    const change = (p_changes: Array<Record<string, unknown>>) =>
+      call("agent_change_layout", { p_wedding_id: wedding, p_changes })
+    const undo = () => call("agent_undo_layout", { p_wedding_id: wedding })
+
+    const plan = () => call("agent_get_plan", { p_wedding_id: wedding })
+    const table = async (id: string) => {
+      const { data, error } = await person
+        .from("tables")
+        .select("name, capacity, width, pos_x, pos_y, seats")
+        .eq("id", id)
+        .single()
+      if (error) throw error
+      return data
+    }
+
+    it("changes the hall and the tables together, and only what it was given", async () => {
+      const [hall] = (await plan()).halls
+      const result = await change([
+        { kind: "hall", id: hall.id, fields: { width: 30 } },
+        { kind: "table", id: tables[0], fields: { pos_x: 25, pos_y: 4 } },
+      ])
+      expect(result).toMatchObject({ changed: 2, added: [] })
+
+      expect((await plan()).halls[0]).toMatchObject({ width: 30, height: 12 })
+      expect(await table(tables[0])).toMatchObject({
+        name: "Table 2",
+        capacity: 2,
+        pos_x: 25,
+        pos_y: 4,
+      })
+    })
+
+    it("leaves everyone at their table", async () => {
+      await seat([[guests.ewa, tables[0]]])
+      await change([{ kind: "table", id: tables[0], fields: { pos_x: 9 } }])
+      expect((await guest(guests.ewa)).table_id).toBe(tables[0])
+    })
+
+    it("saves nothing when one change is wrong", async () => {
+      const wrong = [
+        [{ kind: "table", id: crypto.randomUUID(), fields: {} }, "P0002"],
+        [{ kind: "table", id: tables[1], fields: { width: 0 } }, "22023"],
+        [{ kind: "table", id: tables[1], fields: { shape: "star" } }, "22023"],
+        [{ kind: "guest", id: guests.ewa, fields: { name: "X" } }, "22023"],
+        [{ kind: "table", fields: { name: "X" } }, "22023"],
+      ] as const
+      for (const [item, code] of wrong) {
+        expect(
+          await errorOf("agent_change_layout", {
+            p_wedding_id: wedding,
+            p_changes: [
+              { kind: "table", id: tables[0], fields: { pos_x: 9 } },
+              item,
+            ],
+          })
+        ).toBe(code)
+      }
+      expect((await table(tables[0])).pos_x).toBe(2)
+    })
+
+    it("can't reach another wedding's hall or tables", async () => {
+      const owner = await signIn("owner@easywed.test")
+      const { data } = await owner.supabase
+        .from("halls")
+        .select("id, width")
+        .eq("wedding_id", SHARED_WEDDING)
+        .limit(1)
+        .single()
+
+      expect(
+        await errorOf("agent_change_layout", {
+          p_wedding_id: wedding,
+          p_changes: [{ kind: "hall", id: data!.id, fields: { width: 99 } }],
+        })
+      ).toBe("P0002")
+      const moved = await assistant.rpc("agent_change_layout", {
+        p_wedding_id: wedding,
+        p_changes: [
+          { kind: "table", id: tables[0], fields: { hall_id: data!.id } },
+        ],
+      })
+      expect(moved.error).not.toBeNull()
+    })
+
+    it("won't drop seats people are sitting in", async () => {
+      await seat([
+        [guests.ewa, tables[0]],
+        [guests.marek, tables[0]],
+      ])
+      expect(
+        await errorOf("agent_change_layout", {
+          p_wedding_id: wedding,
+          p_changes: [
+            { kind: "table", id: tables[0], fields: { capacity: 1 } },
+          ],
+        })
+      ).toBe("23514")
+    })
+
+    it("unpins a guest whose chair is gone, but keeps them at the table", async () => {
+      await person
+        .from("guests")
+        .update({ table_id: tables[0], seat_id: "seat-1" })
+        .eq("id", guests.ewa)
+      await change([{ kind: "table", id: tables[0], fields: { capacity: 1 } }])
+      expect(await guest(guests.ewa)).toMatchObject({
+        table_id: tables[0],
+        seat_id: null,
+      })
+    })
+
+    it("puts everything back, hand-placed chairs and added things included", async () => {
+      const seats = [{ id: "seat-0", x: 0.2, y: -0.3 }]
+      await person.from("tables").update({ seats }).eq("id", tables[0])
+      const [hall] = (await plan()).halls
+      const before = await table(tables[0])
+
+      const { added } = await change([
+        { kind: "hall", id: hall.id, fields: { width: 30 } },
+        { kind: "table", id: tables[0], fields: { width: 3, height: 3 } },
+        {
+          kind: "fixture",
+          fields: {
+            name: "Parkiet",
+            width: 3,
+            height: 3,
+            pos_x: 9,
+            pos_y: 5,
+            hall_id: hall.id,
+          },
+        },
+      ])
+      expect(added).toHaveLength(1)
+      expect((await table(tables[0])).seats).toEqual([])
+      expect((await plan()).fixtures).toMatchObject([
+        { id: added[0].id, name: "Parkiet", shape: "rectangle" },
+      ])
+
+      expect(await undo()).toMatchObject({ undone: true, restored: 3 })
+      expect(await table(tables[0])).toEqual(before)
+      expect((await plan()).halls[0].width).toBe(20)
+      expect((await plan()).fixtures).toEqual([])
+      expect((await undo()).undone).toBe(false)
+    })
+
+    const hallWithTable = async () => {
+      const id = crypto.randomUUID()
+      const vertices = [
+        { x: 0, y: 0 },
+        { x: 10, y: 0 },
+        { x: 0, y: 8 },
+      ]
+      await change([
+        {
+          kind: "hall",
+          id,
+          add: true,
+          fields: {
+            name: "Ogród",
+            width: 10,
+            height: 8,
+            preset: "custom",
+            geometry: { vertices, closed: true },
+          },
+        },
+        { kind: "table", id: tables[0], fields: { hall_id: id, pos_x: 1 } },
+      ])
+      return { id, vertices }
+    }
+
+    it("adds a hall with its own outline and moves a table in, then takes it back", async () => {
+      const first = (await plan()).halls[0].id
+      const { id, vertices } = await hallWithTable()
+
+      const after = await plan()
+      expect(after.halls).toHaveLength(2)
+      expect(after.halls[1]).toMatchObject({ id, geometry: { vertices } })
+
+      expect(await undo()).toMatchObject({ restored: 2 })
+      const back = await plan()
+      expect(back.halls.map((h: { id: string }) => h.id)).toEqual([first])
+      expect(
+        back.tables.find((t: { id: string }) => t.id === tables[0]).hall_id
+      ).toBe(first)
+    })
+
+    it("keeps an added hall that someone has put a table in since", async () => {
+      const { id } = await hallWithTable()
+      await person.from("tables").update({ hall_id: id }).eq("id", tables[1])
+
+      expect(await undo()).toMatchObject({
+        restored: 1,
+        changed_since_by_hand: 1,
+      })
+      expect((await plan()).halls).toHaveLength(2)
+    })
+
+    it("redraws a hall and puts the old shape back", async () => {
+      const [hall] = (await plan()).halls
+      const vertices = [
+        { x: 0, y: 0 },
+        { x: 20, y: 0 },
+        { x: 0, y: 12 },
+      ]
+      await change([
+        {
+          kind: "hall",
+          id: hall.id,
+          fields: { preset: "custom", geometry: { vertices, closed: true } },
+        },
+      ])
+      expect((await plan()).halls[0].geometry.vertices).toEqual(vertices)
+      await undo()
+      expect((await plan()).halls).toEqual([hall])
+    })
+
+    it("refuses an outline that isn't one", async () => {
+      const [hall] = (await plan()).halls
+      for (const geometry of [
+        "x",
+        { vertices: [], closed: true },
+        { vertices: [{ x: 0 }, { x: 1 }, { x: 2 }], closed: true },
+      ]) {
+        expect(
+          await errorOf("agent_change_layout", {
+            p_wedding_id: wedding,
+            p_changes: [
+              {
+                kind: "hall",
+                id: hall.id,
+                fields: { preset: "custom", geometry },
+              },
+            ],
+          })
+        ).toBe("22023")
+      }
+    })
+
+    it("leaves alone what was moved by hand since", async () => {
+      await change([
+        { kind: "table", id: tables[0], fields: { pos_x: 9 } },
+        { kind: "table", id: tables[1], fields: { pos_x: 14 } },
+      ])
+      await person.from("tables").update({ pos_x: 11 }).eq("id", tables[0])
+
+      expect(await undo()).toMatchObject({
+        restored: 1,
+        changed_since_by_hand: 1,
+      })
+      expect((await table(tables[0])).pos_x).toBe(11)
+      expect((await table(tables[1])).pos_x).toBe(6)
+    })
+
+    it("keeps guests who took the extra seats when it undoes a bigger table", async () => {
+      await change([{ kind: "table", id: tables[0], fields: { capacity: 4 } }])
+      await seat([
+        [guests.ewa, tables[0]],
+        [guests.marek, tables[0]],
+        [guests.jan, tables[0]],
+      ])
+      expect(await undo()).toMatchObject({ undone: true, restored: 1 })
+      expect((await table(tables[0])).capacity).toBe(3)
     })
   })
 })

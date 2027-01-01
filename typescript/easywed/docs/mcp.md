@@ -31,10 +31,14 @@ The Worker holds no secrets and no service role key. It passes the couple's own 
 | `add_tables`                     | `agent_add_tables`                                  |
 | `check_seating`, `apply_seating` | `agent_apply_seating`, with and without `p_dry_run` |
 | `undo_seating`                   | `agent_undo_seating`                                |
+| `change_layout`                  | `agent_change_layout`                               |
+| `undo_layout`                    | `agent_undo_layout`                                 |
 
 `apply_seating` is all or nothing. It refuses a plan that puts too many people at a table or breaks a `must` rule, and lists every problem so the assistant can fix them in one go. `prefer` rules only produce warnings. Every read returns a `version`; a plan built on an old one comes back as `stale`.
 
-Undo covers seating only, for the last 20 changes. Anyone moved by hand since stays where they are.
+`change_layout` changes halls, tables and fixtures in one call, so a smaller hall and the tables moved to fit it are saved together or not at all. `mcp/arrange.ts` checks walls and overlaps before anything is sent, since the geometry code is in TypeScript. Assistants work with the centre of a table, the database with its top-left corner. Tables and fixtures with a hand-drawn outline can be moved but not resized. A hall can be added or redrawn, and tables can move into it in the same call; on the canvas it lands where the app would put it, and a hall that grows pushes its neighbours aside.
+
+`undo_seating` and `undo_layout` each cover the last 20 changes of their own kind. Anything moved by hand since stays where it is. Added tables and guests, rules and guest details can't be undone.
 
 ## Security
 
@@ -62,6 +66,7 @@ The consent page and the privacy policy both list what an assistant can and can'
 - The planner reloads when the couple returns to the tab, at most every 5 seconds, and not while a form or dialog is open or a write is in flight. A planner that missed the reload still has the old plan, and saving a table from it writes the old seating back.
 - Rules can't be seen or edited in the app yet. Hand seating doesn't check them.
 - A connection request expires 3 minutes after it starts. Someone who has to create an account and confirm an email first will have to start again from the assistant.
+- An assistant can't delete anything, except what it takes back with undo. It doesn't set a hall's floor number.
 - `add_tables` places tables in the first hall with room for all of them, or adds none.
 
 ## Running it locally

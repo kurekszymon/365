@@ -107,6 +107,21 @@ create index agent_seating_changes_wedding_id_idx
 -- RLS on with no policies: only the functions below touch this table.
 alter table public.agent_seating_changes enable row level security;
 
+-- The same for agent_change_layout: what each hall, table and fixture looked
+-- like before and after.
+create table public.agent_layout_changes (
+  id bigint generated always as identity primary key,
+  wedding_id uuid not null references public.weddings(id) on delete cascade,
+  -- [{ "kind", "id", "before" | null, "after" }], null for something added
+  changes jsonb not null,
+  created_at timestamptz not null default now()
+);
+
+create index agent_layout_changes_wedding_id_idx
+  on public.agent_layout_changes (wedding_id, id desc);
+
+alter table public.agent_layout_changes enable row level security;
+
 -- ---------------------------------------------------------------------------
 -- 3. The agent_* functions
 -- ---------------------------------------------------------------------------
@@ -205,7 +220,7 @@ begin
     'halls', coalesce((
       select jsonb_agg(jsonb_build_object(
         'id', h.id, 'name', h.name, 'width', h.width, 'height', h.height,
-        'geometry', h.geometry
+        'geometry', h.geometry, 'preset', h.preset, 'x', h.pos_x, 'y', h.pos_y
       ) order by h.created_at, h.id)
       from public.halls h where h.wedding_id = p_wedding_id
     ), '[]'::jsonb),
@@ -220,7 +235,8 @@ begin
     ), '[]'::jsonb),
     'fixtures', coalesce((
       select jsonb_agg(jsonb_build_object(
-        'name', f.name, 'hall_id', f.hall_id, 'x', f.pos_x, 'y', f.pos_y,
+        'id', f.id, 'name', f.name, 'shape', f.shape,
+        'hall_id', f.hall_id, 'x', f.pos_x, 'y', f.pos_y,
         'width', f.width, 'height', f.height, 'rotation', f.rotation
       ) order by f.created_at, f.id)
       from public.fixtures f
@@ -479,6 +495,335 @@ begin
 
   return jsonb_build_object(
     'added', added,
+    'version', public.seating_version(p_wedding_id)
+  );
+end;
+$$;
+
+-- Internal. The part of a hall, table or fixture that agent_change_layout can
+-- change, or null if it isn't in this wedding.
+create function public.layout_state(p_wedding_id uuid, p_kind text, p_id uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select case p_kind
+    when 'hall' then (
+      select jsonb_build_object(
+        'name', h.name, 'width', h.width, 'height', h.height,
+        'preset', h.preset, 'geometry', h.geometry,
+        'pos_x', h.pos_x, 'pos_y', h.pos_y
+      )
+      from public.halls h where h.id = p_id and h.wedding_id = p_wedding_id
+    )
+    when 'table' then (
+      select jsonb_build_object(
+        'name', t.name, 'shape', t.shape, 'capacity', t.capacity,
+        'width', t.width, 'height', t.height, 'rotation', t.rotation,
+        'pos_x', t.pos_x, 'pos_y', t.pos_y, 'hall_id', t.hall_id, 'seats', t.seats
+      )
+      from public.tables t
+      where t.id = p_id and t.wedding_id = p_wedding_id and t.deleted_at is null
+    )
+    when 'fixture' then (
+      select jsonb_build_object(
+        'name', f.name, 'shape', f.shape,
+        'width', f.width, 'height', f.height, 'rotation', f.rotation,
+        'pos_x', f.pos_x, 'pos_y', f.pos_y, 'hall_id', f.hall_id
+      )
+      from public.fixtures f
+      where f.id = p_id and f.wedding_id = p_wedding_id and f.deleted_at is null
+    )
+  end;
+$$;
+
+-- Internal. Writes the fields present in p_fields and leaves the rest alone.
+create function public.write_layout_state(
+  p_wedding_id uuid, p_kind text, p_id uuid, p_fields jsonb
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if p_kind = 'hall' then
+    update public.halls h
+    set name = coalesce(p_fields ->> 'name', h.name),
+        width = coalesce((p_fields ->> 'width')::numeric, h.width),
+        height = coalesce((p_fields ->> 'height')::numeric, h.height),
+        pos_x = coalesce((p_fields ->> 'pos_x')::numeric, h.pos_x),
+        pos_y = coalesce((p_fields ->> 'pos_y')::numeric, h.pos_y),
+        preset = coalesce(p_fields ->> 'preset', h.preset),
+        -- null is a value here: it makes the hall a rectangle again.
+        geometry = case when p_fields ? 'geometry'
+          then nullif(p_fields -> 'geometry', 'null'::jsonb) else h.geometry end
+    where h.id = p_id and h.wedding_id = p_wedding_id;
+  elsif p_kind = 'table' then
+    update public.tables t
+    set name = coalesce(p_fields ->> 'name', t.name),
+        shape = coalesce(p_fields ->> 'shape', t.shape),
+        capacity = coalesce((p_fields ->> 'capacity')::integer, t.capacity),
+        width = coalesce((p_fields ->> 'width')::numeric, t.width),
+        height = coalesce((p_fields ->> 'height')::numeric, t.height),
+        rotation = coalesce((p_fields ->> 'rotation')::smallint, t.rotation),
+        pos_x = coalesce((p_fields ->> 'pos_x')::numeric, t.pos_x),
+        pos_y = coalesce((p_fields ->> 'pos_y')::numeric, t.pos_y),
+        hall_id = coalesce((p_fields ->> 'hall_id')::uuid, t.hall_id),
+        -- Chairs dragged by hand are stored in metres from the table's corner,
+        -- so they mean nothing once its outline changes.
+        seats = case
+          when p_fields ? 'seats' then p_fields -> 'seats'
+          when p_fields ?| array['shape', 'width', 'height', 'rotation'] then '[]'::jsonb
+          else t.seats end
+    where t.id = p_id and t.wedding_id = p_wedding_id;
+
+    -- A guest pinned to a chair that is gone stays at the table, unpinned.
+    update public.guests g
+    set seat_id = null
+    from public.tables t
+    where t.id = p_id and g.table_id = t.id and g.wedding_id = p_wedding_id
+      and substring(g.seat_id from '^seat-(\d+)$')::integer >= t.capacity;
+  elsif p_kind = 'fixture' then
+    update public.fixtures f
+    set name = coalesce(p_fields ->> 'name', f.name),
+        shape = coalesce(p_fields ->> 'shape', f.shape),
+        width = coalesce((p_fields ->> 'width')::numeric, f.width),
+        height = coalesce((p_fields ->> 'height')::numeric, f.height),
+        rotation = coalesce((p_fields ->> 'rotation')::smallint, f.rotation),
+        pos_x = coalesce((p_fields ->> 'pos_x')::numeric, f.pos_x),
+        pos_y = coalesce((p_fields ->> 'pos_y')::numeric, f.pos_y),
+        hall_id = coalesce((p_fields ->> 'hall_id')::uuid, f.hall_id)
+    where f.id = p_id and f.wedding_id = p_wedding_id;
+  end if;
+end;
+$$;
+
+-- p_changes: [{ "kind": "hall" | "table" | "fixture", "id"?, "add"?, "fields": {...} }]
+-- Fields are the ones in layout_state. A fixture without an id is added. So is a
+-- hall with "add", under the id it comes with, because tables in the same call
+-- have to name it. Tables are added with agent_add_tables.
+--
+-- The connector checks walls and overlaps before it calls this (mcp/arrange.ts),
+-- for the same reason as in agent_add_tables. All of it is saved, or none.
+create function public.agent_change_layout(p_wedding_id uuid, p_changes jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  item jsonb;
+  fields jsonb;
+  kind text;
+  target uuid;
+  before jsonb;
+  log jsonb := '[]'::jsonb;
+  added jsonb := '[]'::jsonb;
+  largest numeric;
+begin
+  perform public.require_wedding_editor(p_wedding_id);
+  perform 1 from public.weddings where id = p_wedding_id for update;
+
+  if jsonb_typeof(p_changes) is distinct from 'array'
+     or jsonb_array_length(p_changes) not between 1 and 300 then
+    raise exception 'send between 1 and 300 changes' using errcode = '22023';
+  end if;
+
+  for item in select * from jsonb_array_elements(p_changes) loop
+    kind := item ->> 'kind';
+    target := (item ->> 'id')::uuid;
+    fields := coalesce(item -> 'fields', '{}'::jsonb) - 'seats';
+
+    if kind is null or kind not in ('hall', 'table', 'fixture') then
+      raise exception 'kind must be hall, table or fixture' using errcode = '22023';
+    end if;
+    largest := case kind when 'hall' then 500 else 100 end;
+    if (fields ->> 'width')::numeric not between 0.1 and largest
+       or (fields ->> 'height')::numeric not between 0.1 and largest then
+      raise exception 'a % is between 0.1 and % metres long and wide', kind, largest
+        using errcode = '22023';
+    end if;
+    if char_length(fields ->> 'name') > 80 then
+      raise exception 'a name is longer than 80 characters' using errcode = '22023';
+    end if;
+    if (fields ->> 'capacity')::integer not between 1 and 60 then
+      raise exception 'a table seats between 1 and 60' using errcode = '22023';
+    end if;
+    if fields ->> 'shape' not in ('round', 'rectangular') and kind = 'table'
+       or fields ->> 'shape' not in ('rectangle', 'circle', 'rounded') and kind = 'fixture' then
+      raise exception 'unknown shape' using errcode = '22023';
+    end if;
+
+    if fields ->> 'preset' not in ('rectangle', 'l-shape', 'u-shape', 'custom') then
+      raise exception 'unknown shape' using errcode = '22023';
+    end if;
+    if jsonb_typeof(fields -> 'geometry') not in ('null', 'object')
+       or jsonb_typeof(fields -> 'geometry') = 'object' and (
+         jsonb_typeof(fields #> '{geometry,vertices}') is distinct from 'array'
+         or jsonb_array_length(fields #> '{geometry,vertices}') not between 3 and 60
+         or exists (
+           select 1 from jsonb_array_elements(fields #> '{geometry,vertices}') v
+           where jsonb_typeof(v -> 'x') is distinct from 'number'
+              or jsonb_typeof(v -> 'y') is distinct from 'number'
+              or (v ->> 'x')::numeric not between 0 and 500
+              or (v ->> 'y')::numeric not between 0 and 500
+         )
+       ) then
+      raise exception 'an outline is 3 to 60 corners, in metres' using errcode = '22023';
+    end if;
+
+    if kind = 'hall' and coalesce((item ->> 'add')::boolean, false) then
+      if target is null or not fields ?& array['width', 'height'] then
+        raise exception 'a new hall needs an id and a size' using errcode = '22023';
+      end if;
+      if (select count(*) from public.halls h where h.wedding_id = p_wedding_id) >= 20 then
+        raise exception 'a wedding has at most 20 halls' using errcode = '22023';
+      end if;
+      insert into public.halls (
+        id, wedding_id, name, preset, width, height, pos_x, pos_y, geometry
+      ) values (
+        target, p_wedding_id, coalesce(fields ->> 'name', ''),
+        coalesce(fields ->> 'preset', 'rectangle'),
+        (fields ->> 'width')::numeric, (fields ->> 'height')::numeric,
+        coalesce((fields ->> 'pos_x')::numeric, 0),
+        coalesce((fields ->> 'pos_y')::numeric, 0),
+        nullif(fields -> 'geometry', 'null'::jsonb)
+      );
+      before := null;
+      added := added || jsonb_build_object('id', target, 'name', coalesce(fields ->> 'name', ''));
+    elsif target is null then
+      if kind <> 'fixture' then
+        raise exception 'a % needs an id', kind using errcode = '22023';
+      end if;
+      if not fields ?& array['name', 'width', 'height', 'pos_x', 'pos_y', 'hall_id'] then
+        raise exception 'something new needs a name, a size, a place and a hall'
+          using errcode = '22023';
+      end if;
+      target := gen_random_uuid();
+      insert into public.fixtures (
+        id, wedding_id, hall_id, name, shape, width, height, rotation, pos_x, pos_y
+      ) values (
+        target, p_wedding_id, (fields ->> 'hall_id')::uuid, fields ->> 'name',
+        coalesce(fields ->> 'shape', 'rectangle'),
+        (fields ->> 'width')::numeric, (fields ->> 'height')::numeric,
+        coalesce((fields ->> 'rotation')::smallint, 0),
+        (fields ->> 'pos_x')::numeric, (fields ->> 'pos_y')::numeric
+      );
+      before := null;
+      added := added || jsonb_build_object('id', target, 'name', fields ->> 'name');
+    else
+      before := public.layout_state(p_wedding_id, kind, target);
+      if before is null then
+        raise exception '% % not found in this wedding', kind, target using errcode = 'P0002';
+      end if;
+      perform public.write_layout_state(p_wedding_id, kind, target, fields);
+    end if;
+
+    log := log || jsonb_build_object(
+      'kind', kind, 'id', target, 'before', before,
+      'after', public.layout_state(p_wedding_id, kind, target)
+    );
+  end loop;
+
+  insert into public.agent_layout_changes (wedding_id, changes) values (p_wedding_id, log);
+  delete from public.agent_layout_changes
+  where wedding_id = p_wedding_id
+    and id not in (
+      select id from public.agent_layout_changes
+      where wedding_id = p_wedding_id order by id desc limit 20
+    );
+
+  return jsonb_build_object(
+    'changed', jsonb_array_length(log) - jsonb_array_length(added),
+    'added', added,
+    'version', public.seating_version(p_wedding_id)
+  );
+end;
+$$;
+
+-- Takes back the latest agent_change_layout. Anything the couple has changed
+-- since is left the way they made it. Repeat to go further back.
+create function public.agent_undo_layout(p_wedding_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  change public.agent_layout_changes;
+  item jsonb;
+  before jsonb;
+  target uuid;
+  restored integer := 0;
+  skipped integer := 0;
+begin
+  perform public.require_wedding_editor(p_wedding_id);
+  perform 1 from public.weddings where id = p_wedding_id for update;
+
+  select * into change from public.agent_layout_changes
+  where wedding_id = p_wedding_id order by id desc limit 1;
+  if change.id is null then
+    return jsonb_build_object('undone', false, 'reason', 'nothing_to_undo');
+  end if;
+
+  -- Last change first, in case one call changed the same thing twice.
+  for item in
+    select value from jsonb_array_elements(change.changes) with ordinality
+    order by ordinality desc
+  loop
+    target := (item ->> 'id')::uuid;
+    before := nullif(item -> 'before', 'null'::jsonb);
+
+    if public.layout_state(p_wedding_id, item ->> 'kind', target)
+         is distinct from item -> 'after'
+       -- The hall it stood in is gone.
+       or (before ->> 'hall_id' is not null and not exists (
+         select 1 from public.halls h
+         where h.id = (before ->> 'hall_id')::uuid and h.wedding_id = p_wedding_id
+       )) then
+      skipped := skipped + 1;
+      continue;
+    end if;
+
+    if before is null and item ->> 'kind' = 'hall' then
+      -- What this change put in it has already gone back. Anything still there
+      -- was added later, so the hall stays.
+      delete from public.halls h
+      where h.id = target and h.wedding_id = p_wedding_id
+        and not exists (select 1 from public.tables t
+          where t.hall_id = h.id and t.deleted_at is null)
+        and not exists (select 1 from public.fixtures f
+          where f.hall_id = h.id and f.deleted_at is null);
+      if not found then
+        skipped := skipped + 1;
+        continue;
+      end if;
+    elsif before is null then
+      update public.fixtures set deleted_at = now()
+      where id = target and wedding_id = p_wedding_id;
+    else
+      -- Guests may have taken the extra seats in the meantime. Keep them.
+      if item ->> 'kind' = 'table' then
+        before := jsonb_set(before, '{capacity}', to_jsonb(greatest(
+          (before ->> 'capacity')::integer,
+          (select count(*)::integer from public.guests g
+           where g.table_id = target and g.deleted_at is null)
+        )));
+      end if;
+      perform public.write_layout_state(p_wedding_id, item ->> 'kind', target, before);
+    end if;
+    restored := restored + 1;
+  end loop;
+
+  delete from public.agent_layout_changes where id = change.id;
+
+  return jsonb_build_object(
+    'undone', true,
+    'restored', restored,
+    'changed_since_by_hand', skipped,
     'version', public.seating_version(p_wedding_id)
   );
 end;
@@ -761,12 +1106,16 @@ $$;
 revoke all on function public.require_wedding_editor(uuid) from public, anon, authenticated;
 revoke all on function public.seating_version(uuid) from public, anon, authenticated;
 revoke all on function public.move_guests(uuid, jsonb) from public, anon, authenticated;
+revoke all on function public.layout_state(uuid, text, uuid) from public, anon, authenticated;
+revoke all on function public.write_layout_state(uuid, text, uuid, jsonb) from public, anon, authenticated;
 
 revoke all on function public.agent_list_weddings() from public, anon;
 revoke all on function public.agent_get_plan(uuid) from public, anon;
 revoke all on function public.agent_upsert_guests(uuid, jsonb) from public, anon;
 revoke all on function public.agent_set_rules(uuid, jsonb, jsonb) from public, anon;
 revoke all on function public.agent_add_tables(uuid, jsonb) from public, anon;
+revoke all on function public.agent_change_layout(uuid, jsonb) from public, anon;
+revoke all on function public.agent_undo_layout(uuid) from public, anon;
 revoke all on function public.agent_apply_seating(uuid, jsonb, text, boolean) from public, anon;
 revoke all on function public.agent_undo_seating(uuid) from public, anon;
 
@@ -775,5 +1124,7 @@ grant execute on function public.agent_get_plan(uuid) to authenticated;
 grant execute on function public.agent_upsert_guests(uuid, jsonb) to authenticated;
 grant execute on function public.agent_set_rules(uuid, jsonb, jsonb) to authenticated;
 grant execute on function public.agent_add_tables(uuid, jsonb) to authenticated;
+grant execute on function public.agent_change_layout(uuid, jsonb) to authenticated;
+grant execute on function public.agent_undo_layout(uuid) to authenticated;
 grant execute on function public.agent_apply_seating(uuid, jsonb, text, boolean) to authenticated;
 grant execute on function public.agent_undo_seating(uuid) to authenticated;

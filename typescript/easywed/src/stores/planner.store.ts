@@ -31,6 +31,7 @@ import {
 } from "@/lib/sync/mutations"
 import {
   clampRectIntoHall,
+  nextHallPosition,
   rectInsidePolygon,
   round3,
   scaleVertices,
@@ -138,29 +139,6 @@ export interface Hall {
   // same convention as entity geometry. Present iff preset != "rectangle" -
   // the DB CHECK enforces the same invariant.
   geometry?: Geometry
-}
-
-// Where a newly added hall lands: two halls per row ("1 2 / 3 4"), so the
-// fit-to-view zoom stays readable as halls accumulate - a single long strip
-// shrinks everything until the dimension labels (fixed screen px, just
-// outside each hall's top/left edge) collide with the neighbouring hall.
-// Odd count → beside the last hall; even count → a new row under everything,
-// left-aligned with the leftmost hall. The gap leaves room for those labels.
-// This is only the starting spot - halls are freely draggable afterwards.
-const HALL_GAP = 3
-
-export const nextHallPosition = (halls: Array<Hall>): Position => {
-  if (halls.length === 0) return { x: 0, y: 0 }
-  const last = halls[halls.length - 1]
-  if (halls.length % 2 === 1) {
-    return {
-      x: last.position.x + last.size.width + HALL_GAP,
-      y: last.position.y,
-    }
-  }
-  const minX = Math.min(...halls.map((h) => h.position.x))
-  const maxY = Math.max(...halls.map((h) => h.position.y + h.size.height))
-  return { x: minX, y: maxY + HALL_GAP }
 }
 
 // Free-form dietary tag. The offered pills come from `DIETARY_PRESETS` in
