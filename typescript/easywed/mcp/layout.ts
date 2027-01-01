@@ -99,10 +99,10 @@ const findSpot = (
  * A table or fixture whose hall is missing stands in the first one, because
  * that is where the app draws it (see isOrphan in loadWedding.ts).
  */
-const inKnownHall = (
-  rects: Array<PlacedRect>,
-  halls: Array<HallArea>
-): Array<PlacedRect> => {
+export const inKnownHall = <T extends PlacedRect>(
+  rects: Array<T>,
+  halls: Array<{ id: string }>
+): Array<T> => {
   const known = new Set<string | null>(halls.map((h) => h.id))
   return rects.map((rect) =>
     known.has(rect.hall_id) ? rect : { ...rect, hall_id: halls[0]?.id ?? null }

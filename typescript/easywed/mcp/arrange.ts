@@ -1,4 +1,4 @@
-import { sizeForCapacity } from "./layout"
+import { inKnownHall, sizeForCapacity } from "./layout"
 import type { HallArea, PlacedRect, TableShape } from "./layout"
 import type { Position, Size } from "@/stores/planner.store"
 import {
@@ -243,8 +243,6 @@ export const arrange = (
   const changes: Array<LayoutChange> = []
 
   const halls = new Map(plan.halls.map((hall) => [hall.id, hall]))
-  const tables = new Map(plan.tables.map((table) => [table.id, table]))
-  const fixtures = new Map(plan.fixtures.map((f) => [f.id, f]))
   const resizedHalls = new Set<string>()
   const touched = new Set<string>()
 
@@ -337,6 +335,28 @@ export const arrange = (
     }
   }
 
+  const knownHalls = [...halls.values()]
+  const tables = new Map(
+    inKnownHall(plan.tables, knownHalls).map((table) => [table.id, table])
+  )
+  const fixtures = new Map(
+    inKnownHall(plan.fixtures, knownHalls).map((f) => [f.id, f])
+  )
+  const strays = new Set(
+    [...plan.tables, ...plan.fixtures]
+      .filter((item) => !item.hall_id || !halls.has(item.hall_id))
+      .map((item) => item.id)
+  )
+  // Saves the hall of a stray along with its change. Left to the app to fill in,
+  // it would look like a change made by hand, and undo_layout would skip it.
+  const changedItem = (
+    before: PlacedRect & { id: string },
+    after: PlacedRect
+  ) => ({
+    ...changedFields(before, after),
+    ...(strays.has(before.id) ? { hall_id: after.hall_id } : {}),
+  })
+
   for (const { id, ...fields } of request.tables) {
     const table = tables.get(id)
     if (!table) {
@@ -383,7 +403,7 @@ export const arrange = (
     const next = place(table, resized)
     tables.set(id, next)
     touched.add(id)
-    record("table", id, changedFields(table, next))
+    record("table", id, changedItem(table, next))
   }
 
   for (const { id, ...fields } of request.fixtures) {
@@ -417,7 +437,7 @@ export const arrange = (
       const next = place(current, resized)
       fixtures.set(current.id, next)
       touched.add(current.id)
-      record("fixture", current.id, changedFields(current, next))
+      record("fixture", current.id, changedItem(current, next))
       continue
     }
 

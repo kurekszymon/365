@@ -126,6 +126,46 @@ describe("arrange", () => {
     expect(problems).toEqual([])
   })
 
+  it.each([
+    ["no hall", null],
+    ["a hall that is gone", "deleted"],
+  ])("treats a table with %s as standing in the first one", (_, hall_id) => {
+    const stray = plan({
+      tables: [table("a", 1, 1), table("b", 5, 1, { hall_id })],
+    })
+
+    const onto = ask({ tables: [{ id: "a", center_x: 5.75, center_y: 1.75 }] })
+    expect(codes(arrange(stray, onto).problems)).toEqual(["tables_overlap"])
+
+    const shrink = ask({ halls: [{ id: "hall", width: 4 }] })
+    expect(codes(arrange(stray, shrink).problems)).toEqual(["outside_hall"])
+  })
+
+  it("saves the hall of a stray it changes, and leaves the others be", () => {
+    const { changes, problems } = arrange(
+      plan({
+        tables: [
+          table("a", 1, 1, { hall_id: null }),
+          table("b", 5, 1, { hall_id: null }),
+        ],
+        fixtures: [{ ...floor, hall_id: null }],
+      }),
+      ask({
+        tables: [{ id: "a", center_x: 1.75, center_y: 6 }],
+        fixtures: [{ id: "floor", center_x: 12 }],
+      })
+    )
+    expect(problems).toEqual([])
+    expect(changes).toEqual([
+      { kind: "table", id: "a", fields: { hall_id: "hall", pos_y: 5.25 } },
+      {
+        kind: "fixture",
+        id: "floor",
+        fields: { hall_id: "hall", pos_x: 10.5 },
+      },
+    ])
+  })
+
   it("lets tables touch, and warns when nobody could get between them", () => {
     const at = (center_x: number) =>
       arrange(plan(), ask({ tables: [{ id: "a", center_x }] }))
