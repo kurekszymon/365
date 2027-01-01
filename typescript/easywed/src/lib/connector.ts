@@ -9,4 +9,4 @@
 export const CONNECTOR_ANNOUNCED = false as boolean
 
 /** What people paste into their assistant. */
-export const CONNECTOR_URL = "https://mcp.easywed.app/mcp"
+export const CONNECTOR_URL = "https://mcp.easywed.app"

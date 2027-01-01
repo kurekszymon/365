@@ -16,6 +16,8 @@ The assistant reads the spreadsheet and does the thinking. easywed stores the pl
 | Disconnecting                                   | Settings, `ConnectedAppsSection`                                 |
 | Reload on returning to the tab                  | `src/hooks/useReloadOnReturn.ts`                                 |
 
+The address is `https://mcp.easywed.app`, with no path. Assistants connect there. A person who opens it in a browser gets a page from `mcp/page.ts` with the address to copy and a link to the planner.
+
 The Worker holds no secrets and no service role key. It passes the couple's own token on to Postgres, and every decision about access is made there.
 
 ## Tools
@@ -69,8 +71,10 @@ The consent page and the privacy policy both list what an assistant can and can'
 3. `supabase start`, `pnpm dev`, then:
 
 ```sh
-pnpm run mcp:dev --var SUPABASE_URL:http://127.0.0.1:54321 --var SUPABASE_KEY:<publishable key> --var APP_URL:http://localhost:3000
+pnpm run mcp:dev --var SUPABASE_URL:http://127.0.0.1:54321 --var SUPABASE_KEY:<publishable key> --var APP_URL:http://localhost:3000 --local-upstream localhost:8787
 ```
+
+The connector is then at `http://localhost:8787`. Without `--local-upstream` the Worker gives its address as `mcp.easywed.app`, and an assistant that compares the two may refuse it.
 
 ## Before launch
 
@@ -90,7 +94,7 @@ Two steps, because § 16 of the terms wants new terms published and emailed 14 d
 2. `pnpm dlx wrangler secret put SUPABASE_KEY -c mcp/wrangler.jsonc`, then `pnpm run mcp:deploy`. The custom domain `mcp.easywed.app` is created by the deploy.
 3. Check that the Auth version is at least v2.198.0.
 4. In the Supabase dashboard, check that the site URL is `https://easywed.app`, set the OAuth authorization path to `/oauth/consent`, then enable the OAuth server and dynamic client registration.
-5. Add `https://mcp.easywed.app/mcp` as a custom connector in Claude and go through the whole flow with a test wedding.
+5. Add `https://mcp.easywed.app` as a custom connector in Claude and go through the whole flow with a test wedding.
 6. Do the same from ChatGPT. The site names both, and it has only been tried with a scripted client.
 7. Announce it in a release of its own: set `CONNECTOR_ANNOUNCED` in `src/lib/connector.ts` to `true`. That shows the connector in the planner's assistant panel and on the landing page. Nothing on the site mentions it before that, apart from the terms, the policy and the 1.4 notes.
 

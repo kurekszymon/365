@@ -9,6 +9,7 @@
 - retyping a table's capacity from 4 to 12 no longer unseats people on the way through "1", it applies when you leave the field
 - 1.4.0, prepared, not released: publishes the new terms and policy with the connector still off. turning it on comes after the 14 days, `docs/mcp.md`
 - `release:check` compares the legal dates with the last tag: new terms need 14 full days, a new policy carries the release date
+- the connector's address is just `mcp.easywed.app`, no `/mcp`. opened in a browser it shows a page with the address to copy and a way to the planner, `mcp/page.ts`
 - the connector's database functions have tests, `mcp/database.test.ts`. they sign their own token, so the oauth server can stay off locally
 - ai connector, not launched: an mcp server in `mcp/` so a couple can plan from claude or chatgpt. saves guests, tables, rules about who sits with whom, and seating that the database checks before it takes it. `docs/mcp.md` has the whole thing and the launch checklist
 - an assistant's token can only call `agent_*` functions, `restrict_oauth_clients` runs before every postgrest request. supabase scopes don't limit anything in the database
