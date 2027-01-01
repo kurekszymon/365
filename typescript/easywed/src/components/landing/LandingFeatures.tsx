@@ -9,6 +9,7 @@ import {
 import { useTranslation } from "react-i18next"
 import type { LucideIcon } from "lucide-react"
 import type { Lang } from "./LocaleLanding"
+import { CONNECTOR_ANNOUNCED } from "@/lib/connector"
 
 // The rest of the app, as one-liners. This used to be a six-card grid of the
 // headline features; the hero and the two story rows now carry those, so what
@@ -20,7 +21,10 @@ const FEATURES: Array<{ key: string; icon: LucideIcon }> = [
   { key: "print", icon: Printer },
   { key: "invite", icon: HeartHandshake },
   { key: "reminders", icon: BellRing },
-  { key: "assistant", icon: Sparkles },
+  {
+    key: CONNECTOR_ANNOUNCED ? "assistant_apps" : "assistant",
+    icon: Sparkles,
+  },
   { key: "halls", icon: Layers },
 ]
 

@@ -16,6 +16,7 @@
 - assistants never get diets or notes, and can only set standard, vegetarian or vegan
 - privacy policy rewritten for the connector, in both languages. `launchReviewed` is back to false, so nothing deploys until someone has read it. terms too: § 10 ust. 9-14, § 9 ust. 2, a definition. they bind 14 days after an email to everyone, draft in `docs/terms-change-email.md`
 - cloudflare's per-request logs are off for the mcp worker, they keep ip addresses
+- the assistant panel and the landing page can point to claude and chatgpt, not only to an api key. hidden behind `CONNECTOR_ANNOUNCED` until the connector is on
 - the planner reloads when you come back to the tab. skipped while something is open or still saving
 - `/oauth/authorize` reads the request once: two reads at the same time race to claim it and the loser gets a 404
 

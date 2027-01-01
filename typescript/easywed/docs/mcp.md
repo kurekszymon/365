@@ -91,7 +91,8 @@ Two steps, because § 16 of the terms wants new terms published and emailed 14 d
 3. Check that the Auth version is at least v2.198.0.
 4. In the Supabase dashboard, check that the site URL is `https://easywed.app`, set the OAuth authorization path to `/oauth/consent`, then enable the OAuth server and dynamic client registration.
 5. Add `https://mcp.easywed.app/mcp` as a custom connector in Claude and go through the whole flow with a test wedding.
-6. Announce it in a release of its own.
+6. Do the same from ChatGPT. The site names both, and it has only been tried with a scripted client.
+7. Announce it in a release of its own: set `CONNECTOR_ANNOUNCED` in `src/lib/connector.ts` to `true`. That shows the connector in the planner's assistant panel and on the landing page. Nothing on the site mentions it before that, apart from the terms, the policy and the 1.4 notes.
 
 Turning the OAuth server off is the way to stop the connector quickly.
 
