@@ -21,7 +21,7 @@ export type Release = {
 // entry here plus a folder of the same name holding en.json and pl.json; the
 // test fails if the two disagree or if either language is short.
 export const RELEASES: Array<Release> = [
-  { id: "v1.4.0", version: "1.4.0", date: "2027-01-01", items: 4 },
+  { id: "v1.4", version: "1.4.0", date: "2027-01-01", items: 4 },
   { id: "v1.3.6", version: "1.3.6", date: "2026-12-30", items: 2 },
   { id: "v1.3.5", version: "1.3.5", date: "2026-12-30", items: 4 },
   { id: "v1.3.4", version: "1.3.4", date: "2026-12-30", items: 4 },
