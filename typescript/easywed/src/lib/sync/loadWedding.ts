@@ -26,8 +26,10 @@ import { useRemindersStore } from "@/stores/reminders.store"
 
 /**
  * `canCommit` is for reloading a wedding that is already on screen: it is asked
- * once the data is here and again before the plan is replaced, and a `false`
- * drops the result, so a reload never overwrites something typed meanwhile.
+ * once the data is here, and a `false` drops the result, so a reload never
+ * overwrites something typed meanwhile. Everything from that check to the last
+ * store write has to stay synchronous, and the repair writes come after it:
+ * they count as write activity, which is what `canCommit` looks at.
  */
 export const loadWedding = async (
   id: string,
@@ -192,25 +194,22 @@ export const loadWedding = async (
   // null hall_id or a non-null one pointing at a hall absent from this
   // wedding's hall list. Adopt both into the first hall - creating a default
   // one when entities exist but no hall does - and repair the rows in the
-  // background. The fallback insert is awaited: the orphan backfill below and
-  // any user mutation against the adoptive hall reference its id, so it must
-  // exist server-side first or they FK-violate.
+  // background, once the stores are filled.
   //
   // Known race: two clients loading a hall-less wedding at once each insert
   // their own fallback hall, leaving a duplicate. Accepted - the state is
   // already anomalous and the surplus hall is visible/deletable in the UI.
-  let adoptiveHallPersisted = true
+  let fallbackHall: Hall | null = null
   if (
     halls.length === 0 &&
     (tablesRes.data.length > 0 || fixturesRes.data.length > 0)
   ) {
-    const fallback: Hall = {
+    fallbackHall = {
       ...DEFAULT_HALL,
       id: crypto.randomUUID(),
       position: { x: 0, y: 0 },
     }
-    halls.push(fallback)
-    adoptiveHallPersisted = await insertHall(fallback)
+    halls.push(fallbackHall)
   }
   const adoptiveHallId = halls[0]?.id
   // A row is orphaned when its hall_id is null or points outside this
@@ -258,29 +257,9 @@ export const loadWedding = async (
     ...(f.geometry ? { geometry: f.geometry as unknown as Geometry } : {}),
   }))
 
-  if (hasOrphans && adoptiveHallId && adoptiveHallPersisted) {
-    for (const t of tablesRes.data)
-      if (isOrphan(t.hall_id))
-        void updateTablePos(
-          t.id,
-          Number(t.pos_x),
-          Number(t.pos_y),
-          adoptiveHallId
-        )
-    for (const f of fixturesRes.data)
-      if (isOrphan(f.hall_id))
-        void updateFixturePos(
-          f.id,
-          Number(f.pos_x),
-          Number(f.pos_y),
-          adoptiveHallId
-        )
-  }
-
   // hallZOrder reset: the raise order is per-wedding UI state, so a freshly
   // loaded wedding starts from creation order.
   // On a reload of the same wedding the couple keeps the order they raised.
-  if (!canCommit()) return
   const isReload = usePlannerStore
     .getState()
     .hallZOrder.some((hallId) => hallIds.has(hallId))
@@ -302,4 +281,30 @@ export const loadWedding = async (
   }))
 
   useRemindersStore.setState({ reminders })
+
+  // The fallback insert is awaited: the orphan backfill and any user mutation
+  // against the adoptive hall reference its id, so it must exist server-side
+  // first or they FK-violate. On a first load the page waits for this function,
+  // so nothing can be edited before then.
+  const adoptiveHallPersisted = fallbackHall
+    ? await insertHall(fallbackHall)
+    : true
+  if (hasOrphans && adoptiveHallId && adoptiveHallPersisted) {
+    for (const t of tablesRes.data)
+      if (isOrphan(t.hall_id))
+        void updateTablePos(
+          t.id,
+          Number(t.pos_x),
+          Number(t.pos_y),
+          adoptiveHallId
+        )
+    for (const f of fixturesRes.data)
+      if (isOrphan(f.hall_id))
+        void updateFixturePos(
+          f.id,
+          Number(f.pos_x),
+          Number(f.pos_y),
+          adoptiveHallId
+        )
+  }
 }
