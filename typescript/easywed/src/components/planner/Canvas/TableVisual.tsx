@@ -78,7 +78,7 @@ export const TableVisual = ({
           : undefined,
         // A drag outranks a selection, so a table dragged over a selected one
         // still comes out on top.
-        zIndex: transform ? 30 : raised ? 20 : undefined,
+        zIndex: transform ? 30 : raised ? 25 : undefined,
         printColorAdjust: "exact",
         WebkitPrintColorAdjust: "exact",
         ...style,

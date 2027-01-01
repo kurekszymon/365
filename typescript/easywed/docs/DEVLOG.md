@@ -5,6 +5,7 @@
 ### 01.01
 
 - the glow on a selected table shows again, `shadow-sm` was overriding it
+- a selected table sits above the hall label, which used to cover its buttons on a phone
 
 ### 30.12
 

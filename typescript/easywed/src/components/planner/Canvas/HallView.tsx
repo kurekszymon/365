@@ -133,27 +133,30 @@ const HallViewBase = ({
         />
       )}
 
-      {/* Entities, hall-marked like the floor so empty-floor clicks resolve
-          to the hall (deselect / context menu) exactly as before the split. */}
+      {/* Hall-marked like the floor so empty-floor clicks resolve to the hall
+          (deselect / context menu), also in the notches of a polygon hall. */}
       <div
         data-canvas-element-kind="hall"
         className="absolute top-0 left-0 z-10"
         style={{ width: widthPx, height: heightPx }}
-      >
-        {tables.map((table) => (
-          <DraggableTable
-            key={table.id}
-            table={table}
-            guestsAssigned={guestsByTableId.get(table.id)?.length ?? 0}
-            ppm={ppm}
-            seatGuests={guestsByTableId.get(table.id) ?? []}
-            showSeats={showSeats}
-          />
-        ))}
-        {fixtures.map((fixture) => (
-          <DraggableFixture key={fixture.id} fixture={fixture} ppm={ppm} />
-        ))}
-      </div>
+      />
+
+      {/* Entities sit directly in the hall's stacking context, not inside the
+          layer above: a selected one has to rise over the label chip (z-20),
+          which would otherwise cover its action buttons near the top. */}
+      {tables.map((table) => (
+        <DraggableTable
+          key={table.id}
+          table={table}
+          guestsAssigned={guestsByTableId.get(table.id)?.length ?? 0}
+          ppm={ppm}
+          seatGuests={guestsByTableId.get(table.id) ?? []}
+          showSeats={showSeats}
+        />
+      ))}
+      {fixtures.map((fixture) => (
+        <DraggableFixture key={fixture.id} fixture={fixture} ppm={ppm} />
+      ))}
 
       {!isMobile && (
         <>

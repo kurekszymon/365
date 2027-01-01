@@ -66,7 +66,7 @@ export const FixtureVisual = ({
         transform: transform
           ? `translate3d(${transform.x}px, ${transform.y}px, 0)`
           : undefined,
-        zIndex: transform ? 30 : raised ? 20 : undefined,
+        zIndex: transform ? 30 : raised ? 25 : undefined,
         printColorAdjust: "exact",
         WebkitPrintColorAdjust: "exact",
         ...style,
