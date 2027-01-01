@@ -96,6 +96,20 @@ const findSpot = (
 }
 
 /**
+ * A table or fixture whose hall is missing stands in the first one, because
+ * that is where the app draws it (see isOrphan in loadWedding.ts).
+ */
+const inKnownHall = (
+  rects: Array<PlacedRect>,
+  halls: Array<HallArea>
+): Array<PlacedRect> => {
+  const known = new Set<string | null>(halls.map((h) => h.id))
+  return rects.map((rect) =>
+    known.has(rect.hall_id) ? rect : { ...rect, hall_id: halls[0]?.id ?? null }
+  )
+}
+
+/**
  * Places every table, or none: a partly added set would leave the assistant
  * guessing which ones exist. `fitted` says how many found room before it gave
  * up, at the tightest spacing tried.
@@ -105,7 +119,7 @@ export const placeTables = (
   halls: Array<HallArea>,
   occupied: Array<PlacedRect>
 ): { tables: Array<PlacedTable> | null; fitted: number } => {
-  const obstacles = occupied.map(footprint)
+  const obstacles = inKnownHall(occupied, halls).map(footprint)
   let fitted = 0
 
   for (const clearance of CLEARANCES) {
