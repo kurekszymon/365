@@ -7,11 +7,14 @@
 - the glow on a selected table shows again, `shadow-sm` was overriding it
 - a selected table sits above the hall label, which used to cover its buttons on a phone
 - retyping a table's capacity from 4 to 12 no longer unseats people on the way through "1", it applies when you leave the field
+- 1.4.0, prepared, not released: publishes the new terms and policy with the connector still off. turning it on comes after the 14 days, `docs/mcp.md`
+- `release:check` compares the legal dates with the last tag: new terms need 14 full days, a new policy carries the release date
+- the connector's database functions have tests, `mcp/database.test.ts`. they sign their own token, so the oauth server can stay off locally
 - ai connector, not launched: an mcp server in `mcp/` so a couple can plan from claude or chatgpt. saves guests, tables, rules about who sits with whom, and seating that the database checks before it takes it. `docs/mcp.md` has the whole thing and the launch checklist
 - an assistant's token can only call `agent_*` functions, `restrict_oauth_clients` runs before every postgrest request. supabase scopes don't limit anything in the database
 - supabase auth before v2.198.0 let an assistant's token change the password. production is on v2.201.0, where it's a 403. the oauth server stays off until the privacy policy is rewritten anyway
 - assistants never get diets or notes, and can only set standard, vegetarian or vegan
-- privacy policy rewritten for the connector, in both languages. `launchReviewed` is back to false, so nothing deploys until someone has read it. the terms still need a change, listed in `docs/mcp.md`
+- privacy policy rewritten for the connector, in both languages. `launchReviewed` is back to false, so nothing deploys until someone has read it. terms too: § 10 ust. 9-14, § 9 ust. 2, a definition. they bind 14 days after an email to everyone, draft in `docs/terms-change-email.md`
 - cloudflare's per-request logs are off for the mcp worker, they keep ip addresses
 - the planner reloads when you come back to the tab. skipped while something is open or still saving
 - `/oauth/authorize` reads the request once: two reads at the same time race to claim it and the loser gets a 404
