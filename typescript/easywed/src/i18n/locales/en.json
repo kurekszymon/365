@@ -213,7 +213,8 @@
   "terms.definitions.c16": "User - a person using the App, whether in Guest Mode or through an Account,",
   "terms.definitions.c17": "Provider - as defined in § 1(4) of the Terms,",
   "terms.definitions.c18": "Consumer Rights Act - the Act of 30 May 2014 on Consumer Rights,",
-  "terms.definitions.c19": "Electronic Services Act - as defined in § 1(3) of the Terms.",
+  "terms.definitions.c19": "Electronic Services Act - as defined in § 1(3) of the Terms,",
+  "terms.definitions.c20": "External Assistant - third-party software using an artificial intelligence model (e.g. Claude or ChatGPT) which the User connects to their Account on the basis described in § 10(9)-(14) of the Terms.",
 
   "terms.technical.title": "Technical requirements, rules of use and security",
   "terms.technical.c1": "Using the App properly requires all of the following:",
@@ -343,7 +344,7 @@
 
   "terms.content.title": "User Content and Reviews",
   "terms.content.c1": "The User enters User Content into the App themselves and bears full responsibility for it, including for the compliance of its processing with personal data protection law.",
-  "terms.content.c2": "User Content is not publicly available. It can be read and changed only by the User and the people they have invited to a given wedding, to the extent allowed by the role assigned to them.",
+  "terms.content.c2": "User Content is not publicly available. It can be read and changed only by the User and the people they have invited to a given wedding, to the extent allowed by the role assigned to them. If a person with access to a wedding connects an External Assistant to their Account, it acts on their behalf and within their permissions, on the basis set out in § 10(9)-(14) of the Terms.",
   "terms.content.c3": "When entering guest data, the User should limit themselves to information genuinely needed to plan the reception. In the dietary field the User should not state the reason for a diet, in particular any information about health or religious belief.",
   "terms.content.c4": "It is prohibited to place in the App any User Content or Reviews:",
   "terms.content.c4.1": "containing untrue data, or contrary to the law, the Terms or good practice,",
@@ -373,7 +374,7 @@
   "terms.content.c15": "Appeals are examined within 14 (fourteen) days of receipt. The Provider notifies the appellant of the outcome by email.",
   "terms.content.c16": "The Provider does not monitor User Content on its own initiative and is under no obligation to review it; User Content is not disseminated to the public.",
 
-  "terms.ai.title": "AI Assistant",
+  "terms.ai.title": "AI Assistant and External Assistant",
   "terms.ai.c1": "The App offers an optional AI Assistant. The Provider does not supply an artificial intelligence model, is not its provider and does not place it on the market; it supplies only an interface allowing the User to connect the App to a model provider of their own choosing.",
   "terms.ai.c2": "To use the AI Assistant, the User supplies their own API key to a chosen provider. The key is stored solely in the User's browser local storage and is not sent to the Provider's servers.",
   "terms.ai.c3": "The User's prompts, and the fragments of User Content sent with them, go directly from the User's browser to the chosen model provider. They do not pass through the Provider's infrastructure and are not recorded by it.",
@@ -385,6 +386,12 @@
   "terms.ai.c6": "The Provider is not liable for the content of model output, for decisions taken on the basis of it, or for any infringement of third-party rights arising from that content.",
   "terms.ai.c7": "The Provider does not guarantee that output is unique or reproducible; similar content may be generated for other users, and generated content may not be protected by copyright.",
   "terms.ai.c8": "The User undertakes not to enter into the AI Assistant any data they do not wish to pass to the chosen model provider, in particular special category data within the meaning of art. 9 GDPR.",
+  "terms.ai.c9": "A User with an Account may connect an External Assistant to it through a server the Provider makes available for that purpose. The connection requires the User to sign in and approve it. Using an External Assistant in this way does not breach § 3(2)(1) and (3) or § 3(5) of the Terms.",
+  "terms.ai.c10": "The External Assistant acts on the User's instructions and within the User's permissions. It may read the wedding plan and make changes to it. The User Content it reads and changes passes through the Provider's infrastructure and is passed to the provider of the External Assistant; the Privacy policy describes the exact scope of that data.",
+  "terms.ai.c11": "The Provider is not the provider of the External Assistant, and that provider does not act on the Provider's behalf. Paragraphs 4-8 above apply accordingly to the use of an External Assistant.",
+  "terms.ai.c12": "The User should check the changes an External Assistant makes to the plan. While the External Assistant is connected, it can undo its most recent guest seatings on the User's instruction; the User can correct other changes themselves.",
+  "terms.ai.c13": "The connection covers every wedding the User has access to. Before connecting an External Assistant, a User who was invited to a wedding by another person should agree this with that person. A Business using the Venue Plan may connect an External Assistant only if the data processing agreement referred to in § 14(3) of the Terms provides for it.",
+  "terms.ai.c14": "The User may disconnect an External Assistant at any time in the Account settings. The Provider may temporarily suspend the option to connect External Assistants where this is necessary for the security of the data or the App; this does not limit the use of the App's other features.",
 
   "terms.liability.title": "Liability and service levels",
   "terms.liability.c1": "The Provider undertakes to supply the Service with due care.",

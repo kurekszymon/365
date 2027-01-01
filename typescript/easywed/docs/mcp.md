@@ -74,29 +74,33 @@ pnpm run mcp:dev --var SUPABASE_URL:http://127.0.0.1:54321 --var SUPABASE_KEY:<p
 
 ## Before launch
 
-1. **Read the privacy policy.** It now describes the connector (`privacy.connector.*` and the sections that mention it). Have a lawyer look at the questions below, set `privacyUpdated` in `src/lib/legal/config.ts` to the day it goes live, then set `launchReviewed` to `true`. Until then `deploy:pages` and `mcp:deploy` refuse to run. The policy promises an email to everyone with an account when it changes in a significant way.
-2. Add `/oauth/` to the URL blocklist for session replay in PostHog.
-3. `supabase db push`, then `pnpm run deploy:pages`.
-4. `pnpm dlx wrangler secret put SUPABASE_KEY -c mcp/wrangler.jsonc`, then `pnpm run mcp:deploy`. The custom domain `mcp.easywed.app` is created by the deploy.
-5. Check that the Auth version is at least v2.198.0.
-6. In the Supabase dashboard, check that the site URL is `https://easywed.app`, set the OAuth authorization path to `/oauth/consent`, then enable the OAuth server and dynamic client registration.
-7. Add `https://mcp.easywed.app/mcp` as a custom connector in Claude and go through the whole flow with a test wedding.
+Two steps, because § 16 of the terms wants new terms published and emailed 14 days before they bind. Until the second step the connector is deployed but nobody can connect.
 
-### Terms of service
+### 1. Release 1.4.0: the documents, connector off
 
-Not changed yet. Three places don't fit the connector:
+1. Have a lawyer read the terms, the privacy policy, the email and the questions below.
+2. Merge `main`.
+3. On the day of the release, set the date of `v1.4` in `releases.ts` and `privacyUpdated` to that day, and `termsEffective` to at least 15 days later. `release:check` refuses anything else. Then read `src/lib/legal/config.ts` and set `launchReviewed` to `true`.
+4. `supabase db push`, then `pnpm run deploy:pages`.
+5. Send the email the same day: `docs/terms-change-email.md`.
 
-- § 3 ust. 2 pkt 1 forbids bots and anything that automates processes, which is what a connected assistant does.
-- § 10 only covers the assistant with the couple's own API key, so its warnings about wrong answers and its liability limits don't reach the connector.
-- § 9 ust. 2 says only the couple and the people they invited can read the content.
+### 2. Once the new terms apply: turn it on
 
-A change goes through § 16: an email to every account, then 14 days before it takes effect. `termsEffective` moves with it, so don't edit it on its own.
+1. Add `/oauth/` to the URL blocklist for session replay in PostHog.
+2. `pnpm dlx wrangler secret put SUPABASE_KEY -c mcp/wrangler.jsonc`, then `pnpm run mcp:deploy`. The custom domain `mcp.easywed.app` is created by the deploy.
+3. Check that the Auth version is at least v2.198.0.
+4. In the Supabase dashboard, check that the site URL is `https://easywed.app`, set the OAuth authorization path to `/oauth/consent`, then enable the OAuth server and dynamic client registration.
+5. Add `https://mcp.easywed.app/mcp` as a custom connector in Claude and go through the whole flow with a test wedding.
+6. Announce it in a release of its own.
+
+Turning the OAuth server off is the way to stop the connector quickly.
 
 ### Questions for a lawyer
 
+- § 16 ust. 4 says contracts concluded before a change stay under the old terms, while ust. 3 and 5 say the new ones bind after 14 days unless the person leaves. Which one holds? If it is ust. 4, people with an account have to accept the new terms before they connect an assistant.
+- Nothing in the app asks anyone to accept a _changed_ version: the gate in `termsAcceptance.ts` only stops accounts that never accepted any. Is the email enough?
+- People who sign up during the 14 days accept terms that don't apply yet. Does the old version have to stay available until then?
 - Is legitimate interest the right basis for passing guests' names and a child's age group to the assistant's provider, and is a short balancing test on file?
 - Who is the recipient, legally, and what covers the transfer if data goes to the US directly? Anthropic and OpenAI name Irish companies as controllers for people in the EEA, in their privacy policies read on 01.01.2027.
-- Is a venue on the Venue Plan allowed to connect an assistant? Its clients' guests are covered by the data processing agreement, which doesn't mention one.
+- § 10 ust. 13 lets a venue connect an assistant only if its data processing agreement says so. Is that what we want?
 - Does the record of processing activities list the connector, and is a DPIA needed?
-
-Turning the OAuth server off is the way to stop the connector quickly.

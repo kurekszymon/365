@@ -213,7 +213,8 @@
   "terms.definitions.c16": "Usługobiorca - osoba korzystająca z Aplikacji, zarówno w Trybie Gościa, jak i za pośrednictwem Konta,",
   "terms.definitions.c17": "Usługodawca - termin zdefiniowany w § 1 ust. 4 Regulaminu,",
   "terms.definitions.c18": "Ustawa o prawach konsumenta - ustawa z dnia 30 maja 2014 r. o prawach konsumenta,",
-  "terms.definitions.c19": "Ustawa o świadczeniu usług drogą elektroniczną - termin zdefiniowany w § 1 ust. 3 Regulaminu.",
+  "terms.definitions.c19": "Ustawa o świadczeniu usług drogą elektroniczną - termin zdefiniowany w § 1 ust. 3 Regulaminu,",
+  "terms.definitions.c20": "Zewnętrzny Asystent - oprogramowanie podmiotu trzeciego korzystające z modelu sztucznej inteligencji (np. Claude lub ChatGPT), które Usługobiorca łączy ze swoim Kontem na zasadach opisanych w § 10 ust. 9-14 Regulaminu.",
 
   "terms.technical.title": "Wymagania techniczne, zasady korzystania i bezpieczeństwo",
   "terms.technical.c1": "W celu prawidłowego korzystania z Aplikacji niezbędne jest łącznie:",
@@ -343,7 +344,7 @@
 
   "terms.content.title": "Treści Usługobiorcy i Opinie",
   "terms.content.c1": "Usługobiorca wprowadza Treści Usługobiorcy do Aplikacji samodzielnie i ponosi za nie pełną odpowiedzialność, w tym za zgodność ich przetwarzania z przepisami o ochronie danych osobowych.",
-  "terms.content.c2": "Treści Usługobiorcy nie są publicznie dostępne. Może je odczytywać i zmieniać wyłącznie Usługobiorca oraz osoby, które sam zaprosił do danego wesela, w zakresie wynikającym z nadanej im roli.",
+  "terms.content.c2": "Treści Usługobiorcy nie są publicznie dostępne. Może je odczytywać i zmieniać wyłącznie Usługobiorca oraz osoby, które sam zaprosił do danego wesela, w zakresie wynikającym z nadanej im roli. Jeżeli osoba mająca dostęp do wesela połączy ze swoim Kontem Zewnętrznego Asystenta, działa on w jej imieniu i w granicach jej uprawnień, na zasadach określonych w § 10 ust. 9-14 Regulaminu.",
   "terms.content.c3": "Wprowadzając dane gości, Usługobiorca powinien ograniczyć się do informacji rzeczywiście potrzebnych do zaplanowania przyjęcia. W polu diety Usługobiorca nie powinien podawać przyczyny diety, w szczególności informacji o stanie zdrowia lub przekonaniach religijnych.",
   "terms.content.c4": "Zabronione jest umieszczanie w Aplikacji Treści Usługobiorcy oraz Opinii:",
   "terms.content.c4.1": "zawierających nieprawdziwe dane albo sprzecznych z prawem, Regulaminem lub dobrymi obyczajami,",
@@ -373,7 +374,7 @@
   "terms.content.c15": "Odwołania rozpatrywane są w terminie 14 (czternastu) dni od dnia otrzymania. O wyniku Usługodawca zawiadamia odwołującego się pocztą elektroniczną.",
   "terms.content.c16": "Usługodawca nie monitoruje z własnej inicjatywy Treści Usługobiorcy i nie ma obowiązku ich przeglądania; Treści Usługobiorcy nie stanowią treści rozpowszechnianych publicznie.",
 
-  "terms.ai.title": "Asystent AI",
+  "terms.ai.title": "Asystent AI i Zewnętrzny Asystent",
   "terms.ai.c1": "Aplikacja udostępnia opcjonalnego Asystenta AI. Usługodawca nie dostarcza modelu sztucznej inteligencji, nie jest jego dostawcą ani nie wprowadza go do obrotu; udostępnia jedynie interfejs pozwalający Usługobiorcy połączyć Aplikację z wybranym przez siebie dostawcą modelu.",
   "terms.ai.c2": "Aby korzystać z Asystenta AI, Usługobiorca podaje własny klucz API do wybranego dostawcy. Klucz przechowywany jest wyłącznie w pamięci lokalnej przeglądarki Usługobiorcy i nie jest przesyłany na serwery Usługodawcy.",
   "terms.ai.c3": "Zapytania Usługobiorcy oraz przekazywane wraz z nimi fragmenty Treści Usługobiorcy wysyłane są bezpośrednio z przeglądarki Usługobiorcy do wybranego dostawcy modelu. Nie przechodzą przez infrastrukturę Usługodawcy i nie są przez niego zapisywane.",
@@ -385,6 +386,12 @@
   "terms.ai.c6": "Usługodawca nie ponosi odpowiedzialności za treść wyników generowanych przez model, za decyzje podjęte na ich podstawie ani za ewentualne naruszenie praw osób trzecich wynikające z tych treści.",
   "terms.ai.c7": "Usługodawca nie gwarantuje unikalności ani powtarzalności wyników; podobne treści mogą zostać wygenerowane dla innych użytkowników, a wygenerowane treści mogą nie podlegać ochronie prawa autorskiego.",
   "terms.ai.c8": "Usługobiorca zobowiązuje się nie wprowadzać do Asystenta AI danych, których nie chce przekazać wybranemu dostawcy modelu, w szczególności danych szczególnych kategorii w rozumieniu art. 9 RODO.",
+  "terms.ai.c9": "Usługobiorca posiadający Konto może połączyć z nim Zewnętrznego Asystenta za pośrednictwem serwera udostępnionego w tym celu przez Usługodawcę. Połączenie wymaga zalogowania się i zatwierdzenia go przez Usługobiorcę. Korzystanie z Zewnętrznego Asystenta w ten sposób nie narusza § 3 ust. 2 pkt 1 i 3 ani § 3 ust. 5 Regulaminu.",
+  "terms.ai.c10": "Zewnętrzny Asystent działa na polecenie Usługobiorcy i w granicach jego uprawnień. Może odczytywać plan wesela oraz wprowadzać do niego zmiany. Odczytywane i zmieniane Treści Usługobiorcy przechodzą przez infrastrukturę Usługodawcy i są przekazywane dostawcy Zewnętrznego Asystenta; szczegółowy zakres tych danych opisuje Polityka prywatności.",
+  "terms.ai.c11": "Usługodawca nie jest dostawcą Zewnętrznego Asystenta, a dostawca ten nie działa na zlecenie Usługodawcy. Do korzystania z Zewnętrznego Asystenta stosuje się odpowiednio ust. 4-8 powyżej.",
+  "terms.ai.c12": "Usługobiorca powinien sprawdzić zmiany wprowadzone do planu przez Zewnętrznego Asystenta. Dopóki Zewnętrzny Asystent jest połączony, na polecenie Usługobiorcy może cofnąć ostatnie wykonane przez siebie rozsadzenia gości; pozostałe zmiany Usługobiorca może poprawić samodzielnie.",
+  "terms.ai.c13": "Połączenie obejmuje wszystkie wesela, do których Usługobiorca ma dostęp. Przed połączeniem Zewnętrznego Asystenta Usługobiorca, który został zaproszony do wesela przez inną osobę, powinien uzgodnić to z tą osobą. Przedsiębiorca korzystający z Planu dla Sal Weselnych może połączyć Zewnętrznego Asystenta tylko wtedy, gdy przewiduje to umowa powierzenia, o której mowa w § 14 ust. 3 Regulaminu.",
+  "terms.ai.c14": "Usługobiorca może w każdej chwili odłączyć Zewnętrznego Asystenta w ustawieniach Konta. Usługodawca może czasowo wstrzymać możliwość łączenia Zewnętrznych Asystentów, jeżeli jest to konieczne ze względu na bezpieczeństwo danych lub Aplikacji; nie ogranicza to korzystania z pozostałych funkcjonalności Aplikacji.",
 
   "terms.liability.title": "Odpowiedzialność i poziom usług",
   "terms.liability.c1": "Usługodawca zobowiązuje się świadczyć Usługę z dochowaniem należytej staranności.",

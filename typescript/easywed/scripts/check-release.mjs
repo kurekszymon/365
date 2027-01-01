@@ -24,9 +24,11 @@ import readline from "node:readline/promises"
 import {
   compareSemver,
   devlogHeading,
+  legalDateProblems,
   newestTag,
   orderingProblems,
   padVersion,
+  parseLegalDates,
   parseReleases,
   parseSemver,
   parseTagRefs,
@@ -313,6 +315,19 @@ if (previousTag) {
   )
 }
 
+// 3c. New terms give people 14 days, and a new policy carries the day it went
+//     live. Measured from the release date, which 3a holds to today - so a
+//     release that slips by a week can't keep the dates it was written with.
+if (previousTag) {
+  const legalConfig = `${LEGAL_DIR}/config.ts`
+  const problems = legalDateProblems(
+    parseLegalDates(git("show", `${previousTag}:./${legalConfig}`)),
+    parseLegalDates(fs.readFileSync(legalConfig, "utf8")),
+    latest.date
+  )
+  for (const problem of problems) errors.push(`${legalConfig}  ${problem}`)
+}
+
 // 4b. Not checks themselves - what changed since previousTag decides which
 //     conditional items the manual checklist asks (migrations → db push,
 //     legal config → change notice).
@@ -392,7 +407,9 @@ const checklist = [
       ]
     : []),
   ...(legalChanged
-    ? ["Legal config changed - checked whether the terms need a change notice"]
+    ? [
+        "Legal config changed - if the terms changed, the notice email (docs/terms-change-email.md) goes out today",
+      ]
     : []),
   ...(warnings.length
     ? ["Read every warning above and I'm fine with each"]

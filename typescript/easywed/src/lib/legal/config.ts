@@ -71,9 +71,11 @@ export const LEGAL_CONFIG = {
    * version that was never published under that date. Changing it later means
    * running the § 16 ust. 2 change procedure (notify by email, 14 days to
    * object), not editing this line.
+   * `release:check` refuses a release that moves it with less than 14 full days
+   * between the release and the new date.
    */
   dates: {
-    termsEffective: "2026-08-15",
+    termsEffective: "2027-01-16",
     /**
      * Set this to the day the policy describing the AI connector goes live,
      * not the day it was written.

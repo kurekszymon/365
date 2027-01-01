@@ -30,7 +30,7 @@ export const TERMS_SECTIONS: Array<TermsSection> = [
     id: "definitions",
     intro: true,
     paren: true,
-    clauses: Array.from({ length: 19 }, (_, i) => `c${i + 1}`),
+    clauses: Array.from({ length: 20 }, (_, i) => `c${i + 1}`),
   },
   {
     id: "technical",
@@ -104,7 +104,25 @@ export const TERMS_SECTIONS: Array<TermsSection> = [
       "c16",
     ],
   },
-  { id: "ai", clauses: ["c1", "c2", "c3", "c4", ["c5", 3], "c6", "c7", "c8"] },
+  {
+    id: "ai",
+    clauses: [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      ["c5", 3],
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+    ],
+  },
   {
     id: "liability",
     clauses: [
