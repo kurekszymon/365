@@ -6,6 +6,7 @@ import type {
   TableRotation,
   TableShape,
 } from "@/stores/planner.store"
+import { asOneStep } from "@/lib/history/recordLayout"
 import {
   DEFAULT_FIXTURE,
   DEFAULT_HALL,
@@ -423,33 +424,35 @@ export const tools = {
       // Pass the current occupants as the authoritative guest list. updateTable
       // treats a missing list as "no guests" and would unassign everyone seated
       // here (TablePanelContent passes assignedGuestIds for the same reason).
-      planner.updateTable(
-        input.id,
-        {
-          name: input.name?.trim() ?? table.name,
-          shape,
-          capacity: capacity ?? table.capacity,
+      asOneStep(usePlannerStore.getState, () => {
+        planner.updateTable(
+          input.id,
+          {
+            name: input.name?.trim() ?? table.name,
+            shape,
+            capacity: capacity ?? table.capacity,
+            size,
+            rotation,
+            hallId: table.hallId,
+            geometry: table.geometry,
+            seats: table.seats,
+          },
+          assignedIds
+        )
+        // updateTable keeps the existing position untouched, but a size/rotation
+        // change can push it outside the hall bounds (especially near an edge) -
+        // re-clamp and persist the corrected position if it moved.
+        const pos = clampPosition(
+          hall,
+          table.position.x,
+          table.position.y,
           size,
-          rotation,
-          hallId: table.hallId,
-          geometry: table.geometry,
-          seats: table.seats,
-        },
-        assignedIds
-      )
-      // updateTable keeps the existing position untouched, but a size/rotation
-      // change can push it outside the hall bounds (especially near an edge) -
-      // re-clamp and persist the corrected position if it moved.
-      const pos = clampPosition(
-        hall,
-        table.position.x,
-        table.position.y,
-        size,
-        rotation
-      )
-      if (pos.x !== table.position.x || pos.y !== table.position.y)
-        planner.updateTablePosition(input.id, pos.x, pos.y)
-      planner.saveTable(input.id)
+          rotation
+        )
+        if (pos.x !== table.position.x || pos.y !== table.position.y)
+          planner.updateTablePosition(input.id, pos.x, pos.y)
+        planner.saveTable(input.id)
+      })
       return ok(
         i18n.t("assistant.tool.result.table_updated", {
           label: tableLabel({ name: input.name ?? table.name, shape }),
@@ -459,8 +462,7 @@ export const tools = {
   }),
 
   delete_table: tool({
-    description:
-      "Delete a table. Asks the user to confirm before deleting (there is no undo).",
+    description: "Delete a table. Asks the user to confirm before deleting.",
     inputSchema: jsonSchema<IdInput>({
       type: "object",
       properties: { id: { type: "string" } },
@@ -639,27 +641,29 @@ export const tools = {
       )
       const hall = resolveHall(fixture.hallId)
       if (!hall) return noHall()
-      planner.updateFixture(input.id, {
-        name: input.name?.trim() ?? fixture.name,
-        shape,
-        size,
-        rotation,
-        hallId: fixture.hallId,
-        geometry: fixture.geometry,
+      asOneStep(usePlannerStore.getState, () => {
+        planner.updateFixture(input.id, {
+          name: input.name?.trim() ?? fixture.name,
+          shape,
+          size,
+          rotation,
+          hallId: fixture.hallId,
+          geometry: fixture.geometry,
+        })
+        // updateFixture keeps the existing position untouched, but a size/rotation
+        // change can push it outside the hall bounds (especially near an edge) -
+        // re-clamp and persist the corrected position if it moved.
+        const pos = clampPosition(
+          hall,
+          fixture.position.x,
+          fixture.position.y,
+          size,
+          rotation
+        )
+        if (pos.x !== fixture.position.x || pos.y !== fixture.position.y)
+          planner.updateFixturePosition(input.id, pos.x, pos.y)
+        planner.saveFixture(input.id)
       })
-      // updateFixture keeps the existing position untouched, but a size/rotation
-      // change can push it outside the hall bounds (especially near an edge) -
-      // re-clamp and persist the corrected position if it moved.
-      const pos = clampPosition(
-        hall,
-        fixture.position.x,
-        fixture.position.y,
-        size,
-        rotation
-      )
-      if (pos.x !== fixture.position.x || pos.y !== fixture.position.y)
-        planner.updateFixturePosition(input.id, pos.x, pos.y)
-      planner.saveFixture(input.id)
       return ok(
         i18n.t("assistant.tool.result.fixture_updated", {
           label: fixtureLabel({ name: input.name ?? fixture.name, shape }),
@@ -669,8 +673,7 @@ export const tools = {
   }),
 
   delete_fixture: tool({
-    description:
-      "Delete a fixture. Asks the user to confirm before deleting (there is no undo).",
+    description: "Delete a fixture. Asks the user to confirm before deleting.",
     inputSchema: jsonSchema<IdInput>({
       type: "object",
       properties: { id: { type: "string" } },
@@ -763,21 +766,23 @@ export const tools = {
         return notFound(i18n.t("assistant.tool.result.hall_missing"))
       const bad = invalidMeasures({ width: input.width, height: input.height })
       if (bad.length > 0) return rejectMeasures(bad)
-      planner.updateHall(input.id, {
-        ...(input.name !== undefined ? { name: input.name.trim() } : {}),
-        ...(input.floor !== undefined
-          ? { floor: truncFloor(input.floor) }
-          : {}),
-        ...(input.width != null || input.height != null
-          ? {
-              size: {
-                width: input.width ?? hall.size.width,
-                height: input.height ?? hall.size.height,
-              },
-            }
-          : {}),
+      asOneStep(usePlannerStore.getState, () => {
+        planner.updateHall(input.id, {
+          ...(input.name !== undefined ? { name: input.name.trim() } : {}),
+          ...(input.floor !== undefined
+            ? { floor: truncFloor(input.floor) }
+            : {}),
+          ...(input.width != null || input.height != null
+            ? {
+                size: {
+                  width: input.width ?? hall.size.width,
+                  height: input.height ?? hall.size.height,
+                },
+              }
+            : {}),
+        })
+        planner.saveHall(input.id)
       })
-      planner.saveHall(input.id)
       return ok(
         i18n.t("assistant.tool.result.hall_updated", {
           label: hallLabel({ name: input.name ?? hall.name }, index),

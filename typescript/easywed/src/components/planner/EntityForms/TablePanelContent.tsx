@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useShallow } from "zustand/react/shallow"
 import { TableNameField } from "./fields/TableNameField"
@@ -13,6 +13,9 @@ import { TableSeatMap } from "./fields/TableSeatMap"
 import { getSizeForShape, isDimensionsValidForShape } from "./fields/utils"
 import { getEffectiveSize, usePlannerStore } from "@/stores/planner.store"
 import { cn } from "@/lib/utils"
+import { useFormStep } from "@/hooks/useFormStep"
+
+const CAPACITY_DELAY_MS = 2000
 
 /**
  * Edit form for one table. Add flows don't come through here anymore - new
@@ -122,12 +125,34 @@ export const TablePanelContent = ({
   }
 
   const persist = () => saveTable(tableId)
+  useFormStep(
+    () => usePlannerStore.getState().tables.find((e) => e.id === tableId),
+    persist,
+    // Capacity waits for blur, which Escape skips.
+    () => {
+      if (form.capacity !== editedTable?.capacity) applyToStore(form)
+    }
+  )
 
   const update = (partial: Partial<typeof form>) => {
     const next = { ...form, ...partial }
     setForm(next)
     applyToStore(next)
   }
+
+  // A typed capacity applies on blur, or by itself after a pause. Only when
+  // everyone still fits, though: a pause after the "1" of "12" looks the same
+  // as meaning 1, and that would unseat people. No dependency list, so any
+  // further typing restarts the wait.
+  useEffect(() => {
+    if (form.capacity === editedTable?.capacity) return
+    if (form.capacity < editedAssignedGuestIds.length) return
+    const timer = setTimeout(() => {
+      applyToStore(form)
+      persist()
+    }, CAPACITY_DELAY_MS)
+    return () => clearTimeout(timer)
+  })
 
   const updateAndCommit = (partial: Partial<typeof form>) => {
     update(partial)

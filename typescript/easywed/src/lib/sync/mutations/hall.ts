@@ -47,6 +47,20 @@ export const insertHall = (hall: Hall): Promise<boolean> => {
   )
 }
 
+// Writes whole hall rows, inserting the ones that are gone. Halls are deleted
+// for real (unlike tables and fixtures), so undoing that is an insert.
+export const upsertHalls = (halls: Array<Hall>): Promise<boolean> => {
+  if (halls.length === 0) return Promise.resolve(true)
+  const weddingId = getWeddingId()
+  if (!weddingId) return Promise.resolve(false)
+  return run(
+    "upsertHalls",
+    supabase
+      .from("halls")
+      .upsert(halls.map((h) => ({ ...hallRow(h), wedding_id: weddingId })))
+  )
+}
+
 export const updateHallRow = (
   id: string,
   fields: {

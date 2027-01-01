@@ -182,7 +182,6 @@ export const HallSurface = ({
     halls,
     ppm,
     snapStep,
-    weddingId,
   })
 
   // Hall the currently-dragged entity belongs to - raised above the other

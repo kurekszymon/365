@@ -17,6 +17,7 @@ import {
   usePlannerStore,
 } from "@/stores/planner.store"
 import { usePanelStore } from "@/stores/panel.store"
+import { useFormStep } from "@/hooks/useFormStep"
 
 /**
  * Edit form for one fixture. Add flows don't come through here anymore - new
@@ -94,6 +95,10 @@ export const FixturePanelContent = ({ fixtureId }: { fixtureId: string }) => {
   }
 
   const persist = () => saveFixture(fixtureId)
+  useFormStep(
+    () => usePlannerStore.getState().fixtures.find((e) => e.id === fixtureId),
+    persist
+  )
 
   const update = (partial: Partial<typeof form>) => {
     const next = { ...form, ...partial }

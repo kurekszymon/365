@@ -6,12 +6,14 @@ import {
   Grid3x3Icon,
   RulerIcon,
 } from "lucide-react"
+import { HistoryControl } from "./HistoryControl"
 import type { GridStyle, SnapStep } from "@/stores/view.store"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { selectCanEdit, useGlobalStore } from "@/stores/global.store"
 import { useViewStore } from "@/stores/view.store"
 
 const GRID_ICON: Record<GridStyle, React.ReactNode> = {
@@ -29,7 +31,7 @@ const NEXT_GRID_STYLE: Record<GridStyle, GridStyle> = {
 const SNAP_STEPS: Array<SnapStep> = ["off", 0.1, 0.25, 0.5, 1]
 
 /**
- * Desktop-only top-right canvas toolbar: snap stepper, grid style cycler,
+ * Desktop-only top-right canvas toolbar: undo/redo, snap stepper, grid style cycler,
  * measure toggle (+ its mode switch while active) and the seats overlay
  * toggle. Reads/writes `view.store` directly - it's all view state - so
  * `Canvas` doesn't have to thread a dozen props through.
@@ -37,6 +39,7 @@ const SNAP_STEPS: Array<SnapStep> = ["off", 0.1, 0.25, 0.5, 1]
 export const CanvasToolbar = () => {
   const { t } = useTranslation()
 
+  const canEdit = useGlobalStore(selectCanEdit)
   const snapStep = useViewStore((state) => state.snapStep)
   const setSnapStep = useViewStore((state) => state.setSnapStep)
   const gridStyle = useViewStore((state) => state.gridStyle)
@@ -55,6 +58,8 @@ export const CanvasToolbar = () => {
       data-no-pan
       className="absolute top-3 right-3 z-20 flex max-w-[calc(100%-1.5rem)] flex-nowrap items-center justify-end gap-2"
     >
+      {canEdit && <HistoryControl />}
+
       <Tooltip>
         <TooltipTrigger asChild>
           <div className="flex shrink-0 items-center rounded-md border bg-background/80 text-[11px] text-muted-foreground backdrop-blur-sm">

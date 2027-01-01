@@ -15,6 +15,7 @@ import type { Guest, Table } from "@/stores/planner.store"
 import { cn } from "@/lib/utils"
 
 import { usePlannerStore } from "@/stores/planner.store"
+import { useHistoryStore } from "@/stores/history.store"
 import { usePanelStore } from "@/stores/panel.store"
 import { useClipboardStore } from "@/stores/clipboard.store"
 import { selectCanEdit, useGlobalStore } from "@/stores/global.store"
@@ -38,6 +39,10 @@ const DraggableTableBase = ({
 }: DraggableTableProps) => {
   const { t } = useTranslation()
   const isSelected = usePanelStore((state) => state.selectedId === table.id)
+  // Just changed by an undo/redo.
+  const isRevealed = useHistoryStore(
+    (state) => state.reveal?.ids.includes(table.id) ?? false
+  )
   const isMobile = useIsMobile()
   // While measuring, the canvas owns the pointer: tapping a table snaps the
   // measurement to it. Keep dnd-kit out of the way so a tap can't both drag the
@@ -74,7 +79,8 @@ const DraggableTableBase = ({
       showSeats={showSeats}
       className={cn(
         "z-10 cursor-grab touch-none active:cursor-grabbing",
-        isSelected && "border-planner-selected ring-5 ring-planner-selected/18"
+        isSelected && "border-planner-selected ring-5 ring-planner-selected/18",
+        isRevealed && "border-planner-selected ring-4 ring-planner-selected/40"
       )}
       {...listeners}
       {...attributes}

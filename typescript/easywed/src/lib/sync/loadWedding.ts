@@ -18,13 +18,19 @@ import {
   updateFixturePos,
   updateTablePos,
 } from "@/lib/sync/mutations"
+import { flushWrites } from "@/lib/sync/writeQueue"
 import { fetchDisplayNames } from "@/lib/sync/profile"
 import { DEFAULT_HALL, usePlannerStore } from "@/stores/planner.store"
 import { useAuthStore } from "@/stores/auth.store"
 import { useGlobalStore } from "@/stores/global.store"
+import { useHistoryStore } from "@/stores/history.store"
 import { useRemindersStore } from "@/stores/reminders.store"
 
 export const loadWedding = async (id: string, signal: AbortSignal) => {
+  // Edits still on their way belong to the wedding that's active now, and this
+  // read should see them.
+  await flushWrites()
+
   const userId = useAuthStore.getState().session?.user.id
 
   const [
@@ -269,6 +275,7 @@ export const loadWedding = async (id: string, signal: AbortSignal) => {
   // hallZOrder reset: the raise order is per-wedding UI state, so a freshly
   // loaded wedding starts from creation order.
   usePlannerStore.setState({ tables, guests, halls, fixtures, hallZOrder: [] })
+  useHistoryStore.getState().clear()
 
   const reminders: Array<Reminder> = remindersRes.data.map((r) => ({
     uuid: r.id,

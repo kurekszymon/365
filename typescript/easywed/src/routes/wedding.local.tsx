@@ -2,8 +2,10 @@ import { useEffect, useState } from "react"
 import { Outlet, createFileRoute } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 import { LOCAL_WEDDING_ID } from "@/lib/localWedding"
+import { flushWrites } from "@/lib/sync/writeQueue"
 import { DEFAULT_HALL, usePlannerStore } from "@/stores/planner.store"
 import { useGlobalStore } from "@/stores/global.store"
+import { useHistoryStore } from "@/stores/history.store"
 import { useRemindersStore } from "@/stores/reminders.store"
 
 // No requireAuth: this is the guest (no-login) planning route. State comes
@@ -20,40 +22,45 @@ function LocalWeddingLayout() {
   useEffect(() => {
     let cancelled = false
 
-    // Force the local-storage gate off before resetting in-memory state,
-    // regardless of what weddingId was already active - including a prior
-    // guest session revisited via client-side nav, where it'd already be the
-    // local sentinel. Otherwise the reset below would itself persist and
-    // wipe the real local snapshot before rehydrate() gets to read it back.
-    if (useGlobalStore.getState().weddingId === LOCAL_WEDDING_ID) {
-      useGlobalStore.setState({ weddingId: undefined })
-    }
+    // Edits still on their way belong to the wedding that's active now.
+    void flushWrites()
+      .then(() => {
+        if (cancelled) return
+        // Force the local-storage gate off before resetting in-memory state,
+        // regardless of what weddingId was already active - including a prior
+        // guest session revisited via client-side nav, where it'd already be the
+        // local sentinel. Otherwise the reset below would itself persist and
+        // wipe the real local snapshot before rehydrate() gets to read it back.
+        if (useGlobalStore.getState().weddingId === LOCAL_WEDDING_ID) {
+          useGlobalStore.setState({ weddingId: undefined })
+        }
 
-    // Reset in-memory state before rehydrating so a cloud wedding (or the
-    // previous guest session) left over from a client-side nav can't leak
-    // into this render.
-    usePlannerStore.setState({
-      tables: [],
-      guests: [],
-      fixtures: [],
-      halls: [],
-      hallZOrder: [],
-    })
-    useGlobalStore.setState({
-      role: "owner",
-      name: undefined,
-      date: undefined,
-      // A local wedding has no members table behind it - clearing this stops
-      // the previous cloud wedding's avatar stack showing in guest mode.
-      members: [],
-    })
-    useRemindersStore.setState({ reminders: [] })
+        // Reset in-memory state before rehydrating so a cloud wedding (or the
+        // previous guest session) left over from a client-side nav can't leak
+        // into this render.
+        usePlannerStore.setState({
+          tables: [],
+          guests: [],
+          fixtures: [],
+          halls: [],
+          hallZOrder: [],
+        })
+        useGlobalStore.setState({
+          role: "owner",
+          name: undefined,
+          date: undefined,
+          // A local wedding has no members table behind it - clearing this stops
+          // the previous cloud wedding's avatar stack showing in guest mode.
+          members: [],
+        })
+        useRemindersStore.setState({ reminders: [] })
 
-    void Promise.all([
-      usePlannerStore.persist.rehydrate(),
-      useGlobalStore.persist.rehydrate(),
-      useRemindersStore.persist.rehydrate(),
-    ])
+        return Promise.all([
+          usePlannerStore.persist.rehydrate(),
+          useGlobalStore.persist.rehydrate(),
+          useRemindersStore.persist.rehydrate(),
+        ])
+      })
       .catch((err: unknown) => {
         // A read/parse failure here (e.g. corrupted localStorage) must not
         // leave the guest stuck on the loading screen forever - fall back to
@@ -81,6 +88,9 @@ function LocalWeddingLayout() {
         const planner = usePlannerStore.getState()
         if (planner.halls.length === 0)
           planner.addHall(DEFAULT_HALL, { x: 0, y: 0 })
+
+        // After the starting hall, so it can't be undone away.
+        useHistoryStore.getState().clear()
 
         setResolved(true)
       })

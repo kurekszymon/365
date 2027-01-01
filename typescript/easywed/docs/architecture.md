@@ -20,9 +20,9 @@ The same planner UI serves both. `docs/guest-vs-account.md` is the feature matri
 
 The app uses a specific pattern that spans three places and is easy to miss:
 
-1. **Zustand stores** (`src/stores/*.ts`) hold the client state. Domain: `planner.store.ts` (halls/tables/fixtures/guests/seats, ~1.1k lines - the big one), `reminders.store.ts`, `global.store.ts` (current `weddingId`, wedding name/date, `role`, members, viewport), `auth.store.ts`, `profile.store.ts` (display name + terms status). UI/tooling: `dialog`, `panel`, `view`, `entityList`, `clipboard`, `measures`, `print`, `theme`, `ai` (BYO-key settings), `aiChat`.
+1. **Zustand stores** (`src/stores/*.ts`) hold the client state. Domain: `planner.store.ts` (halls/tables/fixtures/guests/seats, ~1.1k lines - the big one), `reminders.store.ts`, `global.store.ts` (current `weddingId`, wedding name/date, `role`, members, viewport), `auth.store.ts`, `profile.store.ts` (display name + terms status). UI/tooling: `dialog`, `panel`, `view`, `entityList`, `clipboard`, `measures`, `history`, `print`, `theme`, `ai` (BYO-key settings), `aiChat`.
 2. **`src/lib/sync/loadWedding.ts`** hydrates the planner/reminders/global stores from Supabase in one parallel `Promise.all`, given a wedding id. Called from `src/routes/wedding.$id.tsx` with an `AbortController`.
-3. **`src/lib/sync/mutations/`** - one module per entity (`wedding`, `hall`, `tables`, `guests`, `fixtures`, `reminders`, `layout`), re-exported from `mutations/index.ts`. Store actions optimistically update Zustand state first, then fire-and-forget the matching mutation (`void insertTable(...)`).
+3. **`src/lib/sync/mutations/`** - one module per entity (`wedding`, `hall`, `tables`, `guests`, `fixtures`, `reminders`, `layout`), re-exported from `mutations/index.ts`. Store actions optimistically update Zustand state first, then fire-and-forget the matching mutation through `enqueueWrite()` (`lib/sync/writeQueue.ts`), which sends planner writes one at a time in the order they were made. Without it an undo can overtake the write it reverses. Mutations read the active wedding when they run, so anything that switches weddings awaits `flushWrites()` first.
 
 **Everything funnels through `run()` in `mutations/shared.ts`.** It is the contract, and it does four things:
 
@@ -114,6 +114,18 @@ Reminders are **not** a route - they're a tab in the planner sidebar (`component
 - `PlannerPrintView.tsx` + `usePrintShortcut.ts` - the print/PDF surface driven by `print.store.ts`.
 
 Multi-hall: entity `position` is **hall-local meters** (top-left origin); the hall's world position is added at render time, so moving a hall never rewrites its children. Table shapes are `round`, `rectangular`, or `custom` (polygon `Geometry`); round uses `width` as diameter. Rotation is only `0 | 90`.
+
+### Undo/redo
+
+`history.store.ts` keeps the last 50 layout steps in memory; loading a wedding clears them. The code is in `src/lib/history/`:
+
+- `recordLayout.ts` compares the layout before and after an action and pushes a step if it changed. `withHistory` in `planner.store.ts` lists the recorded actions. An edit form (`useFormStep`) or an AI tool call is one step, whatever it does inside.
+- `layoutStep.ts` is the pure part: a step holds only what changed, so undoing a table move leaves seating done since alone.
+- `undoRedo.ts` applies a step to the store, saves it, and tells the canvas what to bring into view.
+
+Seating and guest actions are **deliberately not recorded**: undo must not change something the plan doesn't show. The one exception is guests displaced by the layout itself. Undoing a table's deletion seats its guests again unless they have a new table, and undoing a table's creation unseats whoever sits there and says how many.
+
+Halls are hard-deleted, so undoing that re-inserts the row with a new `created_at`. Unnamed halls can be numbered differently after a reload.
 
 ## Dialogs
 

@@ -33,6 +33,20 @@ export const insertTables = (tables: Array<Table>): Promise<boolean> => {
   return run("insertTables", supabase.from("tables").insert(rows))
 }
 
+// Brings soft-deleted tables back exactly as given. An upsert, so it also works
+// if the original insert never reached the database.
+export const restoreTables = (tables: Array<Table>): Promise<boolean> => {
+  if (tables.length === 0) return Promise.resolve(true)
+  const weddingId = getWeddingId()
+  if (!weddingId) return Promise.resolve(false)
+  const rows = tables.map((t) => ({
+    ...tableRow(t),
+    wedding_id: weddingId,
+    deleted_at: null,
+  }))
+  return run("restoreTables", supabase.from("tables").upsert(rows))
+}
+
 /**
  * Persists a whole table edit - attributes, seat overrides, and the roster with
  * each guest's pin - as one transaction.
