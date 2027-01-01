@@ -4,7 +4,7 @@ Lets a couple plan their wedding from Claude, ChatGPT or another assistant that 
 
 The assistant reads the spreadsheet and does the thinking. easywed stores the plan and checks it.
 
-**Not launched.** The OAuth server is off in production. See [Before launch](#before-launch).
+**Launches with 1.4.0.** Until then the OAuth server is off in production. See [Launch](#launch).
 
 ## Parts
 
@@ -81,27 +81,18 @@ pnpm run mcp:dev --var SUPABASE_URL:http://127.0.0.1:54321 --var SUPABASE_KEY:<p
 
 The connector is then at `http://localhost:8787`. Without `--local-upstream` the Worker gives its address as `mcp.easywed.app`, and an assistant that compares the two may refuse it.
 
-## Before launch
+## Launch
 
-Two steps, because § 16 of the terms wants new terms published and emailed 14 days before they bind. Until the second step the connector is deployed but nobody can connect.
-
-### 1. Release 1.4.0: the documents, connector off
+The connector goes live with release 1.4.0, without waiting for the new terms to start applying. The site announces it as soon as the pages are deployed, so do steps 3 to 7 in one sitting.
 
 1. Have a lawyer read the terms, the privacy policy, the email and the questions below.
-2. Merge `main`.
-3. On the day of the release, set the date of `v1.4` in `releases.ts` and `privacyUpdated` to that day, and `termsEffective` to at least 15 days later. `release:check` refuses anything else. Then read `src/lib/legal/config.ts` and set `launchReviewed` to `true`.
-4. `supabase db push`, then `pnpm run deploy:pages`.
-5. Send the email the same day: `docs/terms-change-email.md`.
-
-### 2. Once the new terms apply: turn it on
-
-1. Add `/oauth/` to the URL blocklist for session replay in PostHog.
-2. `pnpm dlx wrangler secret put SUPABASE_KEY -c mcp/wrangler.jsonc`, then `pnpm run mcp:deploy`. The custom domain `mcp.easywed.app` is created by the deploy.
-3. Check that the Auth version is at least v2.198.0.
-4. In the Supabase dashboard, check that the site URL is `https://easywed.app`, set the OAuth authorization path to `/oauth/consent`, then enable the OAuth server and dynamic client registration.
-5. Add `https://mcp.easywed.app` as a custom connector in Claude and go through the whole flow with a test wedding.
-6. Do the same from ChatGPT. The site names both, and it has only been tried with a scripted client.
-7. Announce it in a release of its own: set `CONNECTOR_ANNOUNCED` in `src/lib/connector.ts` to `true`. That shows the connector in the planner's assistant panel and on the landing page. Nothing on the site mentions it before that, apart from the terms, the policy and the 1.4 notes.
+2. Merge `main`. On the day of the release, set the date of `v1.4` in `releases.ts` and `privacyUpdated` to that day. `termsEffective` still has to be at least 15 days later, because § 16 ust. 3 gives people 14 days and `release:check` holds to it. Then read `src/lib/legal/config.ts` and set `launchReviewed` to `true`.
+3. Add `/oauth/` to the URL blocklist for session replay in PostHog.
+4. `supabase db push`. Then `pnpm dlx wrangler secret put SUPABASE_KEY -c mcp/wrangler.jsonc` and `pnpm run mcp:deploy`. The custom domain `mcp.easywed.app` is created by the deploy.
+5. Check that the Auth version is at least v2.198.0. In the Supabase dashboard, check that the site URL is `https://easywed.app`, set the OAuth authorization path to `/oauth/consent`, then enable the OAuth server and dynamic client registration.
+6. `pnpm run deploy:pages`. The consent page is part of the site, so nobody can connect before this.
+7. Add `https://mcp.easywed.app` as a custom connector in Claude and go through the whole flow with a test wedding. Do the same from ChatGPT: the site names both, and it has only been tried with a scripted client. If either fails, turn the OAuth server off and roll the site back, because it tells people they can connect.
+8. The email in `docs/terms-change-email.md` still says the connector won't be turned on before the new terms apply. Correct that before sending it.
 
 Turning the OAuth server off is the way to stop the connector quickly.
 

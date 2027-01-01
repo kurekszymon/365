@@ -14,7 +14,6 @@ import {
   isInsecureRemote,
   useAiStore,
 } from "@/stores/ai.store"
-import { CONNECTOR_ANNOUNCED } from "@/lib/connector"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -83,7 +82,7 @@ export const AiChatSettings = ({
 
   return (
     <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-4">
-      {CONNECTOR_ANNOUNCED && mode !== "local" && <ConnectAssistantCard />}
+      {mode !== "local" && <ConnectAssistantCard />}
       <div className="flex flex-col gap-1">
         <h3 className="font-heading text-sm font-semibold">
           {t("assistant.setup.title")}

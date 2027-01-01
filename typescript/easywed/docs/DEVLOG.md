@@ -8,6 +8,7 @@
 - a selected table sits above the hall label, which used to cover its buttons on a phone
 - retyping a table's capacity from 4 to 12 no longer unseats people on the way through "1", it applies when you leave the field
 - 1.4.0, prepared, not released: publishes the new terms and policy with the connector still off. turning it on comes after the 14 days, `docs/mcp.md`
+- 1.4.0, prepared, not released: the connector goes live with it, together with the new terms and policy, without waiting out the 14 days. steps in `docs/mcp.md`
 - `release:check` compares the legal dates with the last tag: new terms need 14 full days, a new policy carries the release date
 - an assistant can arrange the hall: move, resize and turn tables, add halls and draw their outline, add a dance floor or a stage. one call, checked against walls and overlaps, with its own undo. it couldn't before, which the first try with a real claude showed straight away
 - the connector's address is just `mcp.easywed.app`, no `/mcp`. opened in a browser it shows a page with the address to copy and a way to the planner, `mcp/page.ts`
@@ -18,7 +19,7 @@
 - assistants never get diets or notes, and can only set standard, vegetarian or vegan
 - privacy policy rewritten for the connector, in both languages. `launchReviewed` is back to false, so nothing deploys until someone has read it. terms too: § 10 ust. 9-14, § 9 ust. 2, a definition. they bind 14 days after an email to everyone, draft in `docs/terms-change-email.md`
 - cloudflare's per-request logs are off for the mcp worker, they keep ip addresses
-- the assistant panel and the landing page can point to claude and chatgpt, not only to an api key. hidden behind `CONNECTOR_ANNOUNCED` until the connector is on
+- the assistant panel and the landing page can point to claude and chatgpt, not only to an api key
 - the planner reloads when you come back to the tab. skipped while something is open or still saving
 - `/oauth/authorize` reads the request once: two reads at the same time race to claim it and the loser gets a 404
 
