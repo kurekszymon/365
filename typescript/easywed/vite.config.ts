@@ -45,6 +45,7 @@ const APP_ROUTES = [
   "/signup",
   "/settings",
   "/accept-terms",
+  "/oauth/consent",
   "/forgot-password",
   "/reset-password",
   "/wedding/local",

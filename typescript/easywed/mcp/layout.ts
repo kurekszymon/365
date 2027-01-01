@@ -1,0 +1,127 @@
+import type { Geometry, Position, Size } from "@/stores/planner.store"
+import { rectInsidePolygon, round3 } from "@/lib/geometry"
+
+// Finds sizes and free floor for tables an assistant asks for. It only says how
+// many people a table seats; working out metres is a job for code.
+
+export type TableShape = "round" | "rectangular"
+
+export type PlacedRect = {
+  hall_id: string | null
+  x: number
+  y: number
+  width: number
+  height: number
+  rotation?: number
+}
+
+export type HallArea = {
+  id: string
+  width: number
+  height: number
+  geometry?: Geometry | null
+}
+
+export type TableRequest = {
+  name: string
+  shape: TableShape
+  capacity: number
+  hall_id?: string
+}
+
+export type PlacedTable = Omit<TableRequest, "hall_id"> &
+  Size &
+  Position & { hall_id: string }
+
+// Table edge per person, in metres.
+const EDGE_PER_GUEST = 0.6
+const STEP = 0.25
+// Gap between tables, and between a table and the wall. Chairs on both sides
+// plus room to walk, tightened only when the room is too small for that.
+const CLEARANCES = [1.5, 1.2, 0.9]
+
+/** Same sizes as TABLE_PRESETS up to their capacity, then growing with it. */
+export const sizeForCapacity = (shape: TableShape, capacity: number): Size => {
+  if (shape === "round") {
+    const diameter =
+      capacity <= 8 ? 1.5 : Math.ceil(capacity * EDGE_PER_GUEST * 3.2) / 10
+    return { width: diameter, height: diameter }
+  }
+  if (capacity <= 6) return { width: 1.8, height: 0.8 }
+  if (capacity <= 10) return { width: 2.4, height: 1 }
+  // One person at each end, the rest along the two long sides.
+  return {
+    width: round3(Math.ceil((capacity - 2) / 2) * EDGE_PER_GUEST),
+    height: 1,
+  }
+}
+
+const footprint = (rect: PlacedRect): PlacedRect =>
+  rect.rotation === 90
+    ? { ...rect, width: rect.height, height: rect.width }
+    : rect
+
+const tooClose = (a: PlacedRect, b: PlacedRect, gap: number): boolean =>
+  a.x < b.x + b.width + gap &&
+  b.x < a.x + a.width + gap &&
+  a.y < b.y + b.height + gap &&
+  b.y < a.y + a.height + gap
+
+const findSpot = (
+  hall: HallArea,
+  size: Size,
+  taken: Array<PlacedRect>,
+  clearance: number
+): Position | null => {
+  const wall = clearance / 2
+  const inHall = taken.filter((r) => r.hall_id === hall.id)
+  for (let y = wall; y + size.height + wall <= hall.height; y += STEP) {
+    for (let x = wall; x + size.width + wall <= hall.width; x += STEP) {
+      const rect = { hall_id: hall.id, x, y, ...size }
+      if (inHall.some((other) => tooClose(rect, other, clearance))) continue
+      if (
+        hall.geometry &&
+        !rectInsidePolygon(
+          { x: x - wall, y: y - wall },
+          { width: size.width + 2 * wall, height: size.height + 2 * wall },
+          hall.geometry.vertices
+        )
+      ) {
+        continue
+      }
+      return { x: round3(x), y: round3(y) }
+    }
+  }
+  return null
+}
+
+/**
+ * Places every table, or none: a partly added set would leave the assistant
+ * guessing which ones exist. `fitted` says how many found room before it gave
+ * up, at the tightest spacing tried.
+ */
+export const placeTables = (
+  requests: Array<TableRequest>,
+  halls: Array<HallArea>,
+  occupied: Array<PlacedRect>
+): { tables: Array<PlacedTable> | null; fitted: number } => {
+  const obstacles = occupied.map(footprint)
+  let fitted = 0
+
+  for (const clearance of CLEARANCES) {
+    const placed: Array<PlacedTable> = []
+    for (const { hall_id: hallId, ...request } of requests) {
+      const size = sizeForCapacity(request.shape, request.capacity)
+      const candidates = hallId ? halls.filter((h) => h.id === hallId) : halls
+      for (const hall of candidates) {
+        const spot = findSpot(hall, size, [...obstacles, ...placed], clearance)
+        if (!spot) continue
+        placed.push({ ...request, ...size, ...spot, hall_id: hall.id })
+        break
+      }
+    }
+    if (placed.length === requests.length) return { tables: placed, fitted }
+    fitted = placed.length
+  }
+  return { tables: null, fitted }
+}

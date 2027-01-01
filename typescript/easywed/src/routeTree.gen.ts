@@ -26,12 +26,14 @@ import { Route as EnPrivacyRouteImport } from './routes/en_.privacy'
 import { Route as EnTermsRouteImport } from './routes/en_.terms'
 import { Route as EnVenuesRouteImport } from './routes/en_.venues'
 import { Route as InviteTokenRouteImport } from './routes/invite.$token'
+import { Route as OauthConsentRouteImport } from './routes/oauth.consent'
 import { Route as PlChangelogRouteImport } from './routes/pl_.changelog'
 import { Route as PlPrivacyRouteImport } from './routes/pl_.privacy'
 import { Route as PlTermsRouteImport } from './routes/pl_.terms'
 import { Route as PlVenuesRouteImport } from './routes/pl_.venues'
 import { Route as WeddingIdRouteImport } from './routes/wedding.$id'
 import { Route as WeddingLocalRouteImport } from './routes/wedding.local'
+import { Route as OauthAuthorizeAuthorizationIdRouteImport } from './routes/oauth.authorize.$authorizationId'
 import { Route as WeddingIdIndexRouteImport } from './routes/wedding.$id/index'
 import { Route as WeddingIdPlannerRouteImport } from './routes/wedding.$id/planner'
 import { Route as WeddingLocalIndexRouteImport } from './routes/wedding.local/index'
@@ -122,6 +124,11 @@ const InviteTokenRoute = InviteTokenRouteImport.update({
   path: '/invite/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OauthConsentRoute = OauthConsentRouteImport.update({
+  id: '/oauth/consent',
+  path: '/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlChangelogRoute = PlChangelogRouteImport.update({
   id: '/pl_/changelog',
   path: '/pl/changelog',
@@ -152,6 +159,12 @@ const WeddingLocalRoute = WeddingLocalRouteImport.update({
   path: '/wedding/local',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OauthAuthorizeAuthorizationIdRoute =
+  OauthAuthorizeAuthorizationIdRouteImport.update({
+    id: '/oauth/authorize/$authorizationId',
+    path: '/oauth/authorize/$authorizationId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WeddingIdIndexRoute = WeddingIdIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -191,12 +204,14 @@ export interface FileRoutesByFullPath {
   '/en/terms': typeof EnTermsRoute
   '/en/venues': typeof EnVenuesRoute
   '/invite/$token': typeof InviteTokenRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/pl/changelog': typeof PlChangelogRoute
   '/pl/privacy': typeof PlPrivacyRoute
   '/pl/terms': typeof PlTermsRoute
   '/pl/venues': typeof PlVenuesRoute
   '/wedding/$id': typeof WeddingIdRouteWithChildren
   '/wedding/local': typeof WeddingLocalRouteWithChildren
+  '/oauth/authorize/$authorizationId': typeof OauthAuthorizeAuthorizationIdRoute
   '/wedding/$id/planner': typeof WeddingIdPlannerRoute
   '/wedding/local/planner': typeof WeddingLocalPlannerRoute
   '/wedding/$id/': typeof WeddingIdIndexRoute
@@ -220,10 +235,12 @@ export interface FileRoutesByTo {
   '/en/terms': typeof EnTermsRoute
   '/en/venues': typeof EnVenuesRoute
   '/invite/$token': typeof InviteTokenRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/pl/changelog': typeof PlChangelogRoute
   '/pl/privacy': typeof PlPrivacyRoute
   '/pl/terms': typeof PlTermsRoute
   '/pl/venues': typeof PlVenuesRoute
+  '/oauth/authorize/$authorizationId': typeof OauthAuthorizeAuthorizationIdRoute
   '/wedding/$id/planner': typeof WeddingIdPlannerRoute
   '/wedding/local/planner': typeof WeddingLocalPlannerRoute
   '/wedding/$id': typeof WeddingIdIndexRoute
@@ -248,12 +265,14 @@ export interface FileRoutesById {
   '/en_/terms': typeof EnTermsRoute
   '/en_/venues': typeof EnVenuesRoute
   '/invite/$token': typeof InviteTokenRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/pl_/changelog': typeof PlChangelogRoute
   '/pl_/privacy': typeof PlPrivacyRoute
   '/pl_/terms': typeof PlTermsRoute
   '/pl_/venues': typeof PlVenuesRoute
   '/wedding/$id': typeof WeddingIdRouteWithChildren
   '/wedding/local': typeof WeddingLocalRouteWithChildren
+  '/oauth/authorize/$authorizationId': typeof OauthAuthorizeAuthorizationIdRoute
   '/wedding/$id/planner': typeof WeddingIdPlannerRoute
   '/wedding/local/planner': typeof WeddingLocalPlannerRoute
   '/wedding/$id/': typeof WeddingIdIndexRoute
@@ -279,12 +298,14 @@ export interface FileRouteTypes {
     | '/en/terms'
     | '/en/venues'
     | '/invite/$token'
+    | '/oauth/consent'
     | '/pl/changelog'
     | '/pl/privacy'
     | '/pl/terms'
     | '/pl/venues'
     | '/wedding/$id'
     | '/wedding/local'
+    | '/oauth/authorize/$authorizationId'
     | '/wedding/$id/planner'
     | '/wedding/local/planner'
     | '/wedding/$id/'
@@ -308,10 +329,12 @@ export interface FileRouteTypes {
     | '/en/terms'
     | '/en/venues'
     | '/invite/$token'
+    | '/oauth/consent'
     | '/pl/changelog'
     | '/pl/privacy'
     | '/pl/terms'
     | '/pl/venues'
+    | '/oauth/authorize/$authorizationId'
     | '/wedding/$id/planner'
     | '/wedding/local/planner'
     | '/wedding/$id'
@@ -335,12 +358,14 @@ export interface FileRouteTypes {
     | '/en_/terms'
     | '/en_/venues'
     | '/invite/$token'
+    | '/oauth/consent'
     | '/pl_/changelog'
     | '/pl_/privacy'
     | '/pl_/terms'
     | '/pl_/venues'
     | '/wedding/$id'
     | '/wedding/local'
+    | '/oauth/authorize/$authorizationId'
     | '/wedding/$id/planner'
     | '/wedding/local/planner'
     | '/wedding/$id/'
@@ -365,12 +390,14 @@ export interface RootRouteChildren {
   EnTermsRoute: typeof EnTermsRoute
   EnVenuesRoute: typeof EnVenuesRoute
   InviteTokenRoute: typeof InviteTokenRoute
+  OauthConsentRoute: typeof OauthConsentRoute
   PlChangelogRoute: typeof PlChangelogRoute
   PlPrivacyRoute: typeof PlPrivacyRoute
   PlTermsRoute: typeof PlTermsRoute
   PlVenuesRoute: typeof PlVenuesRoute
   WeddingIdRoute: typeof WeddingIdRouteWithChildren
   WeddingLocalRoute: typeof WeddingLocalRouteWithChildren
+  OauthAuthorizeAuthorizationIdRoute: typeof OauthAuthorizeAuthorizationIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -494,6 +521,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InviteTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/oauth/consent': {
+      id: '/oauth/consent'
+      path: '/oauth/consent'
+      fullPath: '/oauth/consent'
+      preLoaderRoute: typeof OauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pl_/changelog': {
       id: '/pl_/changelog'
       path: '/pl/changelog'
@@ -534,6 +568,13 @@ declare module '@tanstack/react-router' {
       path: '/wedding/local'
       fullPath: '/wedding/local'
       preLoaderRoute: typeof WeddingLocalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/authorize/$authorizationId': {
+      id: '/oauth/authorize/$authorizationId'
+      path: '/oauth/authorize/$authorizationId'
+      fullPath: '/oauth/authorize/$authorizationId'
+      preLoaderRoute: typeof OauthAuthorizeAuthorizationIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wedding/$id/': {
@@ -613,12 +654,14 @@ const rootRouteChildren: RootRouteChildren = {
   EnTermsRoute: EnTermsRoute,
   EnVenuesRoute: EnVenuesRoute,
   InviteTokenRoute: InviteTokenRoute,
+  OauthConsentRoute: OauthConsentRoute,
   PlChangelogRoute: PlChangelogRoute,
   PlPrivacyRoute: PlPrivacyRoute,
   PlTermsRoute: PlTermsRoute,
   PlVenuesRoute: PlVenuesRoute,
   WeddingIdRoute: WeddingIdRouteWithChildren,
   WeddingLocalRoute: WeddingLocalRouteWithChildren,
+  OauthAuthorizeAuthorizationIdRoute: OauthAuthorizeAuthorizationIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 import { ArrowLeftIcon } from "lucide-react"
 import { requireAuth } from "@/lib/auth/guards"
 import { DisplayNameForm } from "@/components/settings/DisplayNameForm"
+import { ConnectedAppsSection } from "@/components/settings/ConnectedAppsSection"
 import { LegalLinksSection } from "@/components/settings/LegalLinksSection"
 import { DeleteAccountSection } from "@/components/settings/DeleteAccountSection"
 
@@ -33,6 +34,7 @@ function Settings() {
         </div>
 
         <DisplayNameForm />
+        <ConnectedAppsSection />
         <LegalLinksSection />
         <DeleteAccountSection />
       </div>
