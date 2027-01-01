@@ -14,6 +14,7 @@ import { usePinch } from "@use-gesture/react"
 import { ScalePill } from "./ScalePill"
 import { Minimap } from "./Minimap"
 import { MobileZoomControl } from "./MobileZoomControl"
+import { MobileHistoryControl } from "./MobileHistoryControl"
 import { AddFab } from "./AddFab"
 import { CanvasContextMenu } from "./CanvasContextMenu"
 import { CanvasContextMenuItem } from "./CanvasContextMenuItem"
@@ -36,6 +37,8 @@ import { useWorldGeometry } from "./useWorldGeometry"
 import { useCanvasPan } from "./useCanvasPan"
 import { useCanvasWheelPan } from "./useCanvasWheelPan"
 import { useCanvasClipboard } from "./useCanvasClipboard"
+import { useHistoryShortcuts } from "./useHistoryShortcuts"
+import { useRevealChange } from "./useRevealChange"
 import type { HallSurfaceMethods } from "./HallSurface"
 import type { WorldBounds } from "./utils"
 import type { Position } from "@/stores/planner.store"
@@ -154,6 +157,7 @@ export const Canvas = () => {
     clampPan,
     zoomToPan,
     fitRect,
+    viewToShow,
   } = useWorldGeometry(
     containerEl,
     containerWidth,
@@ -259,6 +263,10 @@ export const Canvas = () => {
     const next = clampPan(pan)
     if (next.x !== pan.x || next.y !== pan.y) setPan(next)
   }, [clampPan, pan, setPan])
+
+  // After the re-clamp above, so its pan is the one that sticks.
+  useRevealChange(viewToShow)
+  useHistoryShortcuts(canEdit)
 
   // ⌘/Ctrl+C copies the selected table/fixture; ⌘/Ctrl+V pastes it under the
   // cursor (or hall centre if the pointer hasn't been over the canvas). Disabled
@@ -531,6 +539,7 @@ export const Canvas = () => {
               zoomIn={() => stepZoom(1)}
               zoomOut={() => stepZoom(-1)}
             />
+            {canEdit && <MobileHistoryControl />}
             {canEdit && <AddFab />}
           </>
         )}

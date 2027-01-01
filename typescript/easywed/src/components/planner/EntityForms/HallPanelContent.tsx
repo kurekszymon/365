@@ -1,4 +1,3 @@
-import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { useShallow } from "zustand/react/shallow"
 import { InfoIcon, PencilRulerIcon, Trash2Icon } from "lucide-react"
@@ -6,6 +5,7 @@ import { clampGridSpacing, validSpacings } from "../Canvas/utils"
 import { DimensionsRectangle } from "./fields/DimensionsRectangle"
 
 import type { HallPreset } from "@/stores/planner.store"
+import { useFormStep } from "@/hooks/useFormStep"
 import { verticesForHallPreset } from "@/lib/geometry"
 import { usePlannerStore } from "@/stores/planner.store"
 import { usePanelStore } from "@/stores/panel.store"
@@ -54,7 +54,10 @@ export const HallPanelContent = ({ hallId }: { hallId: string }) => {
   const setGridSpacing = useViewStore((state) => state.setGridSpacing)
   const setGridStyle = useViewStore((state) => state.setGridStyle)
 
-  useEffect(() => () => saveHall(hallId), [saveHall, hallId])
+  useFormStep(
+    () => usePlannerStore.getState().halls.find((h) => h.id === hallId),
+    () => saveHall(hallId)
+  )
 
   // The hall can disappear under this panel (deleted from the dialog).
   if (!hall) return null

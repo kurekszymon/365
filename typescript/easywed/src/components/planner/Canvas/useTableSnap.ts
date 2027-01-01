@@ -6,7 +6,6 @@ import type { Fixture, Hall, Position, Table } from "@/stores/planner.store"
 import type { SnapStep } from "@/stores/view.store"
 import { clampRectIntoHall } from "@/lib/geometry"
 import { getEffectiveSize, usePlannerStore } from "@/stores/planner.store"
-import { useMeasuresStore } from "@/stores/measures.store"
 
 interface UseTableSnapParams {
   canvasTables: Array<Table>
@@ -14,7 +13,6 @@ interface UseTableSnapParams {
   halls: Array<Hall>
   ppm: number
   snapStep: SnapStep
-  weddingId: string | undefined
 }
 
 /**
@@ -22,10 +20,10 @@ interface UseTableSnapParams {
  * - table/fixture: resolves the hall under the entity's center (falling back
  *   to the nearest hall), snaps the new hall-local position to the grid,
  *   clamps it inside that hall, and persists it - reassigning the entity's
- *   hallId when the drop crossed into another hall. Measurement endpoints
- *   anchored to the object are shifted by its world-space delta.
+ *   hallId when the drop crossed into another hall.
  * - hall (dragged by its label chip): snaps and persists the hall's world
- *   position, shifting measurements anchored to its entities along.
+ *   position.
+ * The store moves any measurements anchored to what was dragged.
  * Returns the live drag offset (for the measurement overlay) and the hall
  * currently under the dragged entity (for the drop-target highlight).
  */
@@ -35,7 +33,6 @@ export function useTableSnap({
   halls,
   ppm,
   snapStep,
-  weddingId,
 }: UseTableSnapParams) {
   const {
     updateTablePosition,
@@ -50,10 +47,6 @@ export function useTableSnap({
       raiseHall: state.raiseHall,
     }))
   )
-  const shiftMeasurementPoints = useMeasuresStore(
-    (state) => state.shiftMeasurementPoints
-  )
-
   const [activeDrag, setActiveDrag] = useState<{
     id: string
     dx: number
@@ -104,7 +97,6 @@ export function useTableSnap({
   ) => {
     const entity = findEntity(type, id)
     if (!entity) return
-    const sourceHall = hallOf(entity.hallId)
     const { topLeft, size, center } = draggedWorldRect(entity, delta)
     const target = resolveTargetHall(center)
     if (!target) return
@@ -139,20 +131,6 @@ export function useTableSnap({
         next.y,
         crossedHalls ? target.id : undefined
       )
-
-    if (weddingId) {
-      // Measurements live in world coords, so shift anchored endpoints by the
-      // object's world-space delta (including any hall change).
-      const worldDx =
-        target.position.x +
-        next.x -
-        ((sourceHall?.position.x ?? 0) + entity.position.x)
-      const worldDy =
-        target.position.y +
-        next.y -
-        ((sourceHall?.position.y ?? 0) + entity.position.y)
-      shiftMeasurementPoints(weddingId, id, worldDx, worldDy)
-    }
   }
 
   useDndMonitor({
@@ -203,20 +181,6 @@ export function useTableSnap({
         // Windowing behavior: the hall you just dragged lands on top of the
         // overlap stack.
         raiseHall(hall.id)
-        if (weddingId) {
-          const dx = next.x - hall.position.x
-          const dy = next.y - hall.position.y
-          if (dx !== 0 || dy !== 0) {
-            // Entities kept their hall-local positions but moved in world
-            // space; measurements anchored to them must follow.
-            for (const t of canvasTables)
-              if (t.hallId === hall.id)
-                shiftMeasurementPoints(weddingId, t.id, dx, dy)
-            for (const f of canvasFixtures)
-              if (f.hallId === hall.id)
-                shiftMeasurementPoints(weddingId, f.id, dx, dy)
-          }
-        }
       }
     },
     onDragCancel: () => {

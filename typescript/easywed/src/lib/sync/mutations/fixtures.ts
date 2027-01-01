@@ -26,6 +26,20 @@ export const insertFixture = (fixture: Fixture): Promise<boolean> => {
   )
 }
 
+// Brings soft-deleted fixtures back exactly as given. An upsert, so it also works
+// if the original insert never reached the database.
+export const restoreFixtures = (fixtures: Array<Fixture>): Promise<boolean> => {
+  if (fixtures.length === 0) return Promise.resolve(true)
+  const weddingId = getWeddingId()
+  if (!weddingId) return Promise.resolve(false)
+  const rows = fixtures.map((f) => ({
+    ...fixtureRow(f),
+    wedding_id: weddingId,
+    deleted_at: null,
+  }))
+  return run("restoreFixtures", supabase.from("fixtures").upsert(rows))
+}
+
 export const updateFixtureRow = (
   id: string,
   fields: {

@@ -120,7 +120,10 @@ exist:
 - ❌ Reminders that notify. No push, no email, no calendar. It is a dated to-do
   list.
 - ❌ A mobile app. Budget, vendors, timeline, registry, place cards, an
-  auto-seat button. Undo/redo.
+  auto-seat button.
+- ⚠️ Undo/redo covers the **plan only**: halls, tables, room elements and seat
+  positions, until the page is reloaded. Seating, guests and reminders can't be
+  undone.
 - ❌ **Any social proof.** No counts, logos, reviews or testimonials exist, so
   none may be shown, implied, or mocked up.
 - ⚠️ Free use covers planning **your own** reception. Planners and venues

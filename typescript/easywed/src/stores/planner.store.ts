@@ -35,6 +35,8 @@ import {
   round3,
   scaleVertices,
 } from "@/lib/geometry"
+import { enqueueWrite } from "@/lib/sync/writeQueue"
+import { asOneStep } from "@/lib/history/recordLayout"
 import { track } from "@/lib/analytics/track"
 import { isAdultAgeGroup, isAgeGroupPreset } from "@/lib/ageGroup"
 import { useGlobalStore } from "@/stores/global.store"
@@ -301,26 +303,6 @@ export const DEFAULT_HALL: Omit<Hall, "id" | "position"> = {
   size: { width: 20, height: 12 },
 }
 
-// New halls whose insert is still in flight, so entity inserts targeting them
-// can chain on the hall row landing first (hall_id FK). Fire-and-forget
-// mutations otherwise race: a table insert can reach Postgres before its hall.
-const pendingHallInserts = new Map<string, Promise<boolean>>()
-
-const afterHallInsert = (hallId: string, fn: () => void) => {
-  const pending = pendingHallInserts.get(hallId)
-  if (!pending) {
-    fn()
-    return
-  }
-  void pending.then((ok) => {
-    if (ok) fn()
-    else
-      console.error(
-        `[planner] hall ${hallId} insert failed - skipping dependent write`
-      )
-  })
-}
-
 // Clamps a candidate position into its target hall - the containment
 // guarantee shared by every store-level insert/duplicate path (context-menu
 // add, AddHub, paste, AI, duplicate offsets). The hall can be missing
@@ -398,11 +380,11 @@ const rehomeHallEntities = (
 // Shifts rehomed entities' anchored measurements (world coords) by each world
 // delta. Split out from the row writes below because measurements are purely
 // local state (measures.store is localStorage-backed, no Supabase): they must
-// land in the same tick as the `set()` that rehomed the entities. Deferring
-// them behind a pending hall insert would let them visibly drift from their
-// objects - and a failed insert would strand them wrong permanently, since the
-// entities are already rehomed in local state either way.
-const shiftMovedMeasurements = (moved: Array<MovedEntity>) => {
+// land in the same tick as the `set()` that rehomed the entities, or they would
+// visibly drift from their objects.
+const shiftMovedMeasurements = (
+  moved: Array<Pick<MovedEntity, "id" | "delta">>
+) => {
   const weddingId = useGlobalStore.getState().weddingId
   if (!weddingId) return
   const measures = useMeasuresStore.getState()
@@ -412,14 +394,45 @@ const shiftMovedMeasurements = (moved: Array<MovedEntity>) => {
   }
 }
 
-// Persists rehomed entity positions, optionally reassigning their hall. Safe to
-// defer (behind afterHallInsert) - unlike the measurement shift above, these are
-// DB writes with no local-state visibility.
-const persistMovedRows = (moved: Array<MovedEntity>, targetHallId?: string) => {
-  for (const m of moved) {
-    if (m.kind === "tables")
-      void updateTablePos(m.id, m.position.x, m.position.y, targetHallId)
-    else void updateFixturePos(m.id, m.position.x, m.position.y, targetHallId)
+// Persists rehomed entity positions, optionally reassigning their hall.
+const persistMovedRows = async (
+  moved: Array<MovedEntity>,
+  targetHallId?: string
+): Promise<boolean> => {
+  const results = await Promise.all(
+    moved.map((m) =>
+      (m.kind === "tables" ? updateTablePos : updateFixturePos)(
+        m.id,
+        m.position.x,
+        m.position.y,
+        targetHallId
+      )
+    )
+  )
+  return results.every(Boolean)
+}
+
+// How far an entity moves in world space when it goes to `position`, possibly
+// in another hall. Measured from where it is drawn: the canvas clamps entities
+// into their hall, and measurements are anchored to what the user sees.
+const worldDelta = (
+  halls: Array<Hall>,
+  entity: Table | Fixture,
+  position: Position,
+  hallId: string
+): Position => {
+  const from = halls.find((h) => h.id === entity.hallId)?.position
+  const to = halls.find((h) => h.id === hallId)?.position
+  const drawn = placeInHall(
+    halls,
+    entity.hallId,
+    entity.position,
+    entity.size,
+    entity.rotation
+  )
+  return {
+    x: (to?.x ?? 0) + position.x - ((from?.x ?? 0) + drawn.x),
+    y: (to?.y ?? 0) + position.y - ((from?.y ?? 0) + drawn.y),
   }
 }
 
@@ -459,11 +472,11 @@ const createPlannerStore = (
               guestIds.includes(guest.id) ? { ...guest, tableId } : guest
             ),
     }))
-    afterHallInsert(newTable.hallId, () => {
-      void insertTable(newTable).then((ok) => {
-        if (ok && guestIds.length > 0)
-          void reassignTableGuests(tableId, guestIds)
-      })
+    void enqueueWrite(async () => {
+      const ok = await insertTable(newTable)
+      return ok && guestIds.length > 0
+        ? reassignTableGuests(tableId, guestIds)
+        : ok
     })
     // In the store rather than at the call sites so every route to a new table
     // is counted once: the add hub, a canvas drop, a clipboard paste, and the
@@ -520,7 +533,7 @@ const createPlannerStore = (
     })
 
     set((state) => ({ tables: [...state.tables, ...newTables] }))
-    afterHallInsert(table.hallId, () => void insertTables(newTables))
+    void enqueueWrite(() => insertTables(newTables))
 
     // Reported as its own event rather than N x table_added: `capped` falling
     // short of `count` is the interesting signal here (the grid silently skips
@@ -609,7 +622,9 @@ const createPlannerStore = (
     // One transaction rather than the four chained writes this replaced - the
     // attributes, the pruned seat overrides and the roster all land together or
     // not at all. saveTableRow explains why the ordering can't live out here.
-    void saveTableRow({ ...table, seats: prunedSeats }, roster)
+    void enqueueWrite(() =>
+      saveTableRow({ ...table, seats: prunedSeats }, roster)
+    )
   },
   duplicateTable: (id) => {
     const original = get().tables.find((t) => t.id === id)
@@ -627,7 +642,7 @@ const createPlannerStore = (
       ),
     }
     set((state) => ({ tables: [...state.tables, copy] }))
-    void insertTable(copy)
+    void enqueueWrite(() => insertTable(copy))
     return newId
   },
   deleteTable: (id) => {
@@ -637,7 +652,7 @@ const createPlannerStore = (
         g.tableId === id ? { ...g, tableId: null, seatId: null } : g
       ),
     }))
-    void softDeleteTable(id)
+    void enqueueWrite(() => softDeleteTable(id))
     const weddingId = useGlobalStore.getState().weddingId
     if (weddingId)
       useMeasuresStore.getState().removeObjectMeasurements(weddingId, id)
@@ -645,7 +660,7 @@ const createPlannerStore = (
   addGuest: (guest) => {
     const newGuest: Guest = { ...guest, id: crypto.randomUUID() }
     set((state) => ({ guests: [...state.guests, newGuest] }))
-    void insertGuest(newGuest)
+    void enqueueWrite(() => insertGuest(newGuest))
     // Neither the name/note nor the raw tag values leave the browser - the
     // dietary tags are counted and the age bracket is reduced to which kind of
     // value it is, because both are free text the user typed.
@@ -667,19 +682,19 @@ const createPlannerStore = (
     set((state) => ({ guests: [...state.guests, ...newGuests] }))
     // Optimistic state is already applied; the returned promise lets the caller
     // surface a persistence failure (no rollback - consistent with the store).
-    return insertGuests(newGuests)
+    return enqueueWrite(() => insertGuests(newGuests))
   },
   updateGuest: (id, details) => {
     set((state) => ({
       guests: state.guests.map((g) => (g.id === id ? { ...g, ...details } : g)),
     }))
-    void updateGuestDetails({ id, ...details })
+    void enqueueWrite(() => updateGuestDetails({ id, ...details }))
   },
   deleteGuest: (id) => {
     set((state) => ({
       guests: state.guests.filter((g) => g.id !== id),
     }))
-    void softDeleteGuest(id)
+    void enqueueWrite(() => softDeleteGuest(id))
   },
   addHall: (hall, position) => {
     const id = crypto.randomUUID()
@@ -693,11 +708,7 @@ const createPlannerStore = (
       halls: [...state.halls, newHall],
       hallZOrder: [...state.hallZOrder, id],
     }))
-    const insert = insertHall(newHall).finally(() => {
-      pendingHallInserts.delete(id)
-    })
-    pendingHallInserts.set(id, insert)
-    void insert
+    void enqueueWrite(() => insertHall(newHall))
     return id
   },
   raiseHall: (id) => {
@@ -741,8 +752,8 @@ const createPlannerStore = (
   saveHall: (id) => {
     const hall = get().halls.find((h) => h.id === id)
     if (!hall) return
-    afterHallInsert(id, () => {
-      void updateHallRow(id, {
+    void enqueueWrite(() =>
+      updateHallRow(id, {
         name: hall.name,
         floor: hall.floor ?? null,
         preset: hall.preset,
@@ -757,7 +768,7 @@ const createPlannerStore = (
         // CHECK satisfied.
         geometry: hall.geometry ?? null,
       })
-    })
+    )
   },
   setHallShape: (id, next) => {
     const hall = get().halls.find((h) => h.id === id)
@@ -807,9 +818,9 @@ const createPlannerStore = (
       }
     })
     shiftMovedMeasurements(moved)
-    persistMovedRows(moved)
-    afterHallInsert(id, () => {
-      void updateHallRow(id, {
+    void enqueueWrite(() => persistMovedRows(moved))
+    void enqueueWrite(() =>
+      updateHallRow(id, {
         preset: next.preset,
         width: next.size.width,
         height: next.size.height,
@@ -817,15 +828,26 @@ const createPlannerStore = (
         pos_y: next.position.y,
         geometry: next.geometry,
       })
-    })
+    )
   },
   updateHallPosition: (id, x, y) => {
+    const { halls, tables, fixtures } = get()
+    const hall = halls.find((h) => h.id === id)
+    if (!hall) return
+    // Entities keep their hall-local positions but move in world space;
+    // measurements anchored to them must follow.
+    const delta = { x: x - hall.position.x, y: y - hall.position.y }
     set((state) => ({
       halls: state.halls.map((h) =>
         h.id === id ? { ...h, position: { x, y } } : h
       ),
     }))
-    afterHallInsert(id, () => void updateHallPos(id, x, y))
+    shiftMovedMeasurements(
+      [...tables, ...fixtures]
+        .filter((e) => e.hallId === id)
+        .map((e) => ({ id: e.id, delta }))
+    )
+    void enqueueWrite(() => updateHallPos(id, x, y))
   },
   deleteHall: (id, contents) => {
     const state = get()
@@ -882,11 +904,10 @@ const createPlannerStore = (
         }
       })
       // Measurements are local state and the entities are already rehomed above,
-      // so shift them now - never behind the insert (see shiftMovedMeasurements).
+      // so shift them now (see shiftMovedMeasurements).
       shiftMovedMeasurements(moved)
-      // The row writes stamp hall_id = target.id, which FK-violates if the target
-      // hall row hasn't landed yet (just-created target), so those wait.
-      afterHallInsert(target.id, () => persistMovedRows(moved, target.id))
+      // Ahead of the hall delete below, which would null their hall_id.
+      void enqueueWrite(() => persistMovedRows(moved, target.id))
     } else {
       const tableIds = state.tables
         .filter((t) => t.hallId === id)
@@ -906,8 +927,8 @@ const createPlannerStore = (
             : g
         ),
       }))
-      void softDeleteTables(tableIds)
-      void softDeleteFixtures(fixtureIds)
+      void enqueueWrite(() => softDeleteTables(tableIds))
+      void enqueueWrite(() => softDeleteFixtures(fixtureIds))
       const weddingId = useGlobalStore.getState().weddingId
       if (weddingId) {
         const measures = useMeasuresStore.getState()
@@ -915,7 +936,7 @@ const createPlannerStore = (
           measures.removeObjectMeasurements(weddingId, objectId)
       }
     }
-    afterHallInsert(id, () => void deleteHallRow(id))
+    void enqueueWrite(() => deleteHallRow(id))
   },
   assignGuestToSeat: (guestId, tableId, seatId, occupantId) => {
     const state = get()
@@ -959,22 +980,20 @@ const createPlannerStore = (
     // guest - otherwise seating the new guest while the occupant still holds the
     // seat (or the table is still full) trips one of those server-side guards.
     // Chain so the guest write only fires once the occupant write has landed.
-    const persistGuest = () => updateGuestSeat(guestId, tableId, seatId)
     // Order-fill occupants already have table_id set and seat_id null, so only
     // write when something actually changed.
-    const occupantWrite =
+    const persistOccupant = () =>
       occupant == null
-        ? null
+        ? Promise.resolve(true)
         : occupantLeavesTable
           ? updateGuestSeat(occupant.id, null, null)
           : occupant.seatId != null
             ? updateGuestSeat(occupant.id, tableId, null)
-            : null
-    if (occupantWrite)
-      void occupantWrite.then((ok) => {
-        if (ok) void persistGuest()
-      })
-    else void persistGuest()
+            : Promise.resolve(true)
+    void enqueueWrite(
+      async () =>
+        (await persistOccupant()) && updateGuestSeat(guestId, tableId, seatId)
+    )
   },
   clearSeat: (guestId) => {
     const guest = get().guests.find((g) => g.id === guestId)
@@ -987,7 +1006,7 @@ const createPlannerStore = (
         g.id === guestId ? { ...g, tableId: null, seatId: null } : g
       ),
     }))
-    void updateGuestSeat(guestId, null, null)
+    void enqueueWrite(() => updateGuestSeat(guestId, null, null))
   },
   moveSeat: (tableId, seatId, x, y) => {
     set((state) => ({
@@ -1001,9 +1020,13 @@ const createPlannerStore = (
       }),
     }))
     const seats = get().tables.find((t) => t.id === tableId)?.seats ?? []
-    void updateTableSeats(tableId, seats)
+    void enqueueWrite(() => updateTableSeats(tableId, seats))
   },
   updateTablePosition: (id, x, y, hallId) => {
+    const { halls, tables } = get()
+    const table = tables.find((t) => t.id === id)
+    if (!table) return
+    const delta = worldDelta(halls, table, { x, y }, hallId ?? table.hallId)
     set((state) => ({
       tables: state.tables.map((t) =>
         t.id === id
@@ -1011,7 +1034,8 @@ const createPlannerStore = (
           : t
       ),
     }))
-    void updateTablePos(id, x, y, hallId)
+    shiftMovedMeasurements([{ id, delta }])
+    void enqueueWrite(() => updateTablePos(id, x, y, hallId))
   },
 
   addFixture: (fixture, position) => {
@@ -1028,7 +1052,7 @@ const createPlannerStore = (
       ),
     }
     set((state) => ({ fixtures: [...state.fixtures, newFixture] }))
-    afterHallInsert(newFixture.hallId, () => void insertFixture(newFixture))
+    void enqueueWrite(() => insertFixture(newFixture))
     return fixtureId
   },
   updateFixture: (id, fixture) => {
@@ -1053,26 +1077,30 @@ const createPlannerStore = (
           : f
       ),
     }))
-    void updateFixtureRow(id, {
-      shape: next.shape,
-      width: next.size.width,
-      height: next.size.height,
-      rotation: next.rotation,
-      geometry: next.geometry,
-      pos_x: next.position.x,
-      pos_y: next.position.y,
-    })
+    void enqueueWrite(() =>
+      updateFixtureRow(id, {
+        shape: next.shape,
+        width: next.size.width,
+        height: next.size.height,
+        rotation: next.rotation,
+        geometry: next.geometry,
+        pos_x: next.position.x,
+        pos_y: next.position.y,
+      })
+    )
   },
   saveFixture: (id) => {
     const fixture = get().fixtures.find((f) => f.id === id)
     if (!fixture) return
-    void updateFixtureRow(id, {
-      name: fixture.name,
-      shape: fixture.shape,
-      width: fixture.size.width,
-      height: fixture.size.height,
-      rotation: fixture.rotation,
-    })
+    void enqueueWrite(() =>
+      updateFixtureRow(id, {
+        name: fixture.name,
+        shape: fixture.shape,
+        width: fixture.size.width,
+        height: fixture.size.height,
+        rotation: fixture.rotation,
+      })
+    )
   },
   duplicateFixture: (id) => {
     const original = get().fixtures.find((f) => f.id === id)
@@ -1090,19 +1118,23 @@ const createPlannerStore = (
       ),
     }
     set((state) => ({ fixtures: [...state.fixtures, copy] }))
-    void insertFixture(copy)
+    void enqueueWrite(() => insertFixture(copy))
     return newId
   },
   deleteFixture: (id) => {
     set((state) => ({
       fixtures: state.fixtures.filter((f) => f.id !== id),
     }))
-    void softDeleteFixture(id)
+    void enqueueWrite(() => softDeleteFixture(id))
     const weddingId = useGlobalStore.getState().weddingId
     if (weddingId)
       useMeasuresStore.getState().removeObjectMeasurements(weddingId, id)
   },
   updateFixturePosition: (id, x, y, hallId) => {
+    const { halls, fixtures } = get()
+    const fixture = fixtures.find((f) => f.id === id)
+    if (!fixture) return
+    const delta = worldDelta(halls, fixture, { x, y }, hallId ?? fixture.hallId)
     set((state) => ({
       fixtures: state.fixtures.map((f) =>
         f.id === id
@@ -1110,12 +1142,47 @@ const createPlannerStore = (
           : f
       ),
     }))
-    void updateFixturePos(id, x, y, hallId)
+    shiftMovedMeasurements([{ id, delta }])
+    void enqueueWrite(() => updateFixturePos(id, x, y, hallId))
   },
 })
 
+// Makes the layout actions undoable. Seating and guest actions are left out on
+// purpose: undo must never change something the plan doesn't show. So are
+// updateX/saveX, which are halves of one edit - the form or AI tool calling
+// them wraps the whole edit in a step instead.
+const withHistory = (
+  actions: State & Action,
+  get: () => State & Action
+): State & Action => {
+  const recorded =
+    <TArgs extends Array<unknown>, TResult>(
+      action: (...args: TArgs) => TResult
+    ) =>
+    (...args: TArgs): TResult =>
+      asOneStep(get, () => action(...args))
+  return {
+    ...actions,
+    addTable: recorded(actions.addTable),
+    addTables: recorded(actions.addTables),
+    duplicateTable: recorded(actions.duplicateTable),
+    deleteTable: recorded(actions.deleteTable),
+    addHall: recorded(actions.addHall),
+    setHallShape: recorded(actions.setHallShape),
+    updateHallPosition: recorded(actions.updateHallPosition),
+    deleteHall: recorded(actions.deleteHall),
+    moveSeat: recorded(actions.moveSeat),
+    updateTablePosition: recorded(actions.updateTablePosition),
+    addFixture: recorded(actions.addFixture),
+    setFixtureShape: recorded(actions.setFixtureShape),
+    duplicateFixture: recorded(actions.duplicateFixture),
+    deleteFixture: recorded(actions.deleteFixture),
+    updateFixturePosition: recorded(actions.updateFixturePosition),
+  }
+}
+
 export const usePlannerStore = create<State & Action>()(
-  persist(createPlannerStore, {
+  persist((set, get) => withHistory(createPlannerStore(set, get), get), {
     name: PLANNER_STORAGE_KEY,
     skipHydration: true,
     storage: localPlannerStorage,

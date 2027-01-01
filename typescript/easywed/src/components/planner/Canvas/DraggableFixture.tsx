@@ -12,6 +12,7 @@ import { FixtureVisual } from "./FixtureVisual"
 import type { Fixture } from "@/stores/planner.store"
 import { cn } from "@/lib/utils"
 import { usePlannerStore } from "@/stores/planner.store"
+import { useHistoryStore } from "@/stores/history.store"
 import { usePanelStore } from "@/stores/panel.store"
 import { useClipboardStore } from "@/stores/clipboard.store"
 import { selectCanEdit, useGlobalStore } from "@/stores/global.store"
@@ -27,6 +28,10 @@ const DraggableFixtureBase = ({ fixture, ppm }: DraggableFixtureProps) => {
   const { t } = useTranslation()
 
   const isSelected = usePanelStore((state) => state.selectedId === fixture.id)
+  // Just changed by an undo/redo.
+  const isRevealed = useHistoryStore(
+    (state) => state.reveal?.ids.includes(fixture.id) ?? false
+  )
   const isMobile = useIsMobile()
   // While measuring, the canvas owns the pointer (tapping a fixture snaps the
   // measurement to it), so keep dnd-kit disabled to avoid a tap both dragging
@@ -55,7 +60,8 @@ const DraggableFixtureBase = ({ fixture, ppm }: DraggableFixtureProps) => {
       raised={isSelected}
       className={cn(
         "z-10 cursor-grab touch-none active:cursor-grabbing",
-        isSelected && "border-planner-selected ring-5 ring-planner-selected/18"
+        isSelected && "border-planner-selected ring-5 ring-planner-selected/18",
+        isRevealed && "border-planner-selected ring-4 ring-planner-selected/40"
       )}
       {...listeners}
       {...attributes}

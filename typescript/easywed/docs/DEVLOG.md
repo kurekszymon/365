@@ -4,9 +4,13 @@
 
 ### 01.01
 
+- undo/redo on the plan: halls, tables, room elements, seat positions. seating and guests are left out on purpose, see "Undo/redo" in `docs/architecture.md`
+- planner writes go through a queue, one at a time. a quick delete + undo could land in the wrong order
+- measurements follow a table the assistant moves, the shift used to live in the drag handler
+- table and room element forms save when closed with Escape, they only saved on blur
 - the glow on a selected table shows again, `shadow-sm` was overriding it
 - a selected table sits above the hall label, which used to cover its buttons on a phone
-- retyping a table's capacity from 4 to 12 no longer unseats people on the way through "1", it applies when you leave the field
+- retyping a table's capacity from 4 to 12 no longer unseats people on the way through "1", it applies when you leave the field, or after 2 s if everyone still fits
 
 ### 30.12
 

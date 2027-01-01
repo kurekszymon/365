@@ -10,6 +10,7 @@ import { DimensionLabel } from "./DimensionLabel"
 import type { Fixture, Guest, Hall, Table } from "@/stores/planner.store"
 import type { GridSpacing, GridStyle } from "@/stores/view.store"
 import { cn } from "@/lib/utils"
+import { useHistoryStore } from "@/stores/history.store"
 import { usePanelStore } from "@/stores/panel.store"
 import { useViewStore } from "@/stores/view.store"
 import { useIsMobile } from "@/hooks/useMediaQuery"
@@ -70,6 +71,12 @@ const HallViewBase = ({
     disabled: isMeasuring || !draggable,
   })
 
+  // Just changed by an undo/redo.
+  const isRevealed = useHistoryStore(
+    (state) => state.reveal?.ids.includes(hall.id) ?? false
+  )
+  const isHighlighted = isDropTarget || isRevealed
+
   const widthPx = hall.size.width * ppm
   const heightPx = hall.size.height * ppm
 
@@ -115,7 +122,7 @@ const HallViewBase = ({
         className={cn(
           "absolute top-0 left-0 z-10",
           !hall.geometry && "shadow-sm ring-1 ring-planner-hall/70",
-          !hall.geometry && isDropTarget && "ring-2 ring-planner-selected"
+          !hall.geometry && isHighlighted && "ring-2 ring-planner-selected"
         )}
       />
 
@@ -125,10 +132,10 @@ const HallViewBase = ({
           size={hall.size}
           widthPx={widthPx}
           heightPx={heightPx}
-          strokeWidth={isDropTarget ? 2 : 1}
+          strokeWidth={isHighlighted ? 2 : 1}
           className={cn(
             "stroke-planner-hall/70",
-            isDropTarget && "stroke-planner-selected"
+            isHighlighted && "stroke-planner-selected"
           )}
         />
       )}

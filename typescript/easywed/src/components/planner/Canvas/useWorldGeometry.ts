@@ -228,6 +228,32 @@ export function useWorldGeometry(
     ]
   )
 
+  // The view that brings a world rect on screen: null when it already is, a pan
+  // at the current zoom when it fits, otherwise a zoom out to frame it.
+  function viewToShow(
+    rect: WorldBounds
+  ): { zoom?: number; pan: Position } | null {
+    if (containerWidth <= 0 || containerHeight <= 0) return null
+    const left = worldLeft + (rect.x - worldBounds.x) * ppm
+    const top = worldTop + (rect.y - worldBounds.y) * ppm
+    const width = rect.width * ppm
+    const height = rect.height * ppm
+    if (
+      left >= 0 &&
+      top >= 0 &&
+      left + width <= containerWidth &&
+      top + height <= containerHeight
+    )
+      return null
+    if (width > containerWidth || height > containerHeight) return fitRect(rect)
+    return {
+      pan: clampPan({
+        x: pan.x + containerWidth / 2 - (left + width / 2),
+        y: pan.y + containerHeight / 2 - (top + height / 2),
+      }),
+    }
+  }
+
   return {
     worldBounds,
     scaledWidth,
@@ -242,6 +268,7 @@ export function useWorldGeometry(
     clampPan,
     zoomToPan,
     fitRect,
+    viewToShow,
   }
 }
 
