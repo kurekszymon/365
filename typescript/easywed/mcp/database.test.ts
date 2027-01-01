@@ -398,15 +398,33 @@ describe.skipIf(!reachable)("the connector's database functions", () => {
       })
     })
 
-    it("skips and reports a name that is already on the list", async () => {
+    it("adds people who share a name, and reports them", async () => {
       const again = await call("agent_upsert_guests", {
         p_wedding_id: wedding,
-        p_guests: [{ name: "  ewa " }, { name: "Zosia" }],
+        p_guests: [{ name: "  ewa " }, { name: "Zosia" }, { name: "Zosia" }],
+      })
+      const [ewa, zosia, otherZosia] = again.added.map(
+        (g: { id: string }) => g.id
+      )
+      expect(again.added).toHaveLength(3)
+      expect(again.same_name).toEqual([
+        { id: ewa, name: "ewa", existing_id: guests.ewa },
+        { id: otherZosia, name: "Zosia", existing_id: zosia },
+      ])
+    })
+
+    it("recognises a shared name the app stored with extra spaces", async () => {
+      await person
+        .from("guests")
+        .update({ name: "Anna  Kowalska" })
+        .eq("id", guests.ewa)
+
+      const again = await call("agent_upsert_guests", {
+        p_wedding_id: wedding,
+        p_guests: [{ name: "anna kowalska" }],
       })
       expect(again.added).toHaveLength(1)
-      expect(again.skipped_duplicates).toEqual([
-        { name: "ewa", existing_id: guests.ewa },
-      ])
+      expect(again.same_name).toMatchObject([{ existing_id: guests.ewa }])
     })
 
     it("adds nobody when one row is wrong", async () => {

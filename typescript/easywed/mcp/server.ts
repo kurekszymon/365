@@ -205,7 +205,7 @@ export const createServer = (rpc: Rpc, appUrl: string): McpServer => {
     {
       title: "Add or update guests",
       description:
-        "Adds guests, or updates the ones given with an id. Someone whose name is already on the list is skipped and reported, unless allow_duplicate is set because they really are two people. Does not seat anyone.",
+        "Adds guests, or updates the ones given with an id. Everyone without an id is added, even if somebody of that name is already on the list: they may be two people. same_name lists those; tell the couple, in case one was added twice by mistake. Do not send guests who are already saved again without their id. Does not seat anyone.",
       inputSchema: z.object({
         wedding_id: weddingId,
         guests: z
@@ -230,7 +230,6 @@ export const createServer = (rpc: Rpc, appUrl: string): McpServer => {
                 .describe(
                   "The meal to serve. Leave out if unknown or if it is none of these, and tell the couple to add it in easywed."
                 ),
-              allow_duplicate: z.boolean().optional(),
             })
           )
           .min(1)

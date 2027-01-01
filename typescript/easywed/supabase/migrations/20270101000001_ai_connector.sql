@@ -264,11 +264,11 @@ begin
 end;
 $$;
 
--- p_guests: [{ "id"?, "name"?, "age_group"?, "meal"?, "allow_duplicate"? }]
+-- p_guests: [{ "id"?, "name"?, "age_group"?, "meal"? }]
 --
 -- With an id, updates that guest, touching only the keys present. Without one,
--- adds a guest - unless somebody of that name is already on the list, which is
--- reported instead: the same spreadsheet is routinely sent twice.
+-- adds a guest, whatever the name: two people can share one. `same_name` lists
+-- the ones who do, so a spreadsheet sent twice by mistake doesn't go unnoticed.
 --
 -- `meal` is a closed list. Anything else ("nut allergy") is refused here, not
 -- just in the connector, so special-category data cannot arrive this way.
@@ -293,12 +293,12 @@ declare
   target uuid;
   existing uuid;
   added jsonb := '[]'::jsonb;
-  duplicates jsonb := '[]'::jsonb;
+  same_name jsonb := '[]'::jsonb;
   updated integer := 0;
 begin
   perform public.require_wedding_editor(p_wedding_id);
   -- Serialises with the other agent writes, so two calls sent in parallel
-  -- cannot both add the same person.
+  -- still see each other's guests when reporting a shared name.
   perform 1 from public.weddings where id = p_wedding_id for update;
 
   if jsonb_typeof(p_guests) is distinct from 'array'
@@ -362,21 +362,21 @@ begin
       raise exception 'a new guest needs a name' using errcode = '22023';
     end if;
 
-    if not coalesce((item ->> 'allow_duplicate')::boolean, false) then
-      select g.id into existing
-      from public.guests g
-      where g.wedding_id = p_wedding_id
-        and g.deleted_at is null
-        and lower(btrim(g.name)) = lower(guest_name)
-      limit 1;
-      if existing is not null then
-        duplicates := duplicates
-          || jsonb_build_object('name', guest_name, 'existing_id', existing);
-        continue;
-      end if;
+    target := gen_random_uuid();
+
+    select g.id into existing
+    from public.guests g
+    where g.wedding_id = p_wedding_id
+      and g.deleted_at is null
+      -- Cleaned like guest_name above: the app only trims the ends, so a name
+      -- imported there can still have a double space in the middle.
+      and lower(btrim(regexp_replace(g.name, '\s+', ' ', 'g'))) = lower(guest_name)
+    limit 1;
+    if existing is not null then
+      same_name := same_name
+        || jsonb_build_object('id', target, 'name', guest_name, 'existing_id', existing);
     end if;
 
-    target := gen_random_uuid();
     insert into public.guests (id, wedding_id, name, age_group, dietary)
     values (
       target, p_wedding_id, guest_name, guest_age,
@@ -388,7 +388,7 @@ begin
   return jsonb_build_object(
     'added', added,
     'updated', updated,
-    'skipped_duplicates', duplicates
+    'same_name', same_name
   );
 end;
 $$;
