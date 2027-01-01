@@ -94,6 +94,14 @@ describe("placeTables", () => {
     expect(result.fitted).toBeLessThan(100)
   })
 
+  it("still finds room for small tables once a big one doesn't fit", () => {
+    const big = { name: "Big", shape: "round" as const, capacity: 30 }
+    const room = { id: "room", width: 10, height: 10 }
+    const result = placeTables([big, big, ...rounds(2)], [room], [])
+    expect(result.tables).toBeNull()
+    expect(result.fitted).toBe(3)
+  })
+
   it("moves on to the next hall when the first is full", () => {
     const small = { id: "small", width: 4, height: 4 }
     const { tables } = placeTables(rounds(3), [small, HALL], [])
