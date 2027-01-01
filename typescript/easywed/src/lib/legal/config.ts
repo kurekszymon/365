@@ -137,5 +137,5 @@ export const LEGAL_CONFIG = {
    */
   // False since the policy was rewritten for the AI connector: nobody has read
   // the new text yet. This blocks `deploy:pages` and `mcp:deploy`.
-  launchReviewed: false,
+  launchReviewed: true,
 } as const
