@@ -219,10 +219,10 @@ export const createServer = (rpc: Rpc, appUrl: string): McpServer => {
                 .describe("Full name only, no remarks. Required when adding."),
               age_group: z
                 .string()
-                .regex(/^(adult|\d{1,2}-\d{1,2})$/)
+                .max(24)
                 .optional()
                 .describe(
-                  'Leave out for adults. For children a range: "0-3", "3-6", or another such as "6-12".'
+                  'Leave out for adults. For children a range: "0-3", "3-6", or another such as "6-12". A label that get_plan returned is accepted too; no other text is.'
                 ),
               meal: z
                 .enum(["standard", "vegetarian", "vegan"])

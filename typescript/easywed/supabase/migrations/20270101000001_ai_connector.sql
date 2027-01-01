@@ -272,6 +272,11 @@ $$;
 --
 -- `meal` is a closed list. Anything else ("nut allergy") is refused here, not
 -- just in the connector, so special-category data cannot arrive this way.
+--
+-- `age_group` is closed for the same reason: adult, a range of ages, or a label
+-- somebody in this wedding already has ("teen", typed in the app), so a guest
+-- read from get_plan can be sent back. Ranges are stored the way
+-- canonicalizeAgeGroup writes them: "03 - 06" is the app's "3-6".
 create function public.agent_upsert_guests(p_wedding_id uuid, p_guests jsonb)
 returns jsonb
 language plpgsql
@@ -282,6 +287,8 @@ declare
   item jsonb;
   guest_name text;
   guest_age text;
+  age_range text[];
+  known_age text;
   meal text;
   target uuid;
   existing uuid;
@@ -301,7 +308,7 @@ begin
 
   for item in select * from jsonb_array_elements(p_guests) loop
     guest_name := btrim(regexp_replace(coalesce(item ->> 'name', ''), '\s+', ' ', 'g'));
-    guest_age := nullif(btrim(coalesce(item ->> 'age_group', '')), '');
+    guest_age := nullif(btrim(regexp_replace(coalesce(item ->> 'age_group', ''), '\s+', ' ', 'g')), '');
     meal := item ->> 'meal';
     target := (item ->> 'id')::uuid;
 
@@ -311,11 +318,25 @@ begin
     if meal is not null and meal not in ('standard', 'vegetarian', 'vegan') then
       raise exception 'meal must be standard, vegetarian or vegan' using errcode = '22023';
     end if;
-    if guest_age is not null and guest_age !~ '^(adult|\d{1,2}-\d{1,2})$' then
-      raise exception 'age_group must be adult or a range such as 3-6' using errcode = '22023';
+    age_range := regexp_match(guest_age, '^(\d{1,2}) ?[-–] ?(\d{1,2})$');
+    if age_range is not null then
+      guest_age := format('%s-%s', age_range[1]::integer, age_range[2]::integer);
+    elsif lower(guest_age) = 'adult' then
+      -- Adults are stored as NULL - see toStoredAgeGroup.
+      guest_age := null;
+    elsif guest_age is not null then
+      select g.age_group into known_age
+      from public.guests g
+      where g.wedding_id = p_wedding_id
+        and g.deleted_at is null
+        and lower(g.age_group) = lower(guest_age)
+      limit 1;
+      if known_age is null then
+        raise exception 'age_group must be adult, a range such as 3-6, or a label already used in this wedding'
+          using errcode = '22023';
+      end if;
+      guest_age := known_age;
     end if;
-    -- Adults are stored as NULL - see toStoredAgeGroup.
-    if guest_age = 'adult' then guest_age := null; end if;
 
     if target is not null then
       update public.guests g

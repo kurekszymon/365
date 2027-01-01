@@ -114,7 +114,7 @@ describe.skipIf(!reachable)("the connector's database functions", () => {
   const guest = async (id: string) => {
     const { data, error } = await person
       .from("guests")
-      .select("name, table_id, seat_id, dietary, note")
+      .select("name, table_id, seat_id, dietary, note, age_group")
       .eq("id", id)
       .single()
     if (error) throw error
@@ -347,6 +347,37 @@ describe.skipIf(!reachable)("the connector's database functions", () => {
       expect(await save("nut allergy")).toBe("22023")
       expect(await save("vegan")).toBeUndefined()
       expect((await guest(guests.ewa)).dietary).toEqual(["vegan"])
+    })
+
+    it("stores an age range the way the app does", async () => {
+      for (const [sent, stored] of [
+        ["03-06", "3-6"],
+        ["0 - 3", "0-3"],
+        ["Adult", null],
+      ]) {
+        await call("agent_upsert_guests", {
+          p_wedding_id: wedding,
+          p_guests: [{ id: guests.ewa, age_group: sent }],
+        })
+        expect((await guest(guests.ewa)).age_group).toBe(stored)
+      }
+    })
+
+    it("accepts an age label only if a person already used it here", async () => {
+      const save = (age_group: string) =>
+        errorOf("agent_upsert_guests", {
+          p_wedding_id: wedding,
+          p_guests: [{ id: guests.jan, age_group }],
+        })
+
+      expect(await save("teen")).toBe("22023")
+      await person
+        .from("guests")
+        .update({ age_group: "teen" })
+        .eq("id", guests.ewa)
+      expect(await save("Teen")).toBeUndefined()
+      expect((await guest(guests.jan)).age_group).toBe("teen")
+      expect(await save("wheelchair")).toBe("22023")
     })
 
     it("keeps the tags and note a person added when it changes a meal", async () => {
