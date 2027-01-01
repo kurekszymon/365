@@ -74,7 +74,7 @@ const DraggableTableBase = ({
       showSeats={showSeats}
       className={cn(
         "z-10 cursor-grab touch-none active:cursor-grabbing",
-        isSelected && "planner-selected-glow"
+        isSelected && "border-planner-selected ring-5 ring-planner-selected/18"
       )}
       {...listeners}
       {...attributes}

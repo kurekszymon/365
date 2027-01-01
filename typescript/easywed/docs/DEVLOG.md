@@ -2,6 +2,10 @@
 
 <!-- wrangler picks up HEAD by default, running `git rev-parse --short HEAD` gives last commit hash for DEPLOY MARKING -->
 
+### 01.01
+
+- the glow on a selected table shows again, `shadow-sm` was overriding it
+
 ### 30.12
 
 - 1.3.6: dependencies updated, `pnpm audit` goes from 152 to 0. i18next stays on 26 - 27 changes defaults and needs react-i18next 18. compared against the old build with playwright, 230 of 233 screenshots identical
