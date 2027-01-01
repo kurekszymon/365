@@ -211,8 +211,13 @@ export const TablePanelContent = ({
 
           <TableCapacityField
             value={form.capacity}
-            onChange={(capacity) => update({ capacity })}
-            onBlur={persist}
+            // Not live like the other fields: typing "12" passes through "1",
+            // and the store would unseat everyone past the first guest.
+            onChange={(capacity) => setForm({ ...form, capacity })}
+            onBlur={() => {
+              applyToStore(form)
+              persist()
+            }}
           />
 
           {/* Center the preview in whatever vertical space the config fields

@@ -6,6 +6,7 @@
 
 - the glow on a selected table shows again, `shadow-sm` was overriding it
 - a selected table sits above the hall label, which used to cover its buttons on a phone
+- retyping a table's capacity from 4 to 12 no longer unseats people on the way through "1", it applies when you leave the field
 
 ### 30.12
 
