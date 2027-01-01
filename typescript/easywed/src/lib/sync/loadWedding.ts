@@ -13,13 +13,14 @@ import type {
 import type { Reminder } from "@/stores/reminders.store"
 import type { WeddingMember, WeddingRole } from "@/stores/global.store"
 import { supabase } from "@/lib/supabase"
-import {
-  insertHall,
-  updateFixturePos,
-  updateTablePos,
-} from "@/lib/sync/mutations"
+import { updateFixturePos, updateTablePos } from "@/lib/sync/mutations"
 import { fetchDisplayNames } from "@/lib/sync/profile"
-import { DEFAULT_HALL, usePlannerStore } from "@/stores/planner.store"
+import { clearEdits } from "@/lib/sync/unsavedEdits"
+import {
+  DEFAULT_HALL,
+  insertPendingHall,
+  usePlannerStore,
+} from "@/stores/planner.store"
 import { useAuthStore } from "@/stores/auth.store"
 import { useGlobalStore } from "@/stores/global.store"
 import { useRemindersStore } from "@/stores/reminders.store"
@@ -119,10 +120,19 @@ export const loadWedding = async (
 
   const memberRows = memberRes.data ?? []
 
+  // A reload keeps the names it already has, so the avatars do not fall back to
+  // role labels each time the couple returns to the tab.
+  const loaded = useGlobalStore.getState()
+  const knownNames = new Map(
+    loaded.weddingId === id
+      ? loaded.members.map((m) => [m.userId, m.displayName])
+      : []
+  )
+
   const members: Array<WeddingMember> = memberRows.map((m) => ({
     userId: m.user_id,
     role: m.role as WeddingRole,
-    displayName: null,
+    displayName: knownNames.get(m.user_id) ?? null,
   }))
 
   useGlobalStore.setState({
@@ -142,7 +152,7 @@ export const loadWedding = async (
   // every wedding open a serial request to change a tooltip. Names patch
   // themselves in when they arrive.
   void fetchDisplayNames(
-    memberRows.map((m) => m.user_id),
+    members.filter((m) => !m.displayName).map((m) => m.userId),
     signal
   ).then((profileNames) => {
     if (signal.aborted) return
@@ -263,13 +273,18 @@ export const loadWedding = async (
   const isReload = usePlannerStore
     .getState()
     .hallZOrder.some((hallId) => hallIds.has(hallId))
-  usePlannerStore.setState({
+  clearEdits()
+  usePlannerStore.setState((state) => ({
     tables,
     guests,
     halls,
     fixtures,
+    loadCount: state.loadCount + 1,
     ...(isReload ? {} : { hallZOrder: [] }),
-  })
+  }))
+  // Started in the same step as the store write: after a reload the couple can
+  // edit right away, and edits in this hall wait for a pending insert.
+  const fallbackInsert = fallbackHall ? insertPendingHall(fallbackHall) : null
 
   const reminders: Array<Reminder> = remindersRes.data.map((r) => ({
     uuid: r.id,
@@ -284,11 +299,8 @@ export const loadWedding = async (
 
   // The fallback insert is awaited: the orphan backfill and any user mutation
   // against the adoptive hall reference its id, so it must exist server-side
-  // first or they FK-violate. On a first load the page waits for this function,
-  // so nothing can be edited before then.
-  const adoptiveHallPersisted = fallbackHall
-    ? await insertHall(fallbackHall)
-    : true
+  // first or they FK-violate.
+  const adoptiveHallPersisted = fallbackInsert ? await fallbackInsert : true
   if (hasOrphans && adoptiveHallId && adoptiveHallPersisted) {
     for (const t of tablesRes.data)
       if (isOrphan(t.hall_id))

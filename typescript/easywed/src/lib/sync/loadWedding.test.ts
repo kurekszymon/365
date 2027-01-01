@@ -7,10 +7,15 @@ import { usePlannerStore } from "@/stores/planner.store"
 
 type Write = { table: string; kind: string; payload: unknown }
 
-const { rows, writes } = vi.hoisted(
-  (): { rows: Record<string, unknown>; writes: Array<Write> } => ({
+const { rows, writes, gate } = vi.hoisted(
+  (): {
+    rows: Record<string, unknown>
+    writes: Array<Write>
+    gate: { hallInsert: Promise<void> }
+  } => ({
     rows: {},
     writes: [],
+    gate: { hallInsert: Promise.resolve() },
   })
 )
 
@@ -36,10 +41,15 @@ vi.mock("@/lib/supabase", () => ({
         }
       query.then = (resolve: (value: unknown) => unknown) => {
         if (write) writes.push({ table, ...write })
-        return Promise.resolve({
+        const result = {
           data: write ? null : (rows[table] ?? []),
           error: null,
-        }).then(resolve)
+        }
+        return (
+          write && table === "halls" ? gate.hallInsert : Promise.resolve()
+        )
+          .then(() => result)
+          .then(resolve)
       }
       return query
     },
@@ -86,6 +96,7 @@ const reload = () => {
 describe("loadWedding as a background reload", () => {
   beforeEach(() => {
     writes.length = 0
+    gate.hallInsert = Promise.resolve()
     Object.assign(rows, {
       weddings: { id: "w1", name: "Nowa nazwa", date: null },
       halls: [hallRow],
@@ -160,5 +171,46 @@ describe("loadWedding as a background reload", () => {
     expect(useGlobalStore.getState().name).toBe("Stara nazwa")
     expect(usePlannerStore.getState().tables).toEqual([])
     expect(writes).toEqual([])
+  })
+
+  it("holds back a new table until the created hall is saved", async () => {
+    rows.halls = []
+    let saveHall = () => {}
+    gate.hallInsert = new Promise((resolve) => {
+      saveHall = resolve
+    })
+    const sent = () => writes.map((w) => `${w.kind} ${w.table}`)
+
+    const reloading = reload()
+    await vi.waitFor(() => expect(sent()).toEqual(["insert halls"]))
+    usePlannerStore.getState().addTable({
+      name: "2",
+      shape: "round",
+      capacity: 8,
+      size: { width: 1.5, height: 1.5 },
+      rotation: 0,
+      hallId: usePlannerStore.getState().halls[0].id,
+    })
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(sent()).toEqual(["insert halls"])
+
+    saveHall()
+    await reloading
+    await vi.waitFor(() => expect(sent()).toContain("insert tables"))
+  })
+
+  it("keeps member names it already knows", async () => {
+    useGlobalStore.setState({
+      members: [{ userId: "u1", role: "owner", displayName: "Ewa" }],
+    })
+    const seen: Array<string | null | undefined> = []
+    const unsubscribe = useGlobalStore.subscribe((state) =>
+      seen.push(state.members[0]?.displayName)
+    )
+
+    await reload()
+    unsubscribe()
+
+    expect(new Set(seen)).toEqual(new Set(["Ewa"]))
   })
 })

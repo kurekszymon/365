@@ -36,6 +36,7 @@ import {
   round3,
   scaleVertices,
 } from "@/lib/geometry"
+import { markEdited, markSaveFailed, takeEdits } from "@/lib/sync/unsavedEdits"
 import { track } from "@/lib/analytics/track"
 import { isAdultAgeGroup, isAgeGroupPreset } from "@/lib/ageGroup"
 import { useGlobalStore } from "@/stores/global.store"
@@ -180,6 +181,9 @@ type State = {
   // "Hall {n}" fallback names depend on. Ids absent here sit at the bottom
   // in creation order.
   hallZOrder: Array<string>
+  // Goes up each time the plan is filled from the server, so an open form that
+  // keeps its own copy of the fields knows to read them again.
+  loadCount: number
 }
 
 type Action = {
@@ -283,6 +287,14 @@ export const DEFAULT_HALL: Omit<Hall, "id" | "position"> = {
 // can chain on the hall row landing first (hall_id FK). Fire-and-forget
 // mutations otherwise race: a table insert can reach Postgres before its hall.
 const pendingHallInserts = new Map<string, Promise<boolean>>()
+
+export const insertPendingHall = (hall: Hall): Promise<boolean> => {
+  const insert = insertHall(hall).finally(() => {
+    pendingHallInserts.delete(hall.id)
+  })
+  pendingHallInserts.set(hall.id, insert)
+  return insert
+}
 
 const afterHallInsert = (hallId: string, fn: () => void) => {
   const pending = pendingHallInserts.get(hallId)
@@ -414,6 +426,7 @@ const createPlannerStore = (
   fixtures: [],
   halls: [],
   hallZOrder: [],
+  loadCount: 0,
 
   addTable: (table, guestIds = [], position) => {
     const tableId = crypto.randomUUID()
@@ -512,6 +525,7 @@ const createPlannerStore = (
     return newTables.map((t) => t.id)
   },
   updateTable: (id, table, guestIds = []) => {
+    markEdited(id)
     set((state) => ({
       tables: state.tables.map((t) => {
         if (t.id !== id) return t
@@ -543,6 +557,7 @@ const createPlannerStore = (
     }))
   },
   saveTable: (id) => {
+    if (!takeEdits(id)) return
     const state = get()
     const table = state.tables.find((t) => t.id === id)
 
@@ -587,7 +602,9 @@ const createPlannerStore = (
     // One transaction rather than the four chained writes this replaced - the
     // attributes, the pruned seat overrides and the roster all land together or
     // not at all. saveTableRow explains why the ordering can't live out here.
-    void saveTableRow({ ...table, seats: prunedSeats }, roster)
+    void saveTableRow({ ...table, seats: prunedSeats }, roster).then((ok) => {
+      if (!ok) markSaveFailed(id)
+    })
   },
   duplicateTable: (id) => {
     const original = get().tables.find((t) => t.id === id)
@@ -671,11 +688,7 @@ const createPlannerStore = (
       halls: [...state.halls, newHall],
       hallZOrder: [...state.hallZOrder, id],
     }))
-    const insert = insertHall(newHall).finally(() => {
-      pendingHallInserts.delete(id)
-    })
-    pendingHallInserts.set(id, insert)
-    void insert
+    void insertPendingHall(newHall)
     return id
   },
   raiseHall: (id) => {
@@ -690,6 +703,7 @@ const createPlannerStore = (
     )
   },
   updateHall: (id, patch) => {
+    markEdited(id)
     set((state) => ({
       halls: state.halls.map((h) => {
         if (h.id !== id) return h
@@ -717,6 +731,7 @@ const createPlannerStore = (
     }))
   },
   saveHall: (id) => {
+    if (!takeEdits(id)) return
     const hall = get().halls.find((h) => h.id === id)
     if (!hall) return
     afterHallInsert(id, () => {
@@ -734,6 +749,8 @@ const createPlannerStore = (
         // updateHall), and preset+geometry landing together keeps the DB
         // CHECK satisfied.
         geometry: hall.geometry ?? null,
+      }).then((ok) => {
+        if (!ok) markSaveFailed(id)
       })
     })
   },
@@ -1010,6 +1027,7 @@ const createPlannerStore = (
     return fixtureId
   },
   updateFixture: (id, fixture) => {
+    markEdited(id)
     set((state) => ({
       fixtures: state.fixtures.map((f) =>
         f.id === id ? { ...f, ...fixture, position: f.position } : f
@@ -1042,6 +1060,7 @@ const createPlannerStore = (
     })
   },
   saveFixture: (id) => {
+    if (!takeEdits(id)) return
     const fixture = get().fixtures.find((f) => f.id === id)
     if (!fixture) return
     void updateFixtureRow(id, {
@@ -1050,6 +1069,8 @@ const createPlannerStore = (
       width: fixture.size.width,
       height: fixture.size.height,
       rotation: fixture.rotation,
+    }).then((ok) => {
+      if (!ok) markSaveFailed(id)
     })
   },
   duplicateFixture: (id) => {

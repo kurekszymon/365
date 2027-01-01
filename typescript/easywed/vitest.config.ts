@@ -9,6 +9,10 @@ export default defineConfig({
   ],
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts", "mcp/**/*.test.ts", "scripts/**/*.test.mjs"],
+    include: [
+      "src/**/*.test.{ts,tsx}",
+      "mcp/**/*.test.ts",
+      "scripts/**/*.test.mjs",
+    ],
   },
 })

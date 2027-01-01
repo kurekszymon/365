@@ -41,6 +41,16 @@ export const getWriteActivity = () => ({
   inFlight: writesInFlight,
 })
 
+const writeListeners = new Set<() => void>()
+
+/** Calls back whenever the last write on its way has finished. */
+export const onWritesSettled = (listener: () => void) => {
+  writeListeners.add(listener)
+  return () => {
+    writeListeners.delete(listener)
+  }
+}
+
 // Runs a Supabase write, logs + toasts on failure, and reports success as a
 // boolean. Every mutation funnels through this so they share one contract:
 // `true` = persisted (to Supabase, or locally for a guest wedding - see the
@@ -90,6 +100,7 @@ export const run = async <T extends { error: unknown }>(
     return false
   } finally {
     writesInFlight -= 1
+    if (writesInFlight === 0) writeListeners.forEach((listener) => listener())
   }
 }
 

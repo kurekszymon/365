@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { useReloadOnReturn } from "./useReloadOnReturn"
 import { loadWedding } from "@/lib/sync/loadWedding"
 import { run } from "@/lib/sync/mutations/shared"
+import { clearEdits, markEdited, takeEdits } from "@/lib/sync/unsavedEdits"
+import { useDialogStore } from "@/stores/dialog.store"
 import { useGlobalStore } from "@/stores/global.store"
 import { usePanelStore } from "@/stores/panel.store"
 
@@ -29,7 +31,9 @@ describe("useReloadOnReturn", () => {
     unmount()
     vi.useRealTimers()
     load.mockClear()
+    clearEdits()
     usePanelStore.setState({ view: null })
+    useDialogStore.getState().close()
     useGlobalStore.setState({ weddingId: undefined, role: undefined })
   })
 
@@ -40,16 +44,47 @@ describe("useReloadOnReturn", () => {
     expect(canCommit()).toBe(true)
   })
 
-  it("leaves an open table form alone", () => {
+  it("reloads under an open form nobody has edited", () => {
     usePanelStore.getState().openTableEdit("t1")
     comeBack()
-    expect(load).not.toHaveBeenCalled()
+    expect(load).toHaveBeenCalledTimes(1)
+    expect(canCommit()).toBe(true)
   })
 
-  it("drops the result when a form was opened while loading", () => {
-    comeBack()
+  it("postpones the reload until an edited form has been saved", async () => {
     usePanelStore.getState().openTableEdit("t1")
+    markEdited("t1")
+    comeBack()
+    usePanelStore.getState().close()
+    vi.advanceTimersByTime(10)
+    expect(load).not.toHaveBeenCalled()
+
+    takeEdits("t1")
+    await run("test", Promise.resolve({ error: null }))
+    vi.advanceTimersByTime(10)
+    expect(load).toHaveBeenCalledTimes(1)
+  })
+
+  it("postpones the reload until an open dialog is closed", () => {
+    useDialogStore.getState().open("Guest.Edit", { guestId: "g1" })
+    comeBack()
+    expect(load).not.toHaveBeenCalled()
+
+    useDialogStore.getState().close()
+    vi.advanceTimersByTime(10)
+    expect(load).toHaveBeenCalledTimes(1)
+  })
+
+  it("loads again when an edit started while loading", () => {
+    comeBack()
+    useDialogStore.getState().open("Guest.Edit", { guestId: "g1" })
     expect(canCommit()).toBe(false)
+    vi.advanceTimersByTime(10)
+    expect(load).toHaveBeenCalledTimes(1)
+
+    useDialogStore.getState().close()
+    vi.advanceTimersByTime(10)
+    expect(load).toHaveBeenCalledTimes(2)
   })
 
   it("waits out a write that is still being saved", () => {
