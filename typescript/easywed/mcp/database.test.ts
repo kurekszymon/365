@@ -427,6 +427,19 @@ describe.skipIf(!reachable)("the connector's database functions", () => {
       expect(again.same_name).toMatchObject([{ existing_id: guests.ewa }])
     })
 
+    it("returns the version to seat the new guests with", async () => {
+      const saved = await call("agent_upsert_guests", {
+        p_wedding_id: wedding,
+        p_guests: [{ name: "Zosia" }],
+      })
+      expect(saved.version).toBe(await version())
+
+      const seated = await seat([[saved.added[0].id, tables[0]]], {
+        version: saved.version,
+      })
+      expect(seated.applied).toBe(true)
+    })
+
     it("adds nobody when one row is wrong", async () => {
       const args = {
         p_wedding_id: wedding,

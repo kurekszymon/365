@@ -388,7 +388,8 @@ begin
   return jsonb_build_object(
     'added', added,
     'updated', updated,
-    'same_name', same_name
+    'same_name', same_name,
+    'version', public.seating_version(p_wedding_id)
   );
 end;
 $$;
