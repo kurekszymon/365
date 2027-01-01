@@ -75,7 +75,7 @@ export const LEGAL_CONFIG = {
    * between the release and the new date.
    */
   dates: {
-    termsEffective: "2027-01-16",
+    termsEffective: "2027-01-01",
     /**
      * Set this to the day the policy describing the AI connector goes live,
      * not the day it was written.

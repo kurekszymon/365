@@ -4,5 +4,6 @@
   "i1": "Give Claude or ChatGPT your guest list and say who can't sit together. It adds the guests to easywed., sets out the tables and seats everyone. It can also change the hall, or add a dance floor or a stage. If you don't like the result, ask it to undo the last seating or layout change.",
   "i2": "To connect it, copy the address from the assistant panel in the planner and add it as a custom connector in Claude's or ChatGPT's settings. You need an easywed. account, but no API key. You can disconnect it at any time in Settings.",
   "i3": "The assistant can see guests, their age groups, tables and seating rules. It can't see diets or notes, and it can't delete a wedding, tables or guests. The updated terms and privacy policy explain how this works.",
-  "i4": "When you come back to the planner's tab, the plan refreshes. If someone moved guests in the meantime, you'll see it without reloading the page."
+  "i4": "When you come back to the planner's tab, the plan refreshes. If someone moved guests in the meantime, you'll see it without reloading the page.",
+  "i5": "We also fixed three things around tables. Change a table from 4 seats to 12 and nobody loses their place while you type. The buttons on a selected table no longer hide under the hall's name, and the glow around whatever you've selected is back."
 }
