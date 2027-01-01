@@ -128,4 +128,38 @@ describe("entity forms", () => {
       []
     )
   })
+
+  const capacityField = (container: HTMLElement) =>
+    [
+      ...container.querySelectorAll<HTMLInputElement>('input[type="number"]'),
+    ].find((input) => input.value === "8")!
+
+  it("saves a typed capacity when the panel closes without a blur", () => {
+    const { container, unmount } = open(<TablePanelContent tableId="t1" />)
+    fireEvent.change(capacityField(container), { target: { value: "12" } })
+    unmount()
+    expect(saveTableRow).toHaveBeenCalledTimes(1)
+    expect(saveTableRow).toHaveBeenCalledWith(
+      expect.objectContaining({ capacity: 12 }),
+      []
+    )
+  })
+
+  it("writes nothing when the capacity field is only visited", () => {
+    const { container, unmount } = open(<TablePanelContent tableId="t1" />)
+    const input = capacityField(container)
+    fireEvent.focus(input)
+    fireEvent.blur(input)
+    unmount()
+    expect(saveTableRow).not.toHaveBeenCalled()
+  })
+
+  it("does not save a table that was deleted under the form", () => {
+    const { container, unmount } = open(<TablePanelContent tableId="t1" />)
+    fireEvent.change(capacityField(container), { target: { value: "12" } })
+    usePlannerStore.setState({ tables: [] })
+    unmount()
+    expect(saveTableRow).not.toHaveBeenCalled()
+    expect(hasUnsavedEdits()).toBe(false)
+  })
 })

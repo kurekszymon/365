@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
 import { useShallow } from "zustand/react/shallow"
 import { useEntityForm } from "./useEntityForm"
@@ -135,6 +136,26 @@ export const TablePanelContent = ({
     persist()
   }
 
+  // The capacity lives only in the form until the field is left. Applying it
+  // when it did not change would mark the table as edited, and the save that
+  // follows would send the whole roster, over whatever an assistant changed.
+  const commitCapacity = () => {
+    const saved = usePlannerStore
+      .getState()
+      .tables.find((table) => table.id === tableId)
+    // A table that was deleted closes this form too.
+    if (!saved) return
+    if (form.capacity !== saved.capacity) applyToStore(form)
+    persist()
+  }
+
+  // Closing the panel does not always blur the field first.
+  const commitCapacityRef = useRef(commitCapacity)
+  useEffect(() => {
+    commitCapacityRef.current = commitCapacity
+  })
+  useEffect(() => () => commitCapacityRef.current(), [])
+
   const isCustom = form.shape === "custom"
 
   const shapeFields =
@@ -215,10 +236,7 @@ export const TablePanelContent = ({
             // Not live like the other fields: typing "12" passes through "1",
             // and the store would unseat everyone past the first guest.
             onChange={(capacity) => setForm({ ...form, capacity })}
-            onBlur={() => {
-              applyToStore(form)
-              persist()
-            }}
+            onBlur={commitCapacity}
           />
 
           {/* Center the preview in whatever vertical space the config fields
